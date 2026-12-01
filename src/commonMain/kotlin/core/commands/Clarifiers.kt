@@ -7,13 +7,14 @@ import core.utility.Named
 import core.utility.capitalize2
 import core.utility.getByName
 import traveling.position.NO_VECTOR
+import traveling.position.Relative
 
-fun <E : Named> List<E>.pickThing(source: Player, verb: String, name: String? = null, nth: Int? = null): E? {
+suspend fun List<Thing>.pickThing(source: Player, verb: String, name: String? = null, nth: Int? = null): Thing? {
     return pickThing(source, "${verb.capitalize2()} which?", { item -> "$verb $item" }, name, nth)
 }
 
-fun <E : Named> List<E>.pickThing(source: Player, message: String, cmd: (String) -> String, name: String? = null, nth: Int? = null): E? {
-    val byName = getByName()
+suspend fun List<Thing>.pickThing(source: Player, message: String, cmd: (String) -> String, name: String? = null, nth: Int? = null): Thing? {
+    val byName = filteredRelative(source, name)?.getByName() ?: return null
     val first = byName.entries.firstOrNull()?.value
     val n = nth?.let { it - 1 }
     when {
@@ -30,7 +31,6 @@ fun <E : Named> List<E>.pickThing(source: Player, message: String, cmd: (String)
                     if (items.size == 1) items.map { it.name } else {
                         items.mapIndexed { i, item ->
                             val desc = when {
-                                item !is Thing -> "$name ${i + 1}"
                                 item.properties.values.getString("locationDescription").isNotBlank() -> item.getDisplayName()
                                 item.position != NO_VECTOR -> item.getDisplayName()
                                 else -> "$name ${i + 1}"
@@ -50,4 +50,18 @@ fun <E : Named> List<E>.pickThing(source: Player, message: String, cmd: (String)
         }
     }
     return null
+}
+
+private suspend fun List<Thing>.filteredRelative(source: Player, name: String?): List<Thing>? {
+    if (name == null) return this
+    val nameParts = name.split(" ")
+    val op = Relative.entries.firstOrNull { r -> nameParts.contains(r.name.lowercase()) }
+    if (op == null) return this
+    val targetName = name.split(op.name.lowercase()).getOrNull(1)
+    val targets = targetName?.let { source.thing.currentLocation().getThings(it) }
+    if (targets == null) {
+        source.displayToMe("While looking for \"$name\", could not find ${targetName ?: "a target"}")
+        return null
+    }
+    return filter { a -> targets.any { op.isRelative(a, it) }}
 }

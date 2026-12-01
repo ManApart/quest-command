@@ -299,11 +299,11 @@ class Args(origArgs: List<String>, private val delimiters: List<ArgDelimiter> = 
         }
     }
 
-    fun pickThing(source: Player, things: List<Thing>, verb: String): Thing? {
+    suspend fun pickThing(source: Player, things: List<Thing>, verb: String): Thing? {
         return things.pickThing(source, verb, getBaseStringOnly(), getBaseNumberOnly())
     }
 
-    fun pickThing(source: Player, things: List<Thing>, delim: String, message: String, cmd: (String) -> String): Thing? {
+    suspend fun pickThing(source: Player, things: List<Thing>, delim: String, message: String, cmd: (String) -> String): Thing? {
         return things.pickThing(source, message, cmd, getStringOnly(delim), getNumberOnly(delim))
     }
 

@@ -54,7 +54,8 @@ class TakeItemCommand : core.commands.Command() {
     }
 
     private suspend fun pickupItemFromScope(source: Player, args: Args) {
-        val items = if (args.isEmpty()) source.thing.currentLocation().getItems() else source.thing.currentLocation().getItems(args.getBaseStringOnly())
+        val loc = source.thing.currentLocation()
+        val items = if (args.isEmpty()) loc.getItems() else loc.getItems(args.getBaseStringOnly())
         val into = if (args.hasGroup("into")) args.getString("into").let { source.inventory.getItem(it) } ?: source.thing else source.thing
 
         args.pickThing(source, items, "take")
