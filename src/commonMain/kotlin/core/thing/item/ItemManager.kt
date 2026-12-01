@@ -43,17 +43,12 @@ object ItemManager {
         return getItems().toList()
     }
 
-    suspend fun getItemsFromLocationThings(things: List<LocationThing>): List<Thing> {
+    suspend fun getItemsFromLocationThings(things: List<LocationThing>): List<Pair<LocationThing, Thing>> {
         return things.map {
-            val item = thing(it.name) {
+            it to thing(it.name) {
                 extends(getItems().get(it.name))
                 param(it.params)
             }.build()
-            if (!it.location.isNullOrBlank()) {
-                item.properties.values.put("locationDescription", it.location)
-            }
-            item.position = it.position
-            item
         }
     }
 

@@ -37,17 +37,12 @@ object ActivatorManager {
         return names.map { getActivator(it) }
     }
 
-    suspend fun getActivatorsFromLocationThings(things: List<LocationThing>): List<Thing> {
+    suspend fun getActivatorsFromLocationThings(things: List<LocationThing>): List<Pair<LocationThing,Thing>> {
         return things.map {
-            val activator = thing(it.name) {
+            it to thing(it.name) {
                 extends(getActivators().get(it.name))
                 param(it.params)
             }.build()
-            if (!it.location.isNullOrBlank()) {
-                activator.properties.values.put("locationDescription", it.location)
-            }
-            activator.position = it.position
-            activator
         }
     }
 

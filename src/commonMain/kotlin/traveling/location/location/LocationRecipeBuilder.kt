@@ -53,7 +53,7 @@ class LocationRecipeBuilder(val name: String) {
         val props = propsBuilder.build(bases.map { it.propsBuilder })
         val desc = descriptionBuilder.build(bases.map { it.descriptionBuilder })
         val weatherChoice = weatherBuilder.build(bases.map { it.weatherBuilder })
-        val materialChoice = (listOf(material) +  bases.map { it.material }.reversed()).firstOrNull { it != "Void" } ?: "Void"
+        val materialChoice = (listOf(material) + bases.map { it.material }.reversed()).firstOrNull { it != "Void" } ?: "Void"
         val allActivators = activatorBuilders.build() + bases.flatMap { it.activatorBuilders.build() }
         val allCreatures = creatureBuilders.build() + bases.flatMap { it.creatureBuilders.build() }
         val allItems = itemBuilders.build() + bases.flatMap { it.itemBuilders.build() }
@@ -90,20 +90,20 @@ class LocationRecipeBuilder(val name: String) {
 
     fun slot(vararg slot: String) = this.slots.addAll(slot.toList())
 
-    fun description(description: String){
+    fun description(description: String) {
         descriptionBuilder.option(description)
     }
 
-    fun description(initializer: ConditionalStringBuilder.() -> Unit){
+    fun description(initializer: ConditionalStringBuilder.() -> Unit) {
         descriptionBuilder.apply(initializer)
     }
 
-    fun description(description: ConditionalString){
+    fun description(description: ConditionalString) {
         descriptionBuilder = description.unBuild()
     }
 
     fun activator(name: String, x: Int = 0, y: Int = 0, z: Int = 0) {
-        activatorBuilders.add(LocationThingBuilder(name).apply{vector(x,y,z)})
+        activatorBuilders.add(LocationThingBuilder(name).apply { vector(x, y, z) })
     }
 
     fun activator(name: String, initializer: LocationThingBuilder.() -> Unit = {}) {
@@ -115,7 +115,7 @@ class LocationRecipeBuilder(val name: String) {
     }
 
     fun creature(name: String, x: Int = 0, y: Int = 0, z: Int = 0) {
-        creatureBuilders.add(LocationThingBuilder(name).apply{vector(x,y,z)})
+        creatureBuilders.add(LocationThingBuilder(name).apply { vector(x, y, z) })
     }
 
     fun creature(name: String, initializer: LocationThingBuilder.() -> Unit = {}) {
@@ -127,7 +127,7 @@ class LocationRecipeBuilder(val name: String) {
     }
 
     fun item(name: String, x: Int = 0, y: Int = 0, z: Int = 0) {
-        itemBuilders.add(LocationThingBuilder(name).apply{vector(x,y,z)})
+        itemBuilders.add(LocationThingBuilder(name).apply { vector(x, y, z) })
     }
 
     fun item(name: String, initializer: LocationThingBuilder.() -> Unit = {}) {
@@ -138,11 +138,11 @@ class LocationRecipeBuilder(val name: String) {
         itemBuilders.add(builder)
     }
 
-    fun material(material: String){
+    fun material(material: String) {
         this.material = material
     }
 
-    fun weather(weather: String){
+    fun weather(weather: String) {
         weatherBuilder.option(weather)
     }
 
@@ -150,19 +150,19 @@ class LocationRecipeBuilder(val name: String) {
         weatherBuilder.apply(initializer)
     }
 
-    fun weather(weather: ConditionalString){
+    fun weather(weather: ConditionalString) {
         weatherBuilder = weather.unBuild()
     }
 
-    fun lightLevel(level: Int){
+    fun lightLevel(level: Int) {
         this.propsBuilder.value(LIGHT, level)
     }
 
-    fun sound(description: String){
+    fun sound(description: String) {
         sound(SOUND_LEVEL_DEFAULT, description)
     }
 
-    fun sound(level: Int, description: String){
+    fun sound(level: Int, description: String) {
         propsBuilder.value(SOUND_DESCRIPTION, description)
         propsBuilder.value(SOUND_LEVEL, level)
     }

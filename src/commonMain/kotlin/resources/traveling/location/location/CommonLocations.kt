@@ -82,7 +82,9 @@ class CommonLocations : LocationResource {
                 vector(y = -10)
             }
             item("Tinder Box") {
+                //TODO - use builder helper for this
                 location("on the range")
+                on("Range")
                 vector(y = 10, z = 5)
             }
             item("Pie Tin") {
@@ -139,9 +141,11 @@ class CommonLocations : LocationResource {
                 z(15)
             }
             item("Apple") {
+                againstNorth("Apple Tree")
                 location("at the base of the tree")
             }
             item("Dulled Hatchet") {
+                againstNorth("Apple Tree")
                 location("leaning against the tree")
             }
         }

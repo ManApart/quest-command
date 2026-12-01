@@ -70,16 +70,18 @@ data class Location(
     internal suspend fun populateFromProtoLocation() {
         properties.replaceWith(locationNode.recipe.properties)
 
-        if (recipe.activators.isNotEmpty()) {
-            addThings(ActivatorManager.getActivatorsFromLocationThings(recipe.activators))
-        }
-        if (recipe.creatures.isNotEmpty()) {
-            addThings(CreatureManager.getCreaturesFromLocationThings(recipe.creatures))
-        }
-        if (recipe.items.isNotEmpty()) {
-            addThings(ItemManager.getItemsFromLocationThings(recipe.items))
-        }
+        val activators = ActivatorManager.getActivatorsFromLocationThings(recipe.activators)
+        val creatures = CreatureManager.getCreaturesFromLocationThings(recipe.creatures)
+        val items = ItemManager.getItemsFromLocationThings(recipe.items)
 
+        addThings(activators.map { it.second })
+        addThings(creatures.map { it.second })
+        addThings(items.map { it.second })
+
+        val allThingPairs = activators + creatures + items
+        val allThings = allThingPairs.map { it.second }.associateBy { it.name }
+
+        allThingPairs.forEach { (l, t) -> t.adjust(l, allThings) }
         changeWeatherIfEnoughTimeHasPassed()
     }
 

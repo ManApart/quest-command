@@ -45,19 +45,13 @@ object CreatureManager {
         return getCreatures().toList()
     }
 
-    suspend fun getCreaturesFromLocationThings(things: List<LocationThing>): List<Thing> {
+    suspend fun getCreaturesFromLocationThings(things: List<LocationThing>): List<Pair<LocationThing, Thing>> {
         return things.map {
-            val creature = thing(it.name) {
+            it to thing(it.name) {
                 extends(getCreatures().get(it.name))
                 param(it.params)
             }.build().startingStats()
                 .also { thing -> it.transform(thing) }
-
-            if (!it.location.isNullOrBlank()) {
-                creature.properties.values.put("locationDescription", it.location)
-            }
-            creature.position = it.position
-            creature
         }
     }
 
