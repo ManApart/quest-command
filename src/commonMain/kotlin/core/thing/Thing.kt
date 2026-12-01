@@ -28,6 +28,7 @@ import traveling.location.location.Location
 import traveling.location.network.LocationNode
 import traveling.location.network.NOWHERE_NODE
 import traveling.position.NO_VECTOR
+import traveling.position.Relations
 import traveling.position.Vector
 import traveling.scope.MAX_LIGHT
 import traveling.scope.getLightLevel
@@ -62,13 +63,13 @@ data class Thing(
         return getDisplayName()
     }
 
-    fun getDisplayName(): String {
-        val locationDescription = properties.values.getString("locationDescription")
-        val description = if (locationDescription.isBlank()) "" else " $locationDescription"
+    fun getDisplayName(relations: Relations = emptyMap()): String {
+        val description = properties.values.getString("locationDescription").takeIf { it.isNotBlank() }?.let { " $it" } ?: ""
+        val relation = relations[this]?.let { (r, t) -> " ${r.name} ${t.name}" } ?: ""
         val location = if (position == NO_VECTOR) "" else " $position"
         val count = if (properties.getCount() != 1) "" + properties.getCount() + "x " else ""
 
-        return count + name + description + location
+        return count + name + relation + description + location
     }
 
     fun isPlayer(): Boolean {
@@ -244,6 +245,6 @@ suspend fun List<Thing>.perceivedBy(source: Thing): List<Thing> {
     }
 }
 
-fun List<Thing>.toThingString(): String {
-    return joinToString(", ") { it.getDisplayName() }
+fun List<Thing>.toThingString(relations: Relations = emptyMap()): String {
+    return joinToString(", ") { it.getDisplayName(relations) }
 }

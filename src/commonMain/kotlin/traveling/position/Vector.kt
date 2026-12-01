@@ -240,6 +240,26 @@ data class Vector(val x: Int = 0, val y: Int = 0, val z: Int = 0) {
         return x >= other.x && y >= other.y && z >= other.z
     }
 
+    fun withinX(otherPos: Vector, otherDim: Vector): Boolean {
+        return x >= otherPos.x - otherDim.x / 2 && x <= otherPos.x + otherDim.x / 2
+    }
+
+    fun withinY(otherPos: Vector, otherDim: Vector): Boolean {
+        return y >= otherPos.y - otherDim.y / 2 && y <= otherPos.y + otherDim.y / 2
+    }
+
+    fun withinZ(otherPos: Vector, otherDim: Vector): Boolean {
+        return z >= otherPos.z - otherDim.z / 2 && z <= otherPos.z + otherDim.z / 2
+    }
+
+    fun onX(otherPos: Vector, otherDim: Vector): Boolean {
+        return x == otherPos.x - otherDim.x / 2 || x == otherPos.x + otherDim.x / 2
+    }
+
+    fun onY(otherPos: Vector, otherDim: Vector): Boolean {
+        return y == otherPos.y - otherDim.y / 2 || y == otherPos.y + otherDim.y / 2
+    }
+
 }
 
 fun Sequence<Vector>.sum(): Vector {

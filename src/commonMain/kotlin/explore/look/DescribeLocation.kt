@@ -10,6 +10,7 @@ import crafting.material.DEFAULT_MATERIAL
 import traveling.location.location.Location
 import traveling.location.weather.DEFAULT_WEATHER
 import traveling.position.NO_VECTOR
+import traveling.position.getRelativeThings
 import traveling.scope.getHeatLevel
 import traveling.scope.getLightLevel
 
@@ -40,11 +41,14 @@ private suspend fun describePerceivedThings(source: Player, location: Location) 
         things.isEmpty() && allThings.isNotEmpty() && location.getLightLevel() < source.thing.getClarity() -> {
             source.displayToMe("It's too dark to see anything.")
         }
+
         things.isEmpty() -> {
             source.displayToMe("You don't see anything of use.")
         }
+
         else -> {
-            source.displayToMe("It contains ${things.toThingString()}.")
+            val relations = things.getRelativeThings()
+            source.displayToMe("It contains ${things.toThingString(relations)}.")
         }
     }
 }
