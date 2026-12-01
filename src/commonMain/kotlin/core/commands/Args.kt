@@ -1,5 +1,7 @@
 package core.commands
 
+import core.Player
+import core.thing.Thing
 import core.utility.lowercase
 import core.utility.safeSubList
 import traveling.direction.Direction
@@ -297,6 +299,13 @@ class Args(origArgs: List<String>, private val delimiters: List<ArgDelimiter> = 
         }
     }
 
+    fun pickThing(source: Player, things: List<Thing>, verb: String): Thing? {
+        return things.pickThing(source, verb, getBaseStringOnly(), getBaseNumberOnly())
+    }
+
+    fun pickThing(source: Player, things: List<Thing>, delim: String, message: String, cmd: (String) -> String): Thing? {
+        return things.pickThing(source, message, cmd, getStringOnly(delim), getNumberOnly(delim))
+    }
 
 }
 

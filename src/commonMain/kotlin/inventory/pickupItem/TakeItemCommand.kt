@@ -57,13 +57,17 @@ class TakeItemCommand : core.commands.Command() {
         val items = if (args.isEmpty()) source.thing.currentLocation().getItems() else source.thing.currentLocation().getItems(args.getBaseStringOnly())
         val into = if (args.hasGroup("into")) args.getString("into").let { source.inventory.getItem(it) } ?: source.thing else source.thing
 
-        items.pickThing(source, "take", args.getBaseStringOnly(), args.getBaseNumberOnly())
+        args.pickThing(source, items, "take")
             ?.let { EventManager.postEvent(TakeItemEvent(source.thing, it, into)) }
     }
 
     private suspend fun pickupItemFromContainer(source: Player, args: Args) {
-        val from = source.thing.currentLocation().getThings(args.getStringOnly("from"))
-            .pickThing(source, "Take ${args.getBaseString()} from what?", { i -> "take ${args.getBaseString()} from $i" }, args.getStringOnly("from"), args.getNumberOnly("from")) ?: return
+
+        val fromOptions = source.thing.currentLocation().getThings(args.getStringOnly("from"))
+
+        val from = args.pickThing(source, fromOptions, "from", "Take ${args.getBaseString()} from what?") { i ->
+            "take ${args.getBaseString()} from $i"
+        } ?: return
 
         val into = if (args.hasGroup("into")) args.getString("into").let { source.inventory.getItem(it) } ?: source.thing else source.thing
 
