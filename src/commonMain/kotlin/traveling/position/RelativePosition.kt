@@ -5,8 +5,9 @@ import core.thing.Thing
 typealias Relations = Map<Thing, RelativeTo>
 typealias RelativeTo = Pair<Relative, Thing>
 
-enum class Relative(val isRelative: (Thing, Thing) -> Boolean, val getPosition: (Thing) -> Vector) {
+enum class Relative(val desc: String, val isRelative: (Thing, Thing) -> Boolean, val getPosition: (Thing) -> Vector) {
     ON(
+        "on",
         { a, b ->
             val dimensions = b.getDimensions()
             a.position.z == b.position.z + dimensions.z
@@ -14,9 +15,13 @@ enum class Relative(val isRelative: (Thing, Thing) -> Boolean, val getPosition: 
                     && a.position.withinY(b.position, dimensions)
         },
         { t ->
-            Vector()
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x, y, z + dimensions.z)
+            }
         }),
     IN(
+        "in",
         { a, b ->
             val dimensions = b.getDimensions()
             a.position.withinX(b.position, dimensions)
@@ -24,24 +29,76 @@ enum class Relative(val isRelative: (Thing, Thing) -> Boolean, val getPosition: 
                     && a.position.withinZ(b.position, dimensions)
         },
         { t ->
-            Vector()
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x, y, z + dimensions.z / 2)
+            }
         }),
-    AGAINST(
+    NORTH_SIDE(
+        "at the north side of",
         { a, b ->
             val dimensions = b.getDimensions()
-            a.position.z == b.position.z + dimensions.z
-                    && (
-                    (a.position.onY(b.position, dimensions) && a.position.withinX(b.position, dimensions))
-                            || (a.position.onX(b.position, dimensions) && a.position.withinY(b.position, dimensions)))
+            a.position.z == b.position.z
+                    && a.position.y == b.position.y + dimensions.y / 2
+                    && a.position.withinX(b.position, dimensions)
         },
         { t ->
-            Vector()
-        });
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x, y + dimensions.y / 2, z)
+            }
+        }),
+    SOUTH_SIDE(
+        "at the south side of",
+        { a, b ->
+            val dimensions = b.getDimensions()
+            a.position.z == b.position.z
+                    && a.position.y == b.position.y - dimensions.y / 2
+                    && a.position.withinX(b.position, dimensions)
+        },
+        { t ->
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x, y - dimensions.y / 2, z)
+            }
+        }),
+    EAST_SIDE(
+        "at the east side of",
+        { a, b ->
+            val dimensions = b.getDimensions()
+            a.position.z == b.position.z
+                    && a.position.x == b.position.x + dimensions.x / 2
+                    && a.position.withinY(b.position, dimensions)
+        },
+        { t ->
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x + dimensions.x / 2, y, z)
+            }
+        }),
+    WEST_SIDE(
+        "at the west side of",
+        { a, b ->
+            val dimensions = b.getDimensions()
+            a.position.z == b.position.z
+                    && a.position.x == b.position.x - dimensions.x / 2
+                    && a.position.withinY(b.position, dimensions)
+        },
+        { t ->
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x - dimensions.x / 2, y, z)
+            }
+        }),
+    ;
 }
 
 fun Thing.isOn(other: Thing) = Relative.ON.isRelative(this, other)
 fun Thing.isIn(other: Thing) = Relative.IN.isRelative(this, other)
-fun Thing.isAgainst(other: Thing) = Relative.AGAINST.isRelative(this, other)
+fun Thing.isAgainstNorth(other: Thing) = Relative.NORTH_SIDE.isRelative(this, other)
+fun Thing.isAgainstSouth(other: Thing) = Relative.SOUTH_SIDE.isRelative(this, other)
+fun Thing.isAgainstEast(other: Thing) = Relative.EAST_SIDE.isRelative(this, other)
+fun Thing.isAgainstWest(other: Thing) = Relative.WEST_SIDE.isRelative(this, other)
 
 fun List<Thing>.getRelativeThings(): Relations {
     val base = sortedBy { it.getSize() }

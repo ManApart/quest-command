@@ -82,18 +82,13 @@ class CommonLocations : LocationResource {
                 vector(y = -10)
             }
             item("Tinder Box") {
-                //TODO - use builder helper for this
-                location("on the range")
-                on("Range")
-                vector(y = 10, z = 5)
+                on("Range", 1)
             }
             item("Pie Tin") {
-                location("on the range")
-                vector(y = 10, z = 5)
+                on("Range", -1)
             }
             item("Apple Pie Recipe") {
-                location("on the range")
-                vector(y = 10, z = 5)
+                on("Range", y = -1)
             }
             props {
                 tag("Home")
@@ -104,8 +99,7 @@ class CommonLocations : LocationResource {
             extends("Outside")
             description("The open air hut smells of warm earth, ash, and iron. The posts and roof are blackened and dry.")
             item("Tinder Box") {
-                location("near the forge")
-                vector(x = 4)
+                againstNorth("Forge")
             }
             activator("Forge", x = -5)
             activator("Smithing Supply Chest", y = 5)
@@ -138,15 +132,13 @@ class CommonLocations : LocationResource {
             activator("Apple Tree")
             item("Apple") {
                 location("high in the branches")
-                z(15)
+                within("Apple Tree", z = 15)
             }
             item("Apple") {
                 againstNorth("Apple Tree")
-                location("at the base of the tree")
             }
             item("Dulled Hatchet") {
                 againstNorth("Apple Tree")
-                location("leaning against the tree")
             }
         }
 

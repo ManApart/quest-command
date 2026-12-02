@@ -57,7 +57,7 @@ private suspend fun List<Thing>.filteredRelative(source: Player, name: String?):
     val nameParts = name.split(" ")
     val op = Relative.entries.firstOrNull { r -> nameParts.contains(r.name.lowercase()) }
     if (op == null) return this
-    val targetName = name.split(op.name.lowercase()).getOrNull(1)
+    val targetName = name.split(op.name.lowercase(), op.name.lowercase().replace("_", " ")).getOrNull(1)
     val targets = targetName?.let { source.thing.currentLocation().getThings(it) }
     if (targets == null) {
         source.displayToMe("While looking for \"$name\", could not find ${targetName ?: "a target"}")

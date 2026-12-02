@@ -10,9 +10,10 @@ import kotlin.math.abs
 val NO_VECTOR: Vector = Vector()
 
 /*
-X = East/West
-Y = North/South
-Z = Height
+X = East (+)/West (-)
+Y = North (+)/South (-)
+Z = Height (higher is positive)
+See Direction.kt
  */
 @Serializable
 data class Vector(val x: Int = 0, val y: Int = 0, val z: Int = 0) {
@@ -248,8 +249,11 @@ data class Vector(val x: Int = 0, val y: Int = 0, val z: Int = 0) {
         return y >= otherPos.y - otherDim.y / 2 && y <= otherPos.y + otherDim.y / 2
     }
 
+    /**
+     * Unlike x and y, an object's z is at the bottom of the dimensions, not the vertical center
+     */
     fun withinZ(otherPos: Vector, otherDim: Vector): Boolean {
-        return z >= otherPos.z - otherDim.z / 2 && z <= otherPos.z + otherDim.z / 2
+        return z >= otherPos.z && z <= otherPos.z + otherDim.z
     }
 
     fun onX(otherPos: Vector, otherDim: Vector): Boolean {

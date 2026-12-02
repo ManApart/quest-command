@@ -12,34 +12,48 @@ class LocationThingBuilder(
     private var location: String? = null
     var relativeReference: String? = null
     var relative: Relative? = null
+    var relativePosition: Vector? = null
     private var transformations = mutableListOf<(Thing) -> Unit>()
 
     fun build(): LocationThing {
         val params = paramsBuilder.build()
-        return LocationThing(name, location, relativeReference, relative, vector, params) { thing -> transformations.forEach { it(thing) } }
+        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector, params) { thing -> transformations.forEach { it(thing) } }
     }
 
     fun location(location: String) {
         this.location = location
     }
 
+    fun on(reference: String, x: Int = 0, y: Int = 0) = on(reference, Vector(x, y, 0))
     fun on(reference: String, offset: Vector = NO_VECTOR) = relativeTo(Relative.ON, reference, offset)
 
+    fun within(reference: String, x: Int = 0, y: Int = 0, z: Int = 0) = within(reference, Vector(x, y, z))
     fun within(reference: String, offset: Vector = NO_VECTOR) = relativeTo(Relative.IN, reference, offset)
 
-    //TODO - adjust offset to be north side of object
-    fun againstNorth(reference: String, alongSideOffset: Int = 0) {
-        val offset = Vector()
-        relativeTo(Relative.AGAINST, reference, offset)
+    fun againstNorth(reference: String, westOffset: Int) = againstNorth(reference, Vector(x = westOffset))
+    fun againstNorth(reference: String, offset: Vector = NO_VECTOR) {
+        relativeTo(Relative.NORTH_SIDE, reference, offset)
     }
 
-//    fun againstSide(reference: String, dir: Direction,  offset: Int = 0) {
-//    }
+    fun againstSouth(reference: String, westOffset: Int) = againstSouth(reference, Vector(x = westOffset))
+    fun againstSouth(reference: String, offset: Vector = NO_VECTOR) {
+        relativeTo(Relative.SOUTH_SIDE, reference, offset)
+    }
+
+    fun againstEast(reference: String, northOffset: Int) = againstEast(reference, Vector(y = northOffset))
+    fun againstEast(reference: String, offset: Vector = NO_VECTOR) {
+        relativeTo(Relative.EAST_SIDE, reference, offset)
+    }
+
+    fun againstWest(reference: String, northOffset: Int) = againstWest(reference, Vector(y = northOffset))
+    fun againstWest(reference: String, offset: Vector = NO_VECTOR) {
+        relativeTo(Relative.WEST_SIDE, reference, offset)
+    }
 
     fun relativeTo(r: Relative, reference: String, offset: Vector) {
-        relativeReference = reference
         relative = r
-        vector(offset)
+        relativePosition = offset
+        relativeReference = reference
     }
 
     fun transform(transformation: (Thing) -> Unit) {

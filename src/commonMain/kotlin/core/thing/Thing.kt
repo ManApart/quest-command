@@ -59,22 +59,18 @@ data class Thing(
         soul.parent = this
     }
 
-    override fun toString(): String {
-        return getDisplayName()
-    }
+    override fun toString() = getDisplayName()
 
     fun getDisplayName(relations: Relations = emptyMap()): String {
         val description = properties.values.getString("locationDescription").takeIf { it.isNotBlank() }?.let { " $it" } ?: ""
-        val relation = relations[this]?.let { (r, t) -> " ${r.name} ${t.name}" } ?: ""
+        val relation = relations[this]?.let { (r, t) -> " ${r.desc} ${t.name}" } ?: ""
         val location = if (position == NO_VECTOR) "" else " $position"
         val count = if (properties.getCount() != 1) "" + properties.getCount() + "x " else ""
 
         return count + name + relation + description + location
     }
 
-    fun isPlayer(): Boolean {
-        return GameState.getPlayer(this) != null
-    }
+    fun isPlayer() = GameState.getPlayer(this) != null
 
     fun getTopParent(): Thing {
         return parent?.getTopParent() ?: this
@@ -126,6 +122,7 @@ data class Thing(
             inventory.getAllItems().filter { it.properties.isOpenContainer() }.firstNotNullOfOrNull { it.getPlaceFor(item) }
         }
     }
+
     fun attemptToAdd(item: Thing) = inventory.attemptToAdd(this, item)
     fun remove(item: Thing, count: Int = 1) = inventory.remove(item, count, body)
 
@@ -202,6 +199,9 @@ data class Thing(
         return properties.values.getInt(SIZE, getDimensions().getDistance())
     }
 
+    /**
+        We assume dimensions are centered x and y on position, with z being the bottom of the dimensions
+     */
     fun getDimensions(): Vector {
         return body.getDimensions(properties.values.getDouble(SCALE, 1.0))
     }
