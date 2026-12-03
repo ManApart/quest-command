@@ -5,6 +5,8 @@ import core.thing.Thing
 import core.utility.lowercase
 import core.utility.safeSubList
 import traveling.direction.Direction
+import traveling.position.Relative
+import traveling.position.splitByRelative
 
 private const val BASE = "base"
 
@@ -258,6 +260,10 @@ class Args(origArgs: List<String>, private val delimiters: List<ArgDelimiter> = 
 
     fun getBaseStringOnly(): String {
         return getString(BASE).split(" ").filter { it.toIntOrNull() == null }.joinToString(" ")
+    }
+
+    fun getBaseStringOnlyWithoutRelative(): String {
+        return getBaseStringOnly().splitByRelative().first().trim()
     }
 
     fun getStringIfDelimExists(delimiter: String) = if (hasGroup(delimiter)) getString(delimiter) else null

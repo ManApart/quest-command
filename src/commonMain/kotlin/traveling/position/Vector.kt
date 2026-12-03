@@ -238,22 +238,22 @@ data class Vector(val x: Int = 0, val y: Int = 0, val z: Int = 0) {
     }
 
     fun contains(other: Vector): Boolean {
-        return x >= other.x && y >= other.y && z >= other.z
+        return x > other.x && y > other.y && z > other.z
     }
 
     fun withinX(otherPos: Vector, otherDim: Vector): Boolean {
-        return x >= otherPos.x - otherDim.x / 2 && x <= otherPos.x + otherDim.x / 2
+        return x > otherPos.x - otherDim.x / 2 && x < otherPos.x + otherDim.x / 2
     }
 
     fun withinY(otherPos: Vector, otherDim: Vector): Boolean {
-        return y >= otherPos.y - otherDim.y / 2 && y <= otherPos.y + otherDim.y / 2
+        return y > otherPos.y - otherDim.y / 2 && y < otherPos.y + otherDim.y / 2
     }
 
     /**
      * Unlike x and y, an object's z is at the bottom of the dimensions, not the vertical center
      */
     fun withinZ(otherPos: Vector, otherDim: Vector): Boolean {
-        return z >= otherPos.z && z <= otherPos.z + otherDim.z
+        return z > otherPos.z && z < otherPos.z + otherDim.z
     }
 
     fun onX(otherPos: Vector, otherDim: Vector): Boolean {

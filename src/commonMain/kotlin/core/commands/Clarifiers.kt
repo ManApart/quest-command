@@ -3,7 +3,6 @@ package core.commands
 import core.Player
 import core.history.displayToMe
 import core.thing.Thing
-import core.utility.Named
 import core.utility.capitalize2
 import core.utility.getByName
 import traveling.position.NO_VECTOR
@@ -14,6 +13,7 @@ suspend fun List<Thing>.pickThing(source: Player, verb: String, name: String? = 
 }
 
 suspend fun List<Thing>.pickThing(source: Player, message: String, cmd: (String) -> String, name: String? = null, nth: Int? = null): Thing? {
+    if (isEmpty()) return null
     val byName = filteredRelative(source, name)?.getByName() ?: return null
     val first = byName.entries.firstOrNull()?.value
     val n = nth?.let { it - 1 }
@@ -53,11 +53,11 @@ suspend fun List<Thing>.pickThing(source: Player, message: String, cmd: (String)
 }
 
 private suspend fun List<Thing>.filteredRelative(source: Player, name: String?): List<Thing>? {
-    if (name == null) return this
+    if (name == null || isEmpty()) return this
     val nameParts = name.split(" ")
     val op = Relative.entries.firstOrNull { r -> nameParts.contains(r.name.lowercase()) }
     if (op == null) return this
-    val targetName = name.split(op.name.lowercase(), op.name.lowercase().replace("_", " ")).getOrNull(1)
+    val targetName = op.splitLine(name).getOrNull(1)
     val targets = targetName?.let { source.thing.currentLocation().getThings(it) }
     if (targets == null) {
         source.displayToMe("While looking for \"$name\", could not find ${targetName ?: "a target"}")

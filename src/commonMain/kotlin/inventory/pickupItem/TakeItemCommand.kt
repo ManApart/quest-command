@@ -3,12 +3,9 @@ package inventory.pickupItem
 import core.Player
 import core.commands.Args
 import core.commands.args
-import core.commands.pickThing
-import core.commands.respond
 import core.events.EventManager
 import core.history.displayToMe
 import core.thing.Thing
-import core.utility.filterUniqueByName
 import inventory.putItem.TransferItemEvent
 
 class TakeItemCommand : core.commands.Command() {
@@ -55,7 +52,7 @@ class TakeItemCommand : core.commands.Command() {
 
     private suspend fun pickupItemFromScope(source: Player, args: Args) {
         val loc = source.thing.currentLocation()
-        val items = if (args.isEmpty()) loc.getItems() else loc.getItems(args.getBaseStringOnly())
+        val items = if (args.isEmpty()) loc.getItems() else loc.getItems(args.getBaseStringOnlyWithoutRelative())
         val into = if (args.hasGroup("into")) args.getString("into").let { source.inventory.getItem(it) } ?: source.thing else source.thing
 
         args.pickThing(source, items, "take")

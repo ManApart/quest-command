@@ -20,6 +20,20 @@ enum class Relative(val desc: String, val isRelative: (Thing, Thing) -> Boolean,
                 Vector(x, y, z + dimensions.z)
             }
         }),
+    IN(
+        "in",
+        { a, b ->
+            val dimensions = b.getDimensions()
+            a.position.withinX(b.position, dimensions)
+                    && a.position.withinY(b.position, dimensions)
+                    && a.position.withinZ(b.position, dimensions)
+        },
+        { t ->
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x, y, z + dimensions.z / 2)
+            }
+        }),
     NORTH_SIDE(
         "at the north side of",
         { a, b ->
@@ -76,21 +90,9 @@ enum class Relative(val desc: String, val isRelative: (Thing, Thing) -> Boolean,
                 Vector(x - dimensions.x / 2, y, z)
             }
         }),
-    IN(
-        "in",
-        { a, b ->
-            val dimensions = b.getDimensions()
-            a.position.withinX(b.position, dimensions)
-                    && a.position.withinY(b.position, dimensions)
-                    && a.position.withinZ(b.position, dimensions)
-        },
-        { t ->
-            val dimensions = t.getDimensions()
-            with(t.position) {
-                Vector(x, y, z + dimensions.z / 2)
-            }
-        }),
     ;
+
+    fun splitLine(line: String) = line.split(name.lowercase(), name.lowercase().replace("_", " "))
 }
 
 fun Thing.isOn(other: Thing) = Relative.ON.isRelative(this, other)
@@ -107,4 +109,11 @@ fun List<Thing>.getRelativeThings(): Relations {
             Relative.entries.firstOrNull { it.isRelative(a, o) }?.let { a to Pair(it, o) }
         }
     }.toMap()
+}
+
+fun String.splitByRelative(): List<String> {
+    val delims = Relative.entries.flatMap { op ->
+        listOf(op.name.lowercase(), op.name.lowercase().replace("_", " "))
+    }.map { " $it " }
+    return split(*delims.toTypedArray())
 }

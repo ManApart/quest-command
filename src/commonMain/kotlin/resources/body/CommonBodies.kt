@@ -32,7 +32,7 @@ class CommonBodies : BodyResource {
             parts("Canine Torso", "Canine Head", "Small Claws")
         }
         body("Tree") {
-            dimensions(1, 1, 15)
+            dimensions(2, 2, 15)
             mat(WOOD)
             parts("Trunk", "Branches")
         }
