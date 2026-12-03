@@ -13,7 +13,7 @@ class Food : ItemResource {
 
     override suspend fun values() = things {
         thing("Apple") {
-            material(FOOD)
+            body { mat(FOOD) }
             description("It glistens and smells of spring blossoms.")
             props {
                 value(HEAL_AMOUNT, 1)
@@ -23,7 +23,7 @@ class Food : ItemResource {
         }
 
         thing("Apple Pie") {
-            material(FOOD)
+            body { mat(FOOD) }
             description("Its golden brown crust smells delicious.")
             props {
                 value(HEAL_AMOUNT, 10)
@@ -34,7 +34,7 @@ class Food : ItemResource {
         }
 
         thing("Wheat Bundle") {
-            material(FOOD)
+            body { mat(FOOD) }
             description("It's stems lightly scratch your hands.")
             extends(burnable.get())
             param(ParameterStrings.FIRE_HEALTH, 1)
@@ -47,7 +47,7 @@ class Food : ItemResource {
         }
 
         thing("Wheat Flour") {
-            material(FOOD)
+            body { mat(FOOD) }
             description("The finely ground wheat looks almost like silver sand.")
             props {
                 value(WEIGHT, 1)
@@ -56,7 +56,7 @@ class Food : ItemResource {
         }
 
         thing("Dough") {
-            material(FOOD)
+            body { mat(FOOD) }
             description("It may not be of much value alone, but it forms the base of many a great meal.")
             props {
                 value(WEIGHT, 1)
@@ -64,7 +64,7 @@ class Food : ItemResource {
         }
 
         thing("Poor Quality Meat") {
-            material(FLESH)
+            body { mat(FLESH) }
             description("It's pale and oily.")
             props {
                 value(WEIGHT, 1)

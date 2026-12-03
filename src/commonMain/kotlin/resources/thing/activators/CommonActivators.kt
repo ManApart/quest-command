@@ -21,7 +21,7 @@ class CommonActivators : ActivatorResource {
 
     override suspend fun values() = things {
         thing("Apple Tree") {
-            material(WOOD)
+            body { mat(WOOD) }
             description("The apple tree's gnarled branches provide good footholds, and sparks of ruby dance among the emerald leaves.")
             body("tree")
             props {
@@ -36,7 +36,7 @@ class CommonActivators : ActivatorResource {
             behavior("Climbable")
         }
         thing("Tree") {
-            material(WOOD)
+            body { mat(WOOD) }
             description("The tree is small and sturdy.")
             body("tree")
             props {
@@ -49,7 +49,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Apple Tree Branches") {
-            material(WOOD)
+            body { mat(WOOD) }
             extends(burnable.get())
             description("The branches are too thin to sit on comfortably, but their leaves rustle contentedly.")
             param(FIRE_HEALTH to 5, ITEM_NAME to "Apple Tree Branches")
@@ -60,7 +60,7 @@ class CommonActivators : ActivatorResource {
 
         thing("Wheat Field") {
             extends(burnable.get())
-            material(PLANT)
+            body { mat(PLANT) }
             description("The golden shafts of wheat whisper as they brush against each other.")
             sound(5, "a faint rustling sound")
             param(FIRE_HEALTH to 2, ITEM_NAME to "Wheat Field")
@@ -78,7 +78,7 @@ class CommonActivators : ActivatorResource {
 
         thing("Logs") {
             extends(burnable.get())
-            material(WOOD)
+            body { mat(WOOD) }
             description("A pile of logs.")
             param(FIRE_HEALTH to 5, ITEM_NAME to "Ash")
             props {
@@ -87,7 +87,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Well") {
-            material(STONE)
+            body { mat(STONE) }
             description("The well's smoothed stones seem at once immovable and soft, as if they are a natural part of the terrain.")
             props {
                 tag("Water Source")
@@ -95,7 +95,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Kanbara Gate (Open)") {
-            material(IRON)
+            body { mat(IRON) }
             description("The gate is large but not immovable.")
             props {
                 tag("Door")
@@ -113,7 +113,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Kanbara Gate (Closed)") {
-            material(IRON)
+            body { mat(IRON) }
             description("The gate is large but not immovable.")
             props {
                 tag("Door")
@@ -144,7 +144,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Grain Chute") {
-            material(STONE)
+            body { mat(STONE) }
             description("Placing grain in this chute will mill it. The milled grain can be picked up from the grain bin below.")
             body("Grain Chute")
             props {
@@ -161,7 +161,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Grain Bin") {
-            material(STONE)
+            body { mat(STONE) }
             description("Place grain in the chute above to pick up the milled contents here.")
             body("Grain Bin")
             props {
@@ -171,7 +171,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Stairs") {
-            material(WOOD)
+            body { mat(WOOD) }
             description("The stairs lead to another floor.")
             body("Stairs")
             props {
@@ -181,7 +181,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("City Wall") {
-            material(STONE)
+            body { mat(STONE) }
             description("The squared stones rise high and straight.")
             body("City Wall")
             props {
@@ -191,13 +191,13 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Wall Crack") {
-            material(STONE)
+            body { mat(STONE) }
             description("This crack is large enough to squeeze through.")
             body("Wall Crack")
         }
 
         thing("Wall Scone") {
-            material(IRON)
+            body { mat(IRON) }
             description("The torch is wrought with iron against the wall.")
             props {
                 value(LIGHT, 7)
@@ -217,7 +217,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Smithing Supply Chest") {
-            material(WOOD)
+            body { mat(WOOD) }
             description("The over-thick iron banding is a giveaway that this is usually used for smithing supplies.")
             body("Medium Container")
             item("Bronze Ingot", "Leather")
@@ -228,7 +228,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Simple Bed") {
-            material(WOOD)
+            body { mat(WOOD) }
             description("A simple, unadorned bed.")
             behavior("Rest")
             props {

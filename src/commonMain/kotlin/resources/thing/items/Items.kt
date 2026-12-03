@@ -16,7 +16,9 @@ class Items : ItemResource {
     override suspend fun values() = things {
 
         thing("Tinder Box") {
-            material(CLOTH)
+            body {
+                mat(CLOTH)
+            }
             description("This can light flammable things on fire.")
             props {
                 value("weight", 1)
@@ -25,12 +27,16 @@ class Items : ItemResource {
         }
 
         thing("Ash") {
-            material(DIRT)
+            body {
+                mat(DIRT)
+            }
             description("The result of a fire's unconstrained hunger.")
         }
 
         thing("Pie Tin") {
-            material(IRON)
+            body {
+                mat(IRON)
+            }
             description("The tin ring is slightly bronzed from repeated trips through fire.")
             props {
                 value("weight", 1)
@@ -38,7 +44,9 @@ class Items : ItemResource {
         }
 
         thing("Bucket") {
-            material(WOOD)
+            body {
+                mat(WOOD)
+            }
             description("Any empty bucket that can be filled with liquids. Avoid kicking it.")
             props {
                 value("weight", 1)
@@ -46,7 +54,9 @@ class Items : ItemResource {
         }
 
         thing("Bucket of Water") {
-            material(WOOD)
+            body {
+                mat(WOOD)
+            }
             description("Looks clean enough.")
             props {
                 value("weight", 2)
@@ -54,7 +64,9 @@ class Items : ItemResource {
         }
 
         thing("Pot") {
-            material(DIRT)
+            body {
+                mat(DIRT)
+            }
             description("An empty pot that can be filled with fine grained solids.")
             props {
                 value("weight", 1)
@@ -62,7 +74,9 @@ class Items : ItemResource {
         }
 
         thing("Apple Pie Recipe") {
-            material(CLOTH)
+            body {
+                mat(CLOTH)
+            }
             description("It's a recipe to make Apple Pie")
             props {
                 value("weight", 0)
@@ -71,7 +85,9 @@ class Items : ItemResource {
         }
 
         thing("Lantern") {
-            material(IRON)
+            body {
+                mat(IRON)
+            }
             description("The metal cage is battered, and the glass seems to seep down towards the base.")
             props {
                 value("fireHealth", 2)
@@ -82,7 +98,9 @@ class Items : ItemResource {
         }
 
         thing("Leather") {
-            material(LEATHER)
+            body {
+                mat(LEATHER)
+            }
             description("It's odd to think this was once something's skin.")
             props {
                 tag(SMALL)
@@ -90,7 +108,9 @@ class Items : ItemResource {
         }
 
         thing("Bronze Ingot") {
-            material(BRONZE)
+            body {
+                mat(BRONZE)
+            }
             description("A bar of pure metal, ready to be worked into something more.")
             props {
                 tag("Ingot", SMALL)
@@ -98,7 +118,9 @@ class Items : ItemResource {
         }
 
         thing("Iron Ingot") {
-            material(IRON)
+            body {
+                mat(IRON)
+            }
             description("A bar of pure metal, ready to be worked into something more.")
             props {
                 tag("Ingot", SMALL)
@@ -106,7 +128,9 @@ class Items : ItemResource {
         }
 
         thing("Gem") {
-            material("Emerald")
+            body {
+                mat("Emerald")
+            }
             description("A shining gemstone.")
             props {
                 tag( "Gem", SMALL)

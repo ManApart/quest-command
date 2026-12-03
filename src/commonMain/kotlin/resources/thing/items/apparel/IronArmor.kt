@@ -13,7 +13,9 @@ class IronArmor : ItemResource {
 
     override suspend fun values() = things {
         thing("Iron Half Helm") {
-            material(IRON)
+            body {
+                mat(IRON)
+            }
             description("The leather padding is worn, but the iron shell should protect your skull.")
             props {
                 value("weight", 5)
@@ -23,7 +25,9 @@ class IronArmor : ItemResource {
         }
 
         thing("Iron Chest Plate") {
-            material(IRON)
+            body {
+                mat(IRON)
+            }
             description("Pits, dents, and scars are scattered across both front and back plates.")
             props {
                 value("weight", 10)
@@ -33,7 +37,9 @@ class IronArmor : ItemResource {
         }
 
         thing("Iron Grieves") {
-            material(IRON)
+            body {
+                mat(IRON)
+            }
             description("These are as heavy as you'd expect.")
             props {
                 value("weight", 10)

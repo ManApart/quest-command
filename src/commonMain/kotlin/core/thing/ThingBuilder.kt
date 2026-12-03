@@ -54,7 +54,6 @@ class ThingBuilder(internal val name: String) {
     private var mindP: MindP? = null
     private var mindInitializer: Mind.() -> Unit = {}
     private var body: Body? = null
-    private var bodyMaterial: String = DEFAULT_MATERIAL.name
     private var bodyName: String? = null
     private var bodyBuilder: (BodyBuilder.() -> Unit)? = null
     private var location: LocationNode? = null
@@ -73,9 +72,8 @@ class ThingBuilder(internal val name: String) {
 
         val possibleBodyName = (bodyName ?: basesR.firstNotNullOfOrNull { it.bodyName })
         val possibleBody = body ?: basesR.firstNotNullOfOrNull { it.body }
-        val bodyMat = (listOf(bodyMaterial) + basesR.map { it.bodyMaterial }).firstOrNull { it != DEFAULT_MATERIAL.name } ?: DEFAULT_MATERIAL.name
         val builders = bases.mapNotNull { it.bodyBuilder } + listOfNotNull(bodyBuilder)
-        val body = discernBody(possibleBody, possibleBodyName, builders, bodyMat)
+        val body = discernBody(possibleBody, possibleBodyName, builders)
 
         val allBehaviors = (behaviors + bases.flatMap { it.behaviors }).map { BehaviorManager.getBehavior(it) }
         val ai = ai ?: basesR.firstNotNullOfOrNull { it.ai } ?: discernAI(props)
@@ -215,10 +213,6 @@ class ThingBuilder(internal val name: String) {
         this.bodyBuilder = initializer
     }
 
-    fun material(material: String) {
-        this.bodyMaterial = material
-    }
-
     fun location(location: LocationNode) {
         this.location = location
     }
@@ -281,30 +275,26 @@ class ThingBuilder(internal val name: String) {
         }
     }
 
-    private fun discernBody(possibleBody: Body?, possibleBodyName: String?, builders: List<BodyBuilder.() -> Unit>, bodyMat: String): Body {
+    private fun discernBody(possibleBody: Body?, possibleBodyName: String?, builders: List<BodyBuilder.() -> Unit>): Body {
         val body = possibleBody ?: possibleBodyName?.takeIf { BodyManager.bodyExists(it) }?.let { BodyManager.getBody(it) }
 
         return when {
             body != null && builders.isNotEmpty() -> {
                 val unbuilt = unBuild(body)
-                val builder = BodyBuilder(body.name, bodyMat)
+                val builder = BodyBuilder(body.name)
                 builder.apply(unbuilt)
                 builders.forEach { builder.apply(it) }
                 builder.build()
             }
 
             body != null -> body
-            possibleBodyName != null && builders.isNotEmpty() ->{
-                val builder = BodyBuilder(possibleBodyName, bodyMat)
-                builders.forEach { builder.apply(it) }
-                builder.build()
-            }
+
             builders.isNotEmpty() -> {
                 val builder = BodyBuilder(possibleBodyName ?: name)
                 builders.forEach { builder.apply(it) }
                 builder.build()
             }
-            MaterialManager.getMaterial(bodyMat) != DEFAULT_MATERIAL -> Body(MaterialManager.getMaterial(bodyMat))
+
             else -> NONE
         }
     }
