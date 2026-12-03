@@ -21,7 +21,7 @@ data class Body(
     val parts: NameSearchableList<BodyPart> = emptyList<BodyPart>().toNameSearchableList(),
 ) : Named {
     constructor(source: Body) : this(source.name, source.baseMaterial, source.dimensions.copy(), source.parts.map { it.copy() }.toNameSearchableList())
-    constructor(mat: Material): this(baseMaterial = mat, parts = NameSearchableList(BodyPart("None", mat)))
+    constructor(mat: Material) : this(baseMaterial = mat, parts = NameSearchableList(BodyPart("None", mat)))
 
     val core = parts.firstOrNull() ?: NO_PART
     val blockHelper = BlockHelper()

@@ -131,7 +131,10 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Range") {
-            material(IRON)
+            body {
+                mat(IRON)
+                dimensions(3, 2, 5)
+            }
             description("The old metal is pitted, but its belly glows a contented orange.")
             props {
                 value("fireHealth", 2)

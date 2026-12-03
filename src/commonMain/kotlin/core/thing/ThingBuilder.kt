@@ -299,6 +299,11 @@ class ThingBuilder(internal val name: String) {
                 builders.forEach { builder.apply(it) }
                 builder.build()
             }
+            builders.isNotEmpty() -> {
+                val builder = BodyBuilder(possibleBodyName ?: name)
+                builders.forEach { builder.apply(it) }
+                builder.build()
+            }
             MaterialManager.getMaterial(bodyMat) != DEFAULT_MATERIAL -> Body(MaterialManager.getMaterial(bodyMat))
             else -> NONE
         }

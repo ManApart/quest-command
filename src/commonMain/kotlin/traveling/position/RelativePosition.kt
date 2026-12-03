@@ -104,7 +104,7 @@ fun List<Thing>.getRelativeThings(): Relations {
     val base = sortedBy { it.getSize() }
     return base.mapIndexedNotNull { i, a ->
         base.subList(i, base.size).firstNotNullOfOrNull { o ->
-            Relative.entries.firstOrNull { it.isRelative(a, o) }?.let { a to Pair(it, o) }
+            Relative.entries.firstOrNull { a != o && it.isRelative(a, o) }?.let { a to Pair(it, o) }
         }
     }.toMap()
 }

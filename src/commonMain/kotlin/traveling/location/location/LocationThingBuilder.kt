@@ -101,7 +101,7 @@ fun Thing.adjust(base: LocationThing, things: Map<String, Thing>) {
 
     if (base.relativeReference != null && base.relative != null) {
         val target = things[base.relativeReference] ?: throw IllegalStateException("${base.name} references (${base.relative.name}) missing thing ${base.relativeReference}")
-        if (getSize() >= target.getSize()) throw IllegalStateException("$name must be smaller than ${target.name} that it references")
+//        if (getSize() >= target.getSize()) throw IllegalStateException("$name must be smaller than ${target.name} that it references")
 
         position += base.relative.getPosition(target)
     }

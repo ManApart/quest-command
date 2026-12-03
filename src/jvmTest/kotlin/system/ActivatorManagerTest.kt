@@ -55,8 +55,8 @@ class ActivatorManagerTest {
             DependencyInjector.setImplementation(ActivatorsCollection::class, mock)
             ActivatorManager.reset()
 
-            val thing = LocationThing("Thing", null, NO_VECTOR, mapOf("key" to "value"))
-            val result = ActivatorManager.getActivatorsFromLocationThings(listOf(thing)).first()
+            val thing = LocationThing("Thing", null, null, null, NO_VECTOR, mapOf("key" to "value"))
+            val result = ActivatorManager.getActivatorsFromLocationThings(listOf(thing)).first().second
 
             assertEquals("This is a value", result.description)
         }
@@ -72,8 +72,8 @@ class ActivatorManagerTest {
             DependencyInjector.setImplementation(ActivatorsCollection::class, mock)
             ActivatorManager.reset()
 
-            val thing = LocationThing("Thing", null, NO_VECTOR, mapOf("destination" to "resort"))
-            val result = ActivatorManager.getActivatorsFromLocationThings(listOf(thing)).first()
+            val thing = LocationThing("Thing", null, null, null, NO_VECTOR, mapOf("destination" to "resort"))
+            val result = ActivatorManager.getActivatorsFromLocationThings(listOf(thing)).first().second
 
             assertEquals("resort", result.description)
         }
