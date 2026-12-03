@@ -1,10 +1,8 @@
 package traveling.arrive
 
-import core.GameState.player
 import core.events.EventListener
 import core.history.display
 import core.history.displayToMe
-import core.history.displayToOthers
 import core.utility.asSubject
 import core.utility.withS
 

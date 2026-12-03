@@ -205,7 +205,10 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Forge") {
-            material(IRON)
+            body {
+                mat(IRON)
+                dimensions(3, 3, 5)
+            }
             description("The large plates of iron seethe and glow.")
             props {
                 value("fireHealth", 20)
