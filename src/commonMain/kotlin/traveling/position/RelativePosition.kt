@@ -20,20 +20,6 @@ enum class Relative(val desc: String, val isRelative: (Thing, Thing) -> Boolean,
                 Vector(x, y, z + dimensions.z)
             }
         }),
-    IN(
-        "in",
-        { a, b ->
-            val dimensions = b.getDimensions()
-            a.position.withinX(b.position, dimensions)
-                    && a.position.withinY(b.position, dimensions)
-                    && a.position.withinZ(b.position, dimensions)
-        },
-        { t ->
-            val dimensions = t.getDimensions()
-            with(t.position) {
-                Vector(x, y, z + dimensions.z / 2)
-            }
-        }),
     NORTH_SIDE(
         "at the north side of",
         { a, b ->
@@ -90,6 +76,20 @@ enum class Relative(val desc: String, val isRelative: (Thing, Thing) -> Boolean,
                 Vector(x - dimensions.x / 2, y, z)
             }
         }),
+    IN(
+        "in",
+        { a, b ->
+            val dimensions = b.getDimensions()
+            a.position.withinX(b.position, dimensions)
+                    && a.position.withinY(b.position, dimensions)
+                    && a.position.withinZ(b.position, dimensions)
+        },
+        { t ->
+            val dimensions = t.getDimensions()
+            with(t.position) {
+                Vector(x, y, z + dimensions.z / 2)
+            }
+        }),
     ;
 }
 
@@ -103,8 +103,8 @@ fun Thing.isAgainstWest(other: Thing) = Relative.WEST_SIDE.isRelative(this, othe
 fun List<Thing>.getRelativeThings(): Relations {
     val base = sortedBy { it.getSize() }
     return base.mapIndexedNotNull { i, a ->
-        base.subList(i, base.size).firstNotNullOfOrNull { o ->
-            Relative.entries.firstOrNull { a != o && it.isRelative(a, o) }?.let { a to Pair(it, o) }
+        base.subList(i + 1, base.size).filter { it.getSize() > 0 }.firstNotNullOfOrNull { o ->
+            Relative.entries.firstOrNull { it.isRelative(a, o) }?.let { a to Pair(it, o) }
         }
     }.toMap()
 }

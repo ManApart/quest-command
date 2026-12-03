@@ -132,12 +132,13 @@ class CommonLocations : LocationResource {
             activator("Apple Tree")
             item("Apple") {
                 location("high in the branches")
-                within("Apple Tree", z = 15)
+                within("Apple Tree", z = 3)
             }
             item("Apple") {
                 againstNorth("Apple Tree")
             }
             item("Dulled Hatchet") {
+                location("leaning against the bark")
                 againstNorth("Apple Tree")
             }
         }

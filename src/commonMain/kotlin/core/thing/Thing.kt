@@ -67,7 +67,7 @@ data class Thing(
         val location = if (position == NO_VECTOR) "" else " $position"
         val count = if (properties.getCount() != 1) "" + properties.getCount() + "x " else ""
 
-        return count + name + relation + description + location
+        return count + name + description + relation + location
     }
 
     fun isPlayer() = GameState.getPlayer(this) != null
@@ -246,5 +246,5 @@ suspend fun List<Thing>.perceivedBy(source: Thing): List<Thing> {
 }
 
 fun List<Thing>.toThingString(relations: Relations = emptyMap()): String {
-    return joinToString(", ") { it.getDisplayName(relations) }
+    return sortedByDescending { it.getSize() }.joinToString(", ") { it.getDisplayName(relations) }
 }
