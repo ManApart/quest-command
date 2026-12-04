@@ -45,7 +45,7 @@ class CommandValidator {
         var warnings = 0
         val aliases = mutableMapOf<String, Command>()
         commands.forEach { command ->
-            command.getAliases().forEach {
+            command.getAliases().map { it.lowercase() }.forEach {
                 if (aliases.containsKey(it)) {
                     println("WARN: Alias '$it' exists for both ${command::class.simpleName} and ${aliases[it]!!::class.simpleName}")
                     warnings++

@@ -18,7 +18,7 @@ class CastCommand : Command() {
     }
 
     override fun getAliases(): List<String> {
-        return listOf("Cast", "word", "c")
+        return listOf("Cast", "c")
     }
 
     override fun getDescription(): String {

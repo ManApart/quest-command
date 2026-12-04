@@ -13,7 +13,7 @@ import traveling.location.network.LocationNode
 
 class TravelInDirectionCommand : Command() {
     override fun getAliases(): List<String> {
-        return listOf("Direction") + Direction.entries.flatMap { listOf(it.name, it.shortcut) }
+        return listOf("Direction") + Direction.entries.flatMap { listOf(it.name, it.shortcut) }.filter { it != "none" }
     }
 
     override fun getDescription(): String {

@@ -15,7 +15,7 @@ import core.utility.filterUniqueByName
 class PutItemCommand : core.commands.Command() {
 
     override fun getAliases(): List<String> {
-        return listOf("Put", "Give", "place", "store")
+        return listOf("Put", "Give", "Store")
     }
 
     override fun getDescription(): String {

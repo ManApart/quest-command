@@ -57,7 +57,7 @@ class DropItemCommand : core.commands.Command() {
         }
     }
 
-    private suspend fun dropItem(source: Thing, args: Args, position: Vector) {
+    private fun dropItem(source: Thing, args: Args, position: Vector) {
         val item = source.inventory.getItem(args.getBaseString())
         if (item != null) {
             EventManager.postEvent(PlaceItemEvent(source, item, position))
