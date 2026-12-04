@@ -55,6 +55,11 @@ class TakeItemCommand : core.commands.Command() {
         val items = if (args.isEmpty()) loc.getItems() else loc.getItems(args.getBaseStringOnlyWithoutRelative())
         val into = if (args.hasGroup("into")) args.getString("into").let { source.inventory.getItem(it) } ?: source.thing else source.thing
 
+        if (items.isEmpty()){
+            source.displayToMe("Found nothing to take.")
+            return
+        }
+
         args.pickThing(source, items, "take")
             ?.let { EventManager.postEvent(TakeItemEvent(source.thing, it, into)) }
     }

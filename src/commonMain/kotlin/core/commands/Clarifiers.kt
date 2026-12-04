@@ -7,6 +7,7 @@ import core.utility.capitalize2
 import core.utility.getByName
 import traveling.position.NO_VECTOR
 import traveling.position.Relative
+import traveling.position.getOperator
 
 suspend fun List<Thing>.pickThing(source: Player, verb: String, name: String? = null, nth: Int? = null): Thing? {
     return pickThing(source, "${verb.capitalize2()} which?", { item -> "$verb $item" }, name, nth)
@@ -54,9 +55,7 @@ suspend fun List<Thing>.pickThing(source: Player, message: String, cmd: (String)
 
 private suspend fun List<Thing>.filteredRelative(source: Player, name: String?): List<Thing>? {
     if (name == null || isEmpty()) return this
-    val nameParts = name.split(" ")
-    val op = Relative.entries.firstOrNull { r -> nameParts.contains(r.name.lowercase()) }
-    if (op == null) return this
+    val op = name.getOperator() ?: return this
     val targetName = op.splitLine(name).getOrNull(1)
     val targets = targetName?.let { source.thing.currentLocation().getThings(it) }
     if (targets == null) {

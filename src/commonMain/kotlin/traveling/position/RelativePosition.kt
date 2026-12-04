@@ -92,7 +92,9 @@ enum class Relative(val desc: String, val isRelative: (Thing, Thing) -> Boolean,
         }),
     ;
 
-    fun splitLine(line: String) = line.split(name.lowercase(), name.lowercase().replace("_", " "))
+    val delims = listOf(name.lowercase(), name.lowercase().replace("_", " ")).map { " $it " }
+
+    fun splitLine(line: String) = line.split(*delims.toTypedArray())
 }
 
 fun Thing.isOn(other: Thing) = Relative.ON.isRelative(this, other)
@@ -112,8 +114,10 @@ fun List<Thing>.getRelativeThings(): Relations {
 }
 
 fun String.splitByRelative(): List<String> {
-    val delims = Relative.entries.flatMap { op ->
-        listOf(op.name.lowercase(), op.name.lowercase().replace("_", " "))
-    }.map { " $it " }
+    val delims = Relative.entries.flatMap { it.delims.toList() }
     return split(*delims.toTypedArray())
+}
+
+fun String.getOperator(): Relative? {
+    return Relative.entries.firstOrNull { r -> r.delims.any { contains(it) } }
 }

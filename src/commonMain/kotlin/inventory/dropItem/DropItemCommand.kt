@@ -10,11 +10,12 @@ import core.history.displayToMe
 import core.thing.Thing
 import traveling.location.weather.WeatherManager
 import traveling.position.Vector
+import traveling.position.getOperator
 
 class DropItemCommand : core.commands.Command() {
 
     override fun getAliases(): List<String> {
-        return listOf("Drop", "Place")
+        return listOf("Drop", "Place", "dd")
     }
 
     override fun getDescription(): String {
@@ -24,7 +25,8 @@ class DropItemCommand : core.commands.Command() {
     override fun getManual(): String {
         return """
 	Drop <item> - Drop an item an item from your inventory.
-	Place <item> at <vector> - Place the item at a specific place."""
+	Place <item> at <vector> - Place the item at a specific place.
+    Place <item> on Range"""
     }
 
     override fun getCategory(): List<String> {
@@ -41,12 +43,23 @@ class DropItemCommand : core.commands.Command() {
 
     override suspend fun execute(source: Player, keyword: String, args: List<String>) {
         val arguments = Args(args, delimiters = listOf("at"))
-        val vector = parseVector(args) ?: source.position
+        val vector = parsePosition(arguments, source)
         when {
             arguments.isEmpty() -> clarifyItemToDrop(source)
+            vector == null -> {}
             arguments.hasBase() -> dropItem(source.thing, arguments, vector)
             else -> source.displayToMe("Drop what? Try 'drop <item>'.")
         }
+    }
+
+    private suspend fun parsePosition(args: Args, source: Player): Vector? {
+        val op = args.getBaseString().getOperator() ?: return parseVector(args.getGroup("at")) ?: source.position
+
+        val targetName = op.splitLine(args.getBaseString()).last()
+        val target = source.location.getLocation().getThings(targetName).firstOrNull()
+        return if (target != null) {
+            op.getPosition(target)
+        } else null
     }
 
     private suspend fun clarifyItemToDrop(source: Player) {
@@ -58,15 +71,11 @@ class DropItemCommand : core.commands.Command() {
     }
 
     private fun dropItem(source: Thing, args: Args, position: Vector) {
-        val item = source.inventory.getItem(args.getBaseString())
+        val item = source.inventory.getItem(args.getBaseStringOnlyWithoutRelative())
         if (item != null) {
             EventManager.postEvent(PlaceItemEvent(source, item, position))
         } else {
-            source.displayToMe("Couldn't find ${args.getBaseString()}")
+            source.displayToMe("Couldn't find ${args.getBaseStringOnlyWithoutRelative()}")
         }
     }
-
-
-
-
 }
