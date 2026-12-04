@@ -210,6 +210,10 @@ data class Thing(
         return body.getHeight(properties.values.getDouble(SCALE, 1.0))
     }
 
+    fun getTop(): Int {
+        return position.z + getHeight()
+    }
+
     fun getRange(): Int {
         return body.getRange(properties.values.getDouble(SCALE, 1.0))
     }
