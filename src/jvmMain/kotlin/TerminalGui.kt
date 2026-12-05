@@ -22,12 +22,12 @@ object CSS {
     val font = Font("Monaco", Font.PLAIN, 20)
 }
 
-fun runInGui() {
+fun runInGui(initialCommand: String?) {
     println("Starting gui")
-    TerminalGui()
+    TerminalGui(initialCommand)
 }
 
-class TerminalGui : JFrame() {
+class TerminalGui(initialCommand: String?) : JFrame() {
     private val output: JTextArea
     private val suggestionsArea: JTextArea
     private val prompt: JTextField
@@ -121,6 +121,7 @@ class TerminalGui : JFrame() {
 
         runBlocking {
             CommandParsers.parseInitialCommand(GameState.player)
+            initialCommand?.let { CommandParsers.parseCommand(GameState.player, it) }
             updateOutput(GameState.player)
             prompt.grabFocus()
             pack()
