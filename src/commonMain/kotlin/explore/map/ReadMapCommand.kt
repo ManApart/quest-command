@@ -34,14 +34,15 @@ class ReadMapCommand : Command() {
     }
 
     override suspend fun execute(source: Player, keyword: String, args: List<String>) {
-        val arguments = Args(args)
+        val arguments = Args(args, flags = listOf("v"))
         val depth = arguments.getNumber() ?: 1
-        val otherArgs = args.minus(depth.toString())
+        val otherArgs = arguments.getBaseStringOnly()
+        val visualize = arguments.hasFlag("v")
 
-        when{
+        when {
             arguments.isEmpty() && keyword == "map" -> clarifyDepth(source)
-            otherArgs.isEmpty() -> currentLocation(source, depth)
-            else -> thingLocation(source, otherArgs, depth)
+            otherArgs.isEmpty() -> currentLocation(source, depth, visualize)
+            else -> thingLocation(source, otherArgs, depth, visualize)
         }
     }
 
@@ -53,16 +54,16 @@ class ReadMapCommand : Command() {
         }
     }
 
-    private fun currentLocation(source: Player, depth: Int){
-        EventManager.postEvent(ReadMapEvent(source, source.thing.location, depth))
+    private fun currentLocation(source: Player, depth: Int, visualize: Boolean) {
+        EventManager.postEvent(ReadMapEvent(source, source.thing.location, depth, visualize))
     }
 
-    private fun thingLocation(source: Player, args: List<String>, depth: Int){
-        val thing = LocationManager.findLocationInAnyNetwork(source.thing, args.joinToString(" "))
+    private fun thingLocation(source: Player, name: String, depth: Int, visualize: Boolean) {
+        val thing = LocationManager.findLocationInAnyNetwork(source.thing, name)
         if (thing != null) {
-            EventManager.postEvent(ReadMapEvent(source, thing, depth))
+            EventManager.postEvent(ReadMapEvent(source, thing, depth, visualize))
         } else {
-            println("Could not find ${args.joinToString(" ")} on the map.")
+            println("Could not find $name on the map.")
         }
     }
 

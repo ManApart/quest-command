@@ -23,7 +23,7 @@ class ReadMap : EventListener<ReadMapEvent>() {
         val ignoreHidden = !GameState.getDebugBoolean(DebugType.MAP_SHOW_ALL_LOCATIONS)
         val routes = RouteNeighborFinder(event.thing, event.depth, ignoreHidden, ignoreHidden, event.source).getNeighbors()
 
-        visualizeMap(routes)
+        if (event.visualize) visualizeMap(routes)
 
         return if (routes.isNotEmpty()) {
             val input = mutableListOf(listOf("Name", "Distance", "Direction Path"))
