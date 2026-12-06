@@ -1,10 +1,11 @@
 package explore.map
 
+import core.Player
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 //TODO - take configurable command
-actual fun renderMermaid(mermaid: String) {
+actual fun renderMermaid(source: Player, mermaid: String) {
     try {
         val proc = ProcessBuilder("mmaid")
             .redirectOutput(ProcessBuilder.Redirect.INHERIT)

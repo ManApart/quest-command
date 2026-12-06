@@ -1,5 +1,8 @@
 package explore.map
 
-actual fun renderMermaid(mermaid: String) {
-    println(mermaid)
+import core.Player
+import core.history.displayToMe
+
+actual fun renderMermaid(source: Player, mermaid: String) {
+    source.displayToMe(mermaid)
 }

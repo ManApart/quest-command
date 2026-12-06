@@ -139,6 +139,7 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-html:0.7.5")
                 implementation("io.ktor:ktor-client-js:2.0.1")
                 implementation(npm("localforage", "1.10.0"))
+                implementation(npm("mermaid", "12.4.1"))
             }
         }
         val jsTest by getting

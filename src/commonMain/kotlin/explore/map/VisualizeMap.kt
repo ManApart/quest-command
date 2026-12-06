@@ -1,13 +1,9 @@
 package explore.map
 
+import core.Player
 import traveling.location.Route
 
-/*
-TODO
-- terminal version should take render command (given raw markdown)
-- web version should use a mermaid renderer
- */
-fun visualizeMap(routes: List<Route>) {
+fun visualizeMap(source: Player, routes: List<Route>) {
 
     val locs = routes.flatMap { listOf(it.source, it.destination) }.toSet()
     val locIds = locs.joinToString("\n") {
@@ -22,11 +18,10 @@ fun visualizeMap(routes: List<Route>) {
         $locIds
         $connections
     """.trimIndent()
-    println(mermaid)
     routes.forEach { it.destination }
-    renderMermaid(mermaid)
+    renderMermaid(source, mermaid)
 }
 
 private fun String.toId() = replace(" ", "").lowercase()
 
-expect fun renderMermaid(mermaid: String)
+expect fun renderMermaid(source: Player, mermaid: String)

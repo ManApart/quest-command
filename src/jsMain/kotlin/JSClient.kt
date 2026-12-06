@@ -2,7 +2,6 @@
 
 import core.GameManager
 import core.GameState
-import core.commands.Command
 import core.commands.CommandParsers
 import core.events.EventManager
 import core.history.GameLogger
@@ -111,7 +110,7 @@ fun addHistoryMessageAfterCallback(message: String) {
 
 fun updateOutput() {
     val history = GameLogger.getMainHistory().history
-    outputDiv.innerHTML = history.subList(historyStart, history.size).filter { it.input.isNotBlank() || it.outPut.isNotEmpty() }.joinToString("<br>") { it.toHtml() }
+    outputDiv.innerHTML = history.subList(historyStart, history.size).filter { it.input.isNotBlank() || it.outPut.isNotEmpty() }.joinToString("\n") { it.toHtml() }
     //TODO - implement response options if connected to server
     if (!isConnectedToServer()) {
         val suggestions = CommandParsers.getParser(GameState.player).getResponseRequest()?.getOptions()?.associateWith { it } ?: defaultSuggestions(history.last())
@@ -123,7 +122,19 @@ fun updateOutput() {
 }
 
 private fun InputOutput.toHtml(): String {
-    return "<br/>> $input<br/>${outPut.joinToString("<br/>") { it.replace("<", "`").replace(">", "`").replace("\n", "<br/>") }}"
+    val outputText = outPut.filter { !it.trim().startsWith("graph TD") }.joinToString("<br/>") { it.replace("<", "`").replace(">", "`").replace("\n", "<br/>") }
+
+    val map = outPut.firstOrNull { it.trim().startsWith("graph TD") }?.let { "<div>${it.replace(">", "-")}</div>" } ?: ""
+
+    return """
+    |$map
+    |<pre>
+    | > $input<br/>
+    | $outputText
+    |</pre>
+    """.trimMargin()
+//    return "<br/>> $input<br/>${outPut.filter { !it.trim().startsWith("graph TD") }.joinToString("<br/>") { it.replace("<", "`").replace(">", "`").replace("\n", "<br/>") }}"
+
 }
 
 private fun scrollToBottom() {
