@@ -16,7 +16,14 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.await
 import kotlinx.coroutines.launch
 import kotlinx.dom.addClass
+import kotlinx.dom.createElement
 import kotlinx.dom.removeClass
+import kotlinx.html.TagConsumer
+import kotlinx.html.div
+import kotlinx.html.dom.append
+import kotlinx.html.pre
+import kotlinx.html.svg
+import kotlinx.html.unsafe
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.w3c.dom.HTMLButtonElement
@@ -28,7 +35,7 @@ import system.connection.WebClient
 import system.help.getCommandGroups
 import system.persistance.createDB
 
-private lateinit var outputDiv: Element
+private lateinit var outputDiv: HTMLElement
 private lateinit var prompt: HTMLInputElement
 private lateinit var loading: Element
 private lateinit var suggestionsDiv: Element
@@ -45,7 +52,7 @@ fun main() {
 }
 
 fun Document.startClient() {
-    outputDiv = getElementById("output-block")!!
+    outputDiv = el("output-block")
     prompt = getElementById("prompt")!! as HTMLInputElement
     suggestionsDiv = getElementById("suggestions")!!
     loading = getElementById("loading")!!
@@ -58,7 +65,7 @@ fun Document.startClient() {
         window.onkeyup = { keyboardEvent ->
             CoroutineScope(GlobalScope.coroutineContext).launch {
 //        println("Pressed " + keyboardEvent.key)
-                when  {
+                when {
                     (keyboardEvent.key == "Enter" || keyboardEvent.keyCode == 13) -> {
                         submitCommand(prompt.value)
                     }
@@ -75,7 +82,7 @@ fun Document.startClient() {
                     when (button.id) {
                         "theme-toggle" -> toggleTheme()
                         "submit-prompt" -> submitCommand(prompt.value)
-                        else  -> clickSuggestion(button)
+                        else -> clickSuggestion(button)
                     }
                 } else if (e.target is HTMLObjectElement && (e.target as HTMLObjectElement).parentElement is HTMLButtonElement) {
                     if (((e.target as HTMLObjectElement).parentElement as HTMLButtonElement).id == "theme-toggle") toggleTheme()
@@ -112,7 +119,12 @@ suspend fun addHistoryMessageAfterCallback(message: String) {
 
 suspend fun updateOutput() {
     val history = GameLogger.getMainHistory().history
-    outputDiv.innerHTML = history.subList(historyStart, history.size).filter { it.input.isNotBlank() || it.outPut.isNotEmpty() }.mapIndexed { i, io -> io.toHtml(i) }.joinToString("\n")
+    with(outputDiv.append) {
+        history.subList(historyStart, history.size).filter { it.input.isNotBlank() || it.outPut.isNotEmpty() }.forEachIndexed { i, io ->
+            inputOutPut(io, i)
+        }
+    }
+
     //TODO - implement response options if connected to server
     if (!isConnectedToServer()) {
         val suggestions = CommandParsers.getParser(GameState.player).getResponseRequest()?.getOptions()?.associateWith { it } ?: defaultSuggestions(history.last())
@@ -123,20 +135,16 @@ suspend fun updateOutput() {
     scrollToBottom()
 }
 
-private suspend fun InputOutput.toHtml(i: Int): String {
-    val outputText = outPut.filter { !it.trim().startsWith("graph TD") }.joinToString("<br/>") { it.replace("<", "`").replace(">", "`").replace("\n", "<br/>") }
-
-    val map = outPut.firstOrNull { it.trim().startsWith("graph TD") }?.let { Mermaid.api.render("map-$i", it).await().svg } ?: ""
-
-    return """
-    |$map
-    |<pre>
-    | > $input<br/>
-    | $outputText
-    |</pre>
+private suspend fun TagConsumer<HTMLElement>.inputOutPut(io: InputOutput, i: Int) {
+    val out = io.outPut.filter { !it.trim().startsWith("graph TD") }.joinToString("\n") { it.replace("<", "`").replace(">", "`")}
+    val map = io.outPut.firstOrNull { it.trim().startsWith("graph TD") }?.let { Mermaid.api.render("map-$i", it).await().svg }
+    map?.let { div { unsafe { +it } } }
+    pre {
+        +"""
+        |> ${io.input}
+        |$out
     """.trimMargin()
-//    return "<br/>> $input<br/>${outPut.filter { !it.trim().startsWith("graph TD") }.joinToString("<br/>") { it.replace("<", "`").replace(">", "`").replace("\n", "<br/>") }}"
-
+    }
 }
 
 private fun scrollToBottom() {
@@ -144,9 +152,9 @@ private fun scrollToBottom() {
     (document.getElementById("prompt") as HTMLElement).focus()
 }
 
-private suspend fun clearScreen() {
+private fun clearScreen() {
     historyStart = GameLogger.getMainHistory().history.size
-    updateOutput()
+    outputDiv.innerHTML = ""
 }
 
 private suspend fun tabComplete() {
@@ -236,3 +244,6 @@ private fun Document.toggleColor(id: String, prop: String, color: String) {
         el.unsafeCast<SVGPathElement>().style.setProperty(prop, color)
     }
 }
+
+fun el(id: String) = document.getElementById(id) as HTMLElement
+fun <T> el(id: String) = document.getElementById(id) as T
