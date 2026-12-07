@@ -10,4 +10,6 @@ object GameStateStrings {
     const val SKIP_SAVE_STATS = "skip save stats"
     const val LAST_SAVE_GAME_NAME = "last save character name"
     const val PRINT_WITHOUT_FLUSH = "print without needing to flush histories"
+    const val CLI_MERMAID_ENGINE = "cli mermaid engine"
+    const val CLI_MERMAID_ENGINE_DEFAULT = "mmaid"
 }

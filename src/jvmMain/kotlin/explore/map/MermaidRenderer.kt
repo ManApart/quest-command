@@ -1,13 +1,16 @@
 package explore.map
 
+import core.GameState
+import core.GameStateStrings.CLI_MERMAID_ENGINE
+import core.GameStateStrings.CLI_MERMAID_ENGINE_DEFAULT
 import core.Player
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-//TODO - take configurable command
 actual fun renderMermaid(source: Player, mermaid: String) {
     try {
-        val proc = ProcessBuilder("mmaid")
+        val engine = GameState.properties.values.getString(CLI_MERMAID_ENGINE, CLI_MERMAID_ENGINE_DEFAULT)
+        val proc = ProcessBuilder(engine)
             .redirectOutput(ProcessBuilder.Redirect.INHERIT)
             .redirectError(ProcessBuilder.Redirect.INHERIT)
             .redirectErrorStream(true)

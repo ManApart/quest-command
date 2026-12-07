@@ -1,6 +1,8 @@
 package core
 
 import core.GameStateStrings.AUTO_LOAD
+import core.GameStateStrings.CLI_MERMAID_ENGINE
+import core.GameStateStrings.CLI_MERMAID_ENGINE_DEFAULT
 import core.GameStateStrings.LAST_SAVE_GAME_NAME
 import core.GameStateStrings.PRINT_WITHOUT_FLUSH
 import core.GameStateStrings.SKIP_SAVE_STATS

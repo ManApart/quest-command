@@ -19,7 +19,9 @@ class ReadMapCommand : Command() {
     override fun getManual(): String {
         return """
 	Map *<location> - List your current location (or given location) and the surrounding areas.
-	Map *depth - List neighbors to <depth> levels away from the location."""
+	Map *depth - List neighbors to <depth> levels away from the location.
+    map v - view the map as a mermaid graph. Web has a built in renderer. In CLI, the game expects mmaid to be installed, but can take a custom command instead.
+"""
     }
 
     override fun getCategory(): List<String> {
