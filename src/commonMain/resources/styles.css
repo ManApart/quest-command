@@ -130,6 +130,15 @@ input:focus-visible {
     display: none;
 }
 
+#output-block svg .flowchart-link {
+    stroke: var(--text);
+}
+
+#output-block svg marker .arrowMarkerPath {
+    fill: var(--text);
+    stroke: var(--text);
+}
+
 @media (max-width: 1000px) {
     body {
         font-size: 2.5em;

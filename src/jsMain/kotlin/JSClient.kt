@@ -13,6 +13,7 @@ import kotlinx.browser.window
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.await
 import kotlinx.coroutines.launch
 import kotlinx.dom.addClass
 import kotlinx.dom.removeClass
@@ -38,6 +39,7 @@ private var darkTheme = true
 fun main() {
     window.onload = {
         createDB()
+        initMermaid()
         document.startClient()
     }
 }
@@ -98,7 +100,7 @@ private suspend fun submitCommand(input: String) {
     }
 }
 
-fun addHistoryMessageAfterCallback(message: String) {
+suspend fun addHistoryMessageAfterCallback(message: String) {
     /*
         The history was closed while we were doing the callback, so we need to add to the previous history
         Then refresh the page with the output
@@ -108,9 +110,9 @@ fun addHistoryMessageAfterCallback(message: String) {
     updateOutput()
 }
 
-fun updateOutput() {
+suspend fun updateOutput() {
     val history = GameLogger.getMainHistory().history
-    outputDiv.innerHTML = history.subList(historyStart, history.size).filter { it.input.isNotBlank() || it.outPut.isNotEmpty() }.joinToString("\n") { it.toHtml() }
+    outputDiv.innerHTML = history.subList(historyStart, history.size).filter { it.input.isNotBlank() || it.outPut.isNotEmpty() }.mapIndexed { i, io -> io.toHtml(i) }.joinToString("\n")
     //TODO - implement response options if connected to server
     if (!isConnectedToServer()) {
         val suggestions = CommandParsers.getParser(GameState.player).getResponseRequest()?.getOptions()?.associateWith { it } ?: defaultSuggestions(history.last())
@@ -121,10 +123,10 @@ fun updateOutput() {
     scrollToBottom()
 }
 
-private fun InputOutput.toHtml(): String {
+private suspend fun InputOutput.toHtml(i: Int): String {
     val outputText = outPut.filter { !it.trim().startsWith("graph TD") }.joinToString("<br/>") { it.replace("<", "`").replace(">", "`").replace("\n", "<br/>") }
 
-    val map = outPut.firstOrNull { it.trim().startsWith("graph TD") }?.let { "<div>${it.replace(">", "-")}</div>" } ?: ""
+    val map = outPut.firstOrNull { it.trim().startsWith("graph TD") }?.let { Mermaid.api.render("map-$i", it).await().svg } ?: ""
 
     return """
     |$map
@@ -142,7 +144,7 @@ private fun scrollToBottom() {
     (document.getElementById("prompt") as HTMLElement).focus()
 }
 
-private fun clearScreen() {
+private suspend fun clearScreen() {
     historyStart = GameLogger.getMainHistory().history.size
     updateOutput()
 }
