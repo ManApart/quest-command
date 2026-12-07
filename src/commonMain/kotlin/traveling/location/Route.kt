@@ -50,10 +50,7 @@ class Route(val source: LocationNode, private val connections: MutableList<Conne
     }
 
     fun getDirectionString(): String {
-        return connections.asSequence()
-            .map { it.vector.direction.shortcut }
-            .joinToString(", ")
-            .uppercase()
+        return connections.joinToString(", ") { it.vector.direction.shortcut }.uppercase()
     }
 
     fun isOnRoute(location: LocationNode): Boolean {
