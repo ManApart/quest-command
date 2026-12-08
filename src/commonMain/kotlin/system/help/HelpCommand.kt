@@ -13,16 +13,22 @@ class HelpCommand : Command() {
     }
 
     override fun getDescription(): String {
-        return "Help: \n\tHelp All - Return general help" +
-                "\n\tHelp Commands - Return a list of other types of commands that can be called." +
-                "\n\tHelp Commands extended - Return a list of commands and all their aliases." +
-                "\n\tHelp <Command Group> - Return the list of commands within a group of commands" +
-                "\n\tHelp <Command> - Return the manual for that command" +
-                "\n\tHelp version - View the current commit" +
-                "\nNotes:" +
-                "\n\tNames in brackets are params. EX: 'Travel <location>' should be typed as 'Travel Kanbara'" +
-                "\n\tWords that start with a * are optional" +
-                "\n\tCommands that end with X are not yet implemented"
+
+        return """
+        Help:
+            Help All - Return general help.
+            Help Commands - Return a list of other types of commands that can be called.
+            Help Commands extended - Return a list of commands and all their aliases.
+            Help <Command Group> - Return the list of commands within a group of commands.
+            Help <Command> - Return the manual for that command.
+            Help topics - List additional help topics.
+            Help topic <topic> - View a help topic.
+            Help version - View the current commit.
+        Notes:
+            Names in brackets are params. EX: 'Travel <location>' should be typed as 'Travel Kanbara'.
+            Words that start with a * are optional.
+            Commands that end with X are not yet implemented.
+        """.trimIndent()
     }
 
     override fun getManual(): String {
@@ -35,8 +41,9 @@ class HelpCommand : Command() {
 
     override suspend fun suggest(source: Player, keyword: String, args: List<String>): List<String> {
         return when{
-            args.isEmpty() -> listOf("All", "Commands") + getCommandGroups() + getCommandGroups().flatMap { group -> getCommands(group).map { it.name } }
-            args.last() == "Commands"  -> listOf("Extended")
+            args.isEmpty() -> listOf("All", "Commands", "Topics") + getCommandGroups() + getCommandGroups().flatMap { group -> getCommands(group).map { it.name } }
+            args.last() == "commands"  -> listOf("Extended")
+            args.last() == "topics" -> HelpTopicManager.getTopics().map { it.topic }
             else -> listOf()
         }
     }
@@ -61,6 +68,10 @@ class HelpCommand : Command() {
 
             args.size == 2 && argsArray.contentEquals(arrayOf("command", "group")) -> clarifyCommandGroupHelp(source)
 
+            args.size == 1 && args[0] == "topics" -> EventManager.postEvent(ViewHelpTopicEvent(source))
+
+            args.size == 2 && args[0] == "topic" -> EventManager.postEvent(ViewHelpTopicEvent(source, args[1]))
+
             args.size == 1 && args[0] == "command" -> clarifyCommandFromGroupHelp(source)
             args.size == 2 && args[0] == "command" -> clarifyCommandHelp(source, args[1])
 
@@ -84,10 +95,10 @@ class HelpCommand : Command() {
                 "List Commands",
                 "List Commands (extended)",
                 "A Command Group",
-                "A Command"
+                "A Command",
+                "Topics"
             )
-            options("All", "Commands", "Commands extended", "Command Group", "Command")
-            command { "help $it" }
+            options("help All", "help Commands", "help Commands extended", "help Command Group", "help Command", "help Topics")
         }
     }
 
