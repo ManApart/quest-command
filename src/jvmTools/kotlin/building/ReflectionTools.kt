@@ -28,6 +28,8 @@ import status.conditions.ConditionRecipe
 import status.conditions.ConditionResource
 import status.effects.EffectBase
 import status.effects.EffectResource
+import system.help.HelpTopicBuilder
+import system.help.dsl.HelpTopicResource
 import traveling.location.location.LocationRecipeBuilder
 import traveling.location.location.LocationResource
 import traveling.location.network.NetworkBuilder
@@ -62,6 +64,7 @@ object ReflectionTools {
         generateResourcesFile(ConditionResource::class, ConditionRecipe::class)
         generateResourcesFile(BodyResource::class, BodyBuilder::class)
         generateResourcesFile(CreatureResource::class, ThingBuilder::class)
+        generateResourcesFile(HelpTopicResource::class, HelpTopicBuilder::class)
         generateResourcesFile(ItemResource::class, ThingBuilder::class)
         generateResourcesFile(BehaviorResource::class, Behavior::class)
         generateResourcesFile(DialogueTreeResource::class, DialogueTree::class)

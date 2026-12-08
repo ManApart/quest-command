@@ -32,6 +32,8 @@ import status.conditions.ConditionsCollection
 import status.conditions.ConditionsGenerated
 import status.effects.EffectsCollection
 import status.effects.EffectsGenerated
+import system.help.dsl.HelpTopicsCollection
+import system.help.dsl.HelpTopicsGenerated
 import traveling.location.location.LocationsCollection
 import traveling.location.location.LocationsGenerated
 import traveling.location.network.NetworksCollection
@@ -84,6 +86,7 @@ object DependencyInjector {
             EffectsCollection::class to EffectsGenerated(),
             EventListenerMapCollection::class to EventListenerMapGenerated(),
             ItemsCollection::class to ItemsGenerated(),
+            HelpTopicsCollection::class to HelpTopicsGenerated(),
             LocationsCollection::class to LocationsGenerated(),
             MaterialsCollection::class to MaterialsGenerated(),
             NetworksCollection::class to NetworksGenerated(),
