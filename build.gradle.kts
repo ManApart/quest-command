@@ -11,6 +11,9 @@ repositories {
     mavenCentral()
     mavenLocal()
     maven("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
+    maven("https://maven.artifacts.botiverse.dev") {
+        content { includeGroup("build.raft.mermaid") }
+    }
 }
 
 kotlin {
@@ -116,6 +119,8 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.3.3")
                 implementation("io.ktor:ktor-client-content-negotiation:2.0.1")
                 implementation("io.ktor:ktor-serialization-kotlinx-json:2.0.1")
+                implementation("build.raft.mermaid:mermaid-layout-simple:0.1.21")
+                implementation("build.raft.mermaid:mermaid-render-svg:0.1.21")
             }
         }
         val commonTest by getting {
@@ -139,7 +144,6 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-html:0.7.5")
                 implementation("io.ktor:ktor-client-js:2.0.1")
                 implementation(npm("localforage", "1.10.0"))
-                implementation(npm("mermaid", "12.4.1"))
             }
         }
         val jsTest by getting

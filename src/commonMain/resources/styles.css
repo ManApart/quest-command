@@ -130,13 +130,25 @@ input:focus-visible {
     display: none;
 }
 
-#output-block svg .flowchart-link {
+.map svg :is(path, polyline, line) {
     stroke: var(--text);
 }
 
-#output-block svg marker .arrowMarkerPath {
+.map svg polygon {
     fill: var(--text);
-    stroke: var(--text);
+}
+
+.map svg rect {
+    rx: 0;
+    ry: 0;
+}
+
+.map svg rect[stroke="none"][stroke-width="0"] {
+    fill: none;
+}
+
+.map svg rect[stroke="none"][stroke-width="0"] + text {
+    fill: var(--text);
 }
 
 @media (max-width: 1000px) {

@@ -1,5 +1,12 @@
 @file:OptIn(DelicateCoroutinesApi::class)
 
+import build.raft.mermaid.core.MermaidParseResult
+import build.raft.mermaid.core.MermaidParser
+import build.raft.mermaid.layout.LayoutConfig
+import build.raft.mermaid.layout.simple.FixedWidthTextMeasurer
+import build.raft.mermaid.layout.simple.SimpleMermaidLayout
+import build.raft.mermaid.layout.simple.layout
+import build.raft.mermaid.render.svg.SvgRenderer
 import core.GameManager
 import core.GameState
 import core.commands.CommandParsers
@@ -46,7 +53,6 @@ private var darkTheme = true
 fun main() {
     window.onload = {
         createDB()
-        initMermaid()
         document.startClient()
     }
 }
@@ -135,16 +141,24 @@ suspend fun updateOutput() {
     scrollToBottom()
 }
 
-private suspend fun TagConsumer<HTMLElement>.inputOutPut(io: InputOutput, i: Int) {
+private fun TagConsumer<HTMLElement>.inputOutPut(io: InputOutput, i: Int) {
     val out = io.outPut.filter { !it.trim().startsWith("graph TD") }.joinToString("\n") { it.replace("<", "`").replace(">", "`")}
-    val map = io.outPut.firstOrNull { it.trim().startsWith("graph TD") }?.let { Mermaid.api.render("map-$i", it).await().svg }
-    map?.let { div { unsafe { +it } } }
+
+    io.outPut.firstOrNull { it.trim().startsWith("graph TD") }?.let { diagramSvg(it, i) }?.let { div("map") { unsafe { +it } } }
     pre {
         +"""
         |> ${io.input}
         |$out
     """.trimMargin()
     }
+}
+
+fun diagramSvg(source: String, i: Int): String = when (val parsed = MermaidParser.parse(source)) {
+    is MermaidParseResult.Success -> SvgRenderer.render(
+        SimpleMermaidLayout.layout(parsed, FixedWidthTextMeasurer, LayoutConfig()),
+        baseId = "map-$i",
+    )
+    is MermaidParseResult.Failure -> error(parsed.diagnostics.joinToString("\n"))
 }
 
 private fun scrollToBottom() {

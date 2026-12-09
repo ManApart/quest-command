@@ -45,24 +45,3 @@ suspend fun setForages(keysToValues: Map<String, String?>) {
         }.toTypedArray())
     }
 }
-
-
-@JsModule("mermaid")
-@JsNonModule
-external object Mermaid {
-    @JsName("default")
-    val api: MermaidApi
-}
-
-external interface MermaidApi {
-    fun initialize(config: dynamic)
-    fun render(id: String, source: String): Promise<RenderedMermaid>
-}
-
-external interface RenderedMermaid {
-    val svg: String
-}
-
-fun initMermaid() {
-    Mermaid.api.initialize(js("({ startOnLoad: false })"))
-}
