@@ -19,7 +19,7 @@ import kotlin.math.roundToInt
 actual fun renderMermaid(source: Player, mermaid: String) {
     when (val parsed = MermaidParser.parse(mermaid)) {
         is MermaidParseResult.Success -> {
-            val scene = SimpleMermaidLayout.layout(parsed, FixedWidthTextMeasurer, LayoutConfig(nodeGap = 100.0))
+            val scene = SimpleMermaidLayout.layout(parsed, FixedWidthTextMeasurer, LayoutConfig())
             source.displayToMe(AsciiMermaid(scene).render())
         }
 

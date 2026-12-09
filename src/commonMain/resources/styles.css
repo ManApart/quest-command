@@ -143,14 +143,6 @@ input:focus-visible {
     ry: 0;
 }
 
-.map svg rect[stroke="none"][stroke-width="0"] {
-    fill: none;
-}
-
-.map svg rect[stroke="none"][stroke-width="0"] + text {
-    fill: var(--text);
-}
-
 @media (max-width: 1000px) {
     body {
         font-size: 2.5em;
