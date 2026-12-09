@@ -19,11 +19,10 @@ class AsciiMermaid(scene: LayoutScene) {
             when (c) {
                 is DrawLine -> line(c.from, c.to)
                 is DrawPolyline -> c.points.zipWithNext().forEach { line(it.first, it.second) }
-                is DrawRect -> drawRect(c)
                 else -> Unit
             }
         }
-        // Labels last so they override other text
+        scene.commands.filterIsInstance<DrawRect>().forEach { drawRect(it) }
         scene.commands.filterIsInstance<DrawText>().forEach { drawText(it) }
     }
 
@@ -43,6 +42,12 @@ class AsciiMermaid(scene: LayoutScene) {
             line(tl, bl)
             line(tr, br)
             line(bl, br)
+            //Make box opaque
+            ((y.row() + 1)..<(y + height).row()).forEach { y ->
+                ((x.column() + 1)..<(x + width).column()).forEach { x ->
+                    grid[y][x] = ' '
+                }
+            }
         }
     }
 

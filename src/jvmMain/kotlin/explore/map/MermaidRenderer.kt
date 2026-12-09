@@ -11,6 +11,7 @@ import core.GameState
 import core.GameStateStrings.CLI_MERMAID_ENGINE
 import core.GameStateStrings.CLI_MERMAID_ENGINE_DEFAULT
 import core.Player
+import core.history.displayToMe
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
@@ -19,7 +20,7 @@ actual fun renderMermaid(source: Player, mermaid: String) {
     when (val parsed = MermaidParser.parse(mermaid)) {
         is MermaidParseResult.Success -> {
             val scene = SimpleMermaidLayout.layout(parsed, FixedWidthTextMeasurer, LayoutConfig(nodeGap = 100.0))
-            println(AsciiMermaid(scene).render())
+            source.displayToMe(AsciiMermaid(scene).render())
         }
 
         is MermaidParseResult.Failure ->

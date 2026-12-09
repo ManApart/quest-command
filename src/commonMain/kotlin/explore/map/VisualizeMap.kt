@@ -19,7 +19,7 @@ fun visualizeMap(source: Player, routes: List<Route>) {
         graph TD;
         $locIds
         $connections
-        linkStyle default interpolate step
+        linkStyle default interpolate stepBefore
     """.trimIndent()
     routes.forEach { it.destination }
     renderMermaid(source, mermaid)
