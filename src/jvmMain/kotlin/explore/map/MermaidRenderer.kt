@@ -13,17 +13,16 @@ import core.GameStateStrings.CLI_MERMAID_ENGINE_DEFAULT
 import core.Player
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToInt
 
 actual fun renderMermaid(source: Player, mermaid: String) {
     when (val parsed = MermaidParser.parse(mermaid)) {
         is MermaidParseResult.Success -> {
-            val scene = SimpleMermaidLayout.layout(parsed, FixedWidthTextMeasurer, LayoutConfig())
-            println(renderAscii(scene))
+            val scene = SimpleMermaidLayout.layout(parsed, FixedWidthTextMeasurer, LayoutConfig(nodeGap = 100.0))
+            println(AsciiMermaid(scene).render())
         }
 
         is MermaidParseResult.Failure ->
             System.err.println(parsed.diagnostics.joinToString("\n"))
     }
 }
-
-private fun renderAscii(scene: LayoutScene): String = "#"
