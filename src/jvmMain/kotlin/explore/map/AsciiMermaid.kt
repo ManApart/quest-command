@@ -15,13 +15,8 @@ class AsciiMermaid(scene: LayoutScene) {
     }
 
     init {
-        scene.commands.forEach { c ->
-            when (c) {
-                is DrawLine -> line(c.from, c.to)
-                is DrawPolyline -> c.points.zipWithNext().forEach { line(it.first, it.second) }
-                else -> Unit
-            }
-        }
+        scene.commands.filterIsInstance<DrawLine>().forEach { line(it.from, it.to) }
+        scene.commands.filterIsInstance<DrawPolyline>().forEach { c -> c.points.zipWithNext().forEach { line(it.first, it.second) } }
         scene.commands.filterIsInstance<DrawRect>().forEach { drawRect(it) }
         scene.commands.filterIsInstance<DrawText>().forEach { drawText(it) }
     }
