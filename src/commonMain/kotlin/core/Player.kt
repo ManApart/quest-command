@@ -2,12 +2,15 @@ package core
 
 import core.body.BodyPart
 import core.thing.Thing
+import quests.journal.Journal
 import traveling.location.Route
 
 data class Player(
     val name: String,
     val thing: Thing
 ) {
+    //TODO - persist and load
+    val journal: Journal = Journal()
     var compassRoute: Route? = null
 
     override fun equals(other: Any?): Boolean {

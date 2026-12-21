@@ -1,4 +1,3 @@
 package quests.journal
 
-@kotlinx.serialization.Serializable
-data class QuestEntry(val questName: String, val stage: Int, val content: String)
+data class QuestEntry(val questName: String, val stage: Int, val content: String, val tags: List<String> = emptyList())

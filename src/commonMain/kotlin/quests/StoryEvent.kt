@@ -5,6 +5,7 @@ import core.events.Event
 data class StoryEvent(
     val questName: String,
     val stage: Int,
+    //TODO - this should be player -> String function
     val journal: String,
     val triggeredEvent: ConditionalEvents<*>,
     private val repeatable: Boolean = false,

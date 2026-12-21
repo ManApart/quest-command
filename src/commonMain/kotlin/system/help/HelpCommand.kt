@@ -12,6 +12,7 @@ class HelpCommand : Command() {
         return listOf("Help", "h")
     }
 
+    //TODO - remove journal stuff
     override fun getDescription(): String {
 
         return """

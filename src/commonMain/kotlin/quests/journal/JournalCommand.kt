@@ -7,6 +7,19 @@ import core.events.EventManager
 import core.history.displayToMe
 import quests.QuestManager
 
+/*
+quest - alias for j quest
+topic - alias for j topic
+j quest - view active
+j quest all - view all
+j quest <quest> - view entries
+j quest <quest> <stage> - view entries for stage
+j topic - view entry tags
+j topic <topic> - view entries with this tag
+j entry <entry> - view a specific entry
+
+ */
+
 class JournalCommand : Command() {
     override fun getAliases(): List<String> {
         return listOf("Quest", "Quests", "Journal", "Q")

@@ -1,7 +1,16 @@
 package quests.journal
 
-data class JournalP(val topics: List<JournalTopic>, val questEntries: List<QuestEntry>) {
-    constructor(b: Journal) : this(b.topics, b.questEntries.values.toList())
+private typealias QuestName = String
 
-    fun toJournal() = Journal(topics, questEntries.associateBy { it.questName })
+//TODO
+data class JournalP(val topics: List<JournalEntry>, val questEntries: Map<QuestName, Map<Int, List<QuestEntryP>>>) {
+    constructor(b: Journal) : this(b.topics.values.toList(), mapOf())
+
+    fun toJournal() = Journal(mapOf(), mapOf())
+}
+
+
+@kotlinx.serialization.Serializable
+data class QuestEntryP(val content: String, val tags: List<String> = emptyList()) {
+    constructor(b: QuestEntry) : this(b.content, b.tags)
 }

@@ -1,5 +1,6 @@
 package quests
 
+//TODO - don't persist journal entries
 @kotlinx.serialization.Serializable
 data class QuestP(
     val name: String,
