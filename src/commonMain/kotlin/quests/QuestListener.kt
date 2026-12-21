@@ -1,7 +1,10 @@
 package quests
 
+import core.GameState
 import core.events.Event
 import core.events.EventListener
+import core.events.PlayerEvent
+import core.events.ThingEvent
 import kotlin.reflect.KClass
 
 class QuestListener : EventListener<Event>() {
@@ -11,9 +14,7 @@ class QuestListener : EventListener<Event>() {
         return listeners
     }
 
-    override fun getPriorityRank(): Int {
-        return 100
-    }
+    override fun getPriorityRank() = 100
 
     override suspend fun complete(event: Event) {
         if (listeners.isEmpty()) {
@@ -21,6 +22,11 @@ class QuestListener : EventListener<Event>() {
         }
         val clazz = event::class
         if (listeners.containsKey(clazz)) {
+            val source = when (event) {
+                is PlayerEvent -> event.source
+                is ThingEvent -> GameState.getPlayer(event.source)
+                else -> null
+            }
             val quests = listeners[clazz]?.toList()
             quests?.forEach { quest ->
                 val storyEvent = quest.getMatchingEvent(event)
