@@ -8,6 +8,7 @@ class QuestBuilder(val name: String) {
     }
 
     fun build(): QuestRecipe {
+        //TODO -write validator for no duplicate quest stages
         val sortedEvents = events.sortedBy { it.stage }
         var stage = 0
         return QuestRecipe(name, sortedEvents.map {

@@ -22,8 +22,14 @@ class ConditionalEventsBuilder<E : Event>(private val trigger: KClass<E>) {
         this.createEvents = createEvents
     }
 
-    fun event(createEvent: suspend (E, Map<String, String>) -> Event) {
-        this.createEvents = { e, params -> listOf(createEvent(e, params)) }
+    fun event(createEvent: suspend (E, Map<String, String>) -> Event?) {
+        this.createEvents = { e, params ->
+            val raw = createEvent(e, params)
+            if (raw == null){
+                println("Conditional event was unable to create an event. This should not happen! $params $e")
+            }
+            listOfNotNull(raw)
+        }
     }
 
     fun param(vararg values: Pair<String, Any>) = this.paramsBuilder.entry(values.toList())
