@@ -2,6 +2,7 @@ package quests
 
 import building.ModManager
 import core.DependencyInjector
+import core.Player
 import core.startupLog
 import core.utility.NameSearchableList
 import core.utility.lazyM
@@ -13,6 +14,11 @@ object QuestManager {
     private fun loadStoryEvents(): List<StoryEvent> {
         startupLog("Loading Story Events.")
         return (DependencyInjector.getImplementation(StoryEventsCollection::class).values + ModManager.quests).map { it.copy() }
+    }
+
+    //TODO
+    fun createQuestInstances(source: Player): List<QuestInstance> {
+        return emptyList()
     }
 
     fun getActiveQuests(): NameSearchableList<Quest> {

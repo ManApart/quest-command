@@ -13,14 +13,13 @@ data class StoryEvent(
     val completesQuest: Boolean = false
 
 ) {
-    var completed = false
 
     suspend fun matches(event: Event): Boolean {
         return triggeredEvent.matches(event)
     }
 
-    fun canBeListenedFor(stage: Int): Boolean {
-        return (!completed || repeatable) && availableAfter <= stage && stage <= availableBefore
+    fun canBeListenedFor(stage: Int, completed: Set<Int>): Boolean {
+        return (!completed.contains(stage) || repeatable) && availableAfter <= stage && stage <= availableBefore
     }
 
     fun setDefaultAvailability(previousStage: Int) {

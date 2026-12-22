@@ -38,6 +38,7 @@ object GameState {
         GameLogger.track(player)
         CommandParsers.addParser(player)
         if (isMainPlayer) GameState.player = player
+        player.initQuests()
     }
 
     fun getDebugBoolean(key: DebugType): Boolean {

@@ -29,8 +29,8 @@ class Quest(override val name: String, var stage: Int = 0) : Named {
     }
 
     fun calculateListenedForEvents() {
-        listenedForEvents.clear()
-        listenedForEvents.addAll(storyEvents.values.filter { it.canBeListenedFor(stage) })
+//        listenedForEvents.clear()
+//        listenedForEvents.addAll(storyEvents.values.filter { it.canBeListenedFor(stage, completed) })
     }
 
     fun getAllEvents(): List<StoryEvent> {
@@ -54,21 +54,21 @@ class Quest(override val name: String, var stage: Int = 0) : Named {
     }
 
     suspend fun executeEvent(event: StoryEvent, triggeringEvent: Event) {
-        event.execute(triggeringEvent)
-        journalEntries.add(event.journal)
-        event.completed = true
-
-        if (!complete) {
-            active = true
-        }
-
-        stage = event.stage
-        //TODO - quests per player?
-        EventManager.postEvent(QuestStageUpdatedEvent(GameState.player.thing, this, stage))
-        calculateListenedForEvents()
-        if (event.completesQuest || listenedForEvents.isEmpty()) {
-            EventManager.postEvent(CompleteQuestEvent(this))
-        }
+//        event.execute(triggeringEvent)
+//        journalEntries.add(event.journal)
+//        event.completed = true
+//
+//        if (!complete) {
+//            active = true
+//        }
+//
+//        stage = event.stage
+//        //TODO - quests per player?
+//        EventManager.postEvent(QuestStageUpdatedEvent(GameState.player.thing, this, stage))
+//        calculateListenedForEvents()
+//        if (event.completesQuest || listenedForEvents.isEmpty()) {
+//            EventManager.postEvent(CompleteQuestEvent(this))
+//        }
     }
 
     fun completeQuest() {

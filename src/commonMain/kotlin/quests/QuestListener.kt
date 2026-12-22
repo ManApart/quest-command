@@ -8,12 +8,9 @@ import core.events.ThingEvent
 import kotlin.reflect.KClass
 
 class QuestListener : EventListener<Event>() {
-    private val listeners = mutableMapOf<KClass<*>, MutableList<Quest>>()
+    private val listeners = mutableMapOf<KClass<*>, MutableList<QuestInstance>>()
 
-    fun getListeners(): Map<KClass<*>, List<Quest>> {
-        return listeners
-    }
-
+    fun getListeners() = listeners
     override fun getPriorityRank() = 100
 
     override suspend fun complete(event: Event) {
@@ -27,7 +24,7 @@ class QuestListener : EventListener<Event>() {
                 is ThingEvent -> GameState.getPlayer(event.source)
                 else -> null
             }
-            val quests = listeners[clazz]?.toList()
+            val quests = listeners[clazz]?.toList()?.let { qs -> if (source == null) qs else qs.filter { it.player == source } }
             quests?.forEach { quest ->
                 val storyEvent = quest.getMatchingEvent(event)
                 if (storyEvent != null) {
@@ -46,7 +43,7 @@ class QuestListener : EventListener<Event>() {
         buildListeners()
     }
 
-    private fun removeListeners(quest: Quest) {
+    private fun removeListeners(quest: QuestInstance) {
         quest.getListenedForEvents().forEach { event ->
             val clazz = event.triggeredEvent.triggerEvent
             listeners[clazz]?.remove(quest)
@@ -57,12 +54,10 @@ class QuestListener : EventListener<Event>() {
     }
 
     private fun buildListeners() {
-        QuestManager.quests.forEach {
-            addListeners(it)
-        }
+        GameState.players.values.flatMap { it.getQuests() }.forEach { addListeners(it) }
     }
 
-    private fun addListeners(quest: Quest) {
+    private fun addListeners(quest: QuestInstance) {
         quest.getListenedForEvents().forEach { event ->
             val clazz = event.triggeredEvent.triggerEvent
             if (!listeners.containsKey(clazz)) {
@@ -71,5 +66,4 @@ class QuestListener : EventListener<Event>() {
             listeners[clazz]?.add(quest)
         }
     }
-
 }

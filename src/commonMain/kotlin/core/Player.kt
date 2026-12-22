@@ -2,6 +2,8 @@ package core
 
 import core.body.BodyPart
 import core.thing.Thing
+import quests.QuestInstance
+import quests.QuestManager
 import traveling.location.Route
 
 data class Player(
@@ -31,6 +33,10 @@ data class Player(
     val location get() = thing.location
     val position get() = thing.position
 
+    //TODO - load these when we do persistance
+    //On load fill in any NEW quests from manager
+    private var quests: List<QuestInstance>? = null
+
     suspend fun getPerceivedThings() = location.getLocation().getThings(perceivedBy = thing)
     suspend fun getPerceivedThingNames() = getPerceivedThings().map { it.name }
     suspend fun getPerceivedParts(): List<BodyPart> {
@@ -39,4 +45,11 @@ data class Player(
 
     suspend fun getPerceivedPartNames() = getPerceivedParts().toList().map { it.name }.toSet().toList()
 
+    fun initQuests() = getQuests()
+    fun getQuests(): List<QuestInstance> {
+        if (quests == null) {
+            quests = QuestManager.createQuestInstances(this)
+        }
+        return quests!!
+    }
 }
