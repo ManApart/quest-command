@@ -7,7 +7,7 @@ data class StoryEvent(
     val stage: Int,
     //TODO - make this a function that takes the quest instance
     val journal: String,
-    private val triggeredEvent: ConditionalEvents<*>,
+    private val triggeredEvent: ConditionalEvents2<*,*>,
     private val repeatable: Boolean = false,
     private val availableAfter: Int = -1,
     private val availableBefore: Int = -1,

@@ -7,7 +7,7 @@ class StoryEventBuilder(val stage: Int) {
     private var journal = ""
     private var completesQuest = false
     private var repeatable = false
-    private var triggerBuilder: ConditionalEventsBuilder<*>? = null
+    private var triggerBuilder: ConditionalEventsBuilder2<*, *>? = null
     private var availableBefore: Int? = null
     private var availableAfter: Int? = null
 
@@ -16,11 +16,15 @@ class StoryEventBuilder(val stage: Int) {
         val after = availableAfter ?: previousStage
         val trigger = triggerBuilder?.build() ?: throw IllegalArgumentException("$questName must have a trigger for stage $stage.")
 
-        return StoryEvent(questName, stage, journal, trigger, repeatable,before, after, completesQuest)
+        return StoryEvent(questName, stage, journal, trigger, repeatable, before, after, completesQuest)
     }
 
-    fun <E: Event> trigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder<E>.() -> Unit){
-        this.triggerBuilder = ConditionalEventsBuilder(trigger).apply(initializer)
+    fun <E : Event, P : Any> trigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder2<E, P>.() -> Unit) {
+        this.triggerBuilder = ConditionalEventsBuilder2<E, P>(trigger).apply(initializer)
+    }
+
+    fun <E : Event> questTrigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder2<E, QuestInstance>.() -> Unit) {
+        this.triggerBuilder = ConditionalEventsBuilder2<E, QuestInstance>(trigger).apply(initializer)
     }
 
     fun completesQuest() {
@@ -35,11 +39,11 @@ class StoryEventBuilder(val stage: Int) {
         journal = content
     }
 
-    fun availableBefore(i: Int){
+    fun availableBefore(i: Int) {
         availableBefore = i
     }
 
-    fun availableAfter(i: Int){
+    fun availableAfter(i: Int) {
         availableAfter = i
     }
 }
