@@ -41,7 +41,8 @@ object ModManager {
     fun reset(){
         activators.clear()
         aiPackages.clear()
-        behaviors.clear()
+        thingBehaviors.clear()
+        materialBehaviors.clear()
         bodies.clear()
         bodyParts.clear()
         creatures.clear()

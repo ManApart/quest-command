@@ -1,10 +1,6 @@
 package core.ai.behavior
 
-import building.ModManager
-import building.ModManager.thingBehaviors
-import core.DependencyInjector
 import core.startupLog
-import core.thing.Thing
 import core.utility.lazyM
 
 abstract class BaseBehaviorManager<P : Any> {

@@ -1,5 +1,6 @@
 package resources.behaviors
 
+import core.ai.behavior.BehaviorStrings.CHOP_ITEM
 import core.ai.behavior.BehaviorThingResource
 import core.ai.behavior.behaviors
 import core.commands.commandEvent.CommandEvent
@@ -40,13 +41,12 @@ class CommonBehaviors : BehaviorThingResource {
             condition { event, _ ->
                 event.stat == "chopHealth"
             }
-            events { event, params ->
-                val treeName = params["treeName"] ?: "tree"
+            events { event, t ->
                 listOf(
-                    MessageEvent(event.thing, "The $treeName cracks and falls to the ground.", private = false),
+                    MessageEvent(event.thing, "The ${t.name} cracks and falls to the ground.", private = false),
                     RemoveScopeEvent(event.thing),
                     SpawnActivatorEvent(ActivatorManager.getActivator("Logs"), thingLocation = event.thing.location),
-                    SpawnItemEvent(params["resultItemName"] ?: "Apple", params["count"]?.toInt() ?: 1, thingLocation = event.thing.location)
+                    SpawnItemEvent(t.propString(CHOP_ITEM, "Apple"), t.properties.getCount(), thingLocation = event.thing.location)
                 )
             }
         }

@@ -1,5 +1,6 @@
 package resources.thing.activators
 
+import core.ai.behavior.BehaviorStrings.CHOP_ITEM
 import core.properties.ParameterStrings.FIRE_HEALTH
 import core.properties.ParameterStrings.ITEM_NAME
 import core.properties.TagStrings
@@ -27,11 +28,12 @@ class CommonActivators : ActivatorResource {
             props {
                 value("chopHealth", 5)
                 value(CAPACITY, 1)
+                value(CHOP_ITEM, "Apple")
                 value(ValueStrings.FIRE_HEALTH, 5)
                 tag("Climbable", CONTAINER, "Flammable", OPEN, WOOD)
             }
             item("Apple")
-            behavior("Chop Tree", "treeName" to "Apple Tree", "resultItemName" to "Apple")
+            behavior("Chop Tree")
             behavior(burnToAsh)
             behavior("Climbable")
         }

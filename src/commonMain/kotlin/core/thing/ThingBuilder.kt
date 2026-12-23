@@ -2,7 +2,6 @@ package core.thing
 
 import core.AIPackageStrings
 import core.ai.*
-import core.ai.behavior.BehaviorManager
 import core.ai.behavior.BehaviorThingManager
 import core.ai.behavior.BehaviorsBuilder
 import core.ai.knowledge.CreatureMemory
