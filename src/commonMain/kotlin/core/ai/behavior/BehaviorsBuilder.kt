@@ -7,6 +7,8 @@ import kotlin.reflect.KClass
 class BehaviorsBuilder<P : Any> {
     internal val children = mutableMapOf<String, ConditionalEventsBuilder<*, P>>()
 
+    fun build() = children.build()
+
     fun behavior(name: String, item: ConditionalEventsBuilder<*, P>) {
         children[name] = item
     }

@@ -4,6 +4,7 @@ import core.AIPackageStrings
 import core.ai.*
 import core.ai.behavior.BehaviorManager
 import core.ai.behavior.BehaviorThingManager
+import core.ai.behavior.BehaviorsBuilder
 import core.ai.knowledge.CreatureMemory
 import core.ai.knowledge.Mind
 import core.ai.knowledge.MindP
@@ -42,6 +43,7 @@ class ThingBuilder(internal val name: String) {
     private val soulBuilder = MapBuilder()
     private var soulBuilt: Soul? = null
     private val behaviors = mutableListOf<String>()
+    private var behaviorBuilders: BehaviorsBuilder<Thing>? = null
     private val itemNames = mutableListOf<String>()
     private var baseNames = mutableListOf<String>()
     private var bases = mutableListOf<ThingBuilder>()
@@ -72,7 +74,7 @@ class ThingBuilder(internal val name: String) {
         val builders = bases.mapNotNull { it.bodyBuilder } + listOfNotNull(bodyBuilder)
         val body = discernBody(possibleBody, possibleBodyName, builders)
 
-        val allBehaviors = (behaviors + bases.flatMap { it.behaviors }).map { BehaviorThingManager.getBehavior(it) }
+        val allBehaviors = (behaviors + bases.flatMap { it.behaviors }).map { BehaviorThingManager.getBehavior(it) } + (behaviorBuilders?.build() ?: emptyList())
         val ai = ai ?: basesR.firstNotNullOfOrNull { it.ai } ?: discernAI(props)
         val mindParsed = mindP?.let { Mind(ai, CreatureMemory(mindP!!.facts.map { it.parsed() }, mindP!!.listFacts.map { it.parsed() })) }
         val mind = this.mind ?: mindParsed ?: basesR.firstNotNullOfOrNull { it.mind } ?: Mind(ai)
@@ -159,7 +161,9 @@ class ThingBuilder(internal val name: String) {
 
     fun behavior(vararg name: String) = behaviors.addAll(name)
     fun behavior(name: List<String>) = behaviors.addAll(name)
-
+    fun behaviors(initializer: BehaviorsBuilder<Thing>.() -> Unit) {
+        behaviorBuilders = BehaviorsBuilder<Thing>().apply(initializer)
+    }
 
     fun playerAI() {
         this.ai = PlayerControlledAI()
@@ -264,6 +268,7 @@ class ThingBuilder(internal val name: String) {
             props(t.properties)
             //This isn't including conditions etc
             soul(t.soul.getStats().map { it.name to it.level })
+            //Does not include custom behaviors
             behavior(t.behaviors.map { it.name })
             param(t.params)
         }

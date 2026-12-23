@@ -1,8 +1,10 @@
 package crafting.material
 
 import core.ai.behavior.BehaviorManager
+import core.ai.behavior.BehaviorsBuilder
 import core.properties.Properties
 import core.properties.PropsBuilder
+import core.thing.Thing
 import magic.Element
 
 class MaterialBuilder(val name: String) {
@@ -11,6 +13,7 @@ class MaterialBuilder(val name: String) {
     var interaction: (Element) -> Int = { 0 }
     private var propsBuilder = PropsBuilder()
     private val behaviors = mutableListOf<String>()
+    private var behaviorBuilders: BehaviorsBuilder<Thing>? = null
 
     fun props(initializer: PropsBuilder.() -> Unit) {
         propsBuilder.apply(initializer)
@@ -32,9 +35,11 @@ class MaterialBuilder(val name: String) {
 
     fun behavior(vararg name: String) = behaviors.addAll(name)
     fun behavior(name: List<String>) = behaviors.addAll(name)
-
+    fun behaviors(initializer: BehaviorsBuilder<Thing>.() -> Unit) {
+        behaviorBuilders = BehaviorsBuilder<Thing>().apply(initializer)
+    }
 
     fun build(parentProps: List<PropsBuilder>, parentBehaviors: List<String>): Material {
-        return Material(name, density, roughness, propsBuilder.build(parentProps), (parentBehaviors + behaviors).map { BehaviorManager.getBehavior<Material>(it) }, interaction)
+        return Material(name, density, roughness, propsBuilder.build(parentProps), (parentBehaviors + behaviors).map { BehaviorManager.getBehavior<Material>(it) } + (behaviorBuilders?.build() ?: emptyList()), interaction)
     }
 }
