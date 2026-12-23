@@ -20,7 +20,7 @@ object ModManager {
     val eventListeners = mutableMapOf<String, MutableList<EventListener<*>>>()
     val activators = mutableListOf<ThingBuilder>()
     val aiPackages = mutableListOf<AIPackageTemplate>()
-    val behaviors = mutableListOf<Behavior<*>>()
+    val behaviors = mutableListOf<Behavior<*,*>>()
     val bodies = mutableListOf<BodyBuilder>()
     val bodyParts = mutableListOf<LocationRecipeBuilder>()
     val creatures = mutableListOf<ThingBuilder>()

@@ -5,12 +5,13 @@ import core.DependencyInjector
 import core.startupLog
 import core.utility.lazyM
 
-
+//TODO - can we type these better than doing a cast?
+//Maybe a behavior resource per param type?
 object BehaviorManager {
     private var behaviors by lazyM { loadBehaviors() }
 
-    private fun loadBehaviors(): List<Behavior<*>> {
-        return DependencyInjector.getImplementation(BehaviorsCollection::class).values + ModManager.behaviors
+    private fun loadBehaviors(): Map<String, Behavior<*, *>> {
+        return (DependencyInjector.getImplementation(BehaviorsCollection::class).values + ModManager.behaviors).associateBy { it.name.lowercase() }
     }
 
     fun reset() {
@@ -18,17 +19,17 @@ object BehaviorManager {
         behaviors = loadBehaviors()
     }
 
-    fun behaviorExists(recipe: BehaviorRecipe): Boolean {
-        return behaviors.firstOrNull { it.name.equals(recipe.name, ignoreCase = true) } != null
+    fun behaviorExists(name: String): Boolean {
+        return behaviors.containsKey(name.lowercase())
     }
 
-    fun getBehaviors(recipes: List<BehaviorRecipe>): List<Behavior<*>> {
-        val recipeNames = recipes.map { it.name }
-        return behaviors.filter { recipeNames.contains(it.name) }
+    fun <P : Any> getBehaviors(names: List<String>): List<Behavior<*, P>> {
+        return names.map { getBehavior(it.lowercase()) }
     }
 
-    fun getBehavior(recipe: BehaviorRecipe): Behavior<*> {
-        return behaviors.firstOrNull { it.name == recipe.name }?.copy(recipe.params) ?: throw IllegalArgumentException("Could not find behavior for ${recipe.name}")
+    @Suppress("UNCHECKED_CAST")
+    fun <P : Any> getBehavior(name: String): Behavior<*, P> {
+        return (behaviors[name.lowercase()] ?: throw IllegalArgumentException("Could not find behavior for $name")) as Behavior<*, P>
     }
 
 }

@@ -1,5 +1,5 @@
 package core.ai.behavior
 
 interface BehaviorResource {
-    val values: List<Behavior<*>>
+    val values: List<Behavior<*, *>>
 }

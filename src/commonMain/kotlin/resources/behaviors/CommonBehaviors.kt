@@ -8,6 +8,7 @@ import core.properties.ParameterStrings
 import core.properties.ParameterStrings.ITEM_NAME
 import core.properties.ValueStrings.COUNT
 import core.properties.propValChanged.PropertyStatMinnedEvent
+import core.thing.Thing
 import core.thing.activator.ActivatorManager
 import core.utility.parseLocation
 import crafting.DiscoverRecipeEvent
@@ -27,10 +28,11 @@ import use.eat.EatFoodEvent
 import use.interaction.InteractEvent
 
 class CommonBehaviors : BehaviorResource {
-    override val values = behaviors {
+    override val values = behaviors<Thing> {
         behavior("Add on Eat", EatFoodEvent::class) {
-            events { event, params ->
-                listOf(SpawnItemEvent(params["resultItemName"] ?: "Apple", params["count"]?.toInt() ?: 1, event.creature))
+            events { event, t ->
+                //TODO - add prop instead of behavior
+                listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), t.properties.getCount(), event.creature))
             }
         }
 

@@ -17,6 +17,6 @@ data class Material(
     val density: Int,
     val roughness: Int,
     val properties: Properties,
-    val behaviors: List<Behavior<*>> = listOf(),
+    val behaviors: List<Behavior<*, *>> = listOf(),
     val getInteractionStrength: (Element) -> Int //Do we need this alongside behaviors?
 ) : Named
