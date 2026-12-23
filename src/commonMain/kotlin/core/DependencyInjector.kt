@@ -2,8 +2,8 @@ package core
 
 import conversation.dsl.DialoguesCollection
 import conversation.dsl.DialoguesGenerated
-import core.ai.behavior.BehaviorsCollection
-import core.ai.behavior.BehaviorsGenerated
+import core.ai.behavior.BehaviorsThingCollection
+import core.ai.behavior.BehaviorsThingGenerated
 import core.ai.packages.AIPackageTemplatesCollection
 import core.ai.packages.AIPackageTemplatesGenerated
 import core.body.BodysCollection
@@ -77,7 +77,7 @@ object DependencyInjector {
         return mapOf(
             ActivatorsCollection::class to ActivatorsGenerated(),
             AIPackageTemplatesCollection::class to AIPackageTemplatesGenerated(),
-            BehaviorsCollection::class to BehaviorsGenerated(),
+            BehaviorsThingCollection::class to BehaviorsThingGenerated(),
             BodysCollection::class to BodysGenerated(),
             CreaturesCollection::class to CreaturesGenerated(),
             ConditionsCollection::class to ConditionsGenerated(),

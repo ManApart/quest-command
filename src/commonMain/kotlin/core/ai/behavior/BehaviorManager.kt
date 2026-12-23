@@ -3,20 +3,21 @@ package core.ai.behavior
 import building.ModManager
 import core.DependencyInjector
 import core.startupLog
+import core.thing.Thing
 import core.utility.lazyM
 
 //TODO - can we type these better than doing a cast?
 //Maybe a behavior resource per param type?
-object BehaviorManager {
-    private var behaviors by lazyM { loadBehaviors() }
+object BehaviorManager : BaseBehaviorManager<Thing>() {
+    private var thingBehaviors by lazyM { loadThingBehaviors() }
 
-    private fun loadBehaviors(): Map<String, Behavior<*, *>> {
-        return (DependencyInjector.getImplementation(BehaviorsCollection::class).values + ModManager.behaviors).associateBy { it.name.lowercase() }
+    private fun loadThingBehaviors(): Map<String, Behavior<*, Thing>> {
+        return (DependencyInjector.getImplementation(BehaviorsThingCollection::class).values + ModManager.thingBehaviors).associateBy { it.name.lowercase() }
     }
 
     fun reset() {
         startupLog("Loading Behaviors.")
-        behaviors = loadBehaviors()
+        thingBehaviors = loadThingBehaviors()
     }
 
     fun behaviorExists(name: String): Boolean {

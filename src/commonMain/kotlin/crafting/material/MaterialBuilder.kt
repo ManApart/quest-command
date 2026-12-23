@@ -35,6 +35,6 @@ class MaterialBuilder(val name: String) {
 
 
     fun build(parentProps: List<PropsBuilder>, parentBehaviors: List<String>): Material {
-        return Material(name, density, roughness, propsBuilder.build(parentProps), (parentBehaviors + behaviors).map { BehaviorManager.getBehavior(it) }, interaction)
+        return Material(name, density, roughness, propsBuilder.build(parentProps), (parentBehaviors + behaviors).map { BehaviorManager.getBehavior<Material>(it) }, interaction)
     }
 }

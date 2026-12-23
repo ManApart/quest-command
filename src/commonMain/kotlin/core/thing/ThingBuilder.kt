@@ -3,6 +3,7 @@ package core.thing
 import core.AIPackageStrings
 import core.ai.*
 import core.ai.behavior.BehaviorManager
+import core.ai.behavior.BehaviorThingManager
 import core.ai.knowledge.CreatureMemory
 import core.ai.knowledge.Mind
 import core.ai.knowledge.MindP
@@ -71,7 +72,7 @@ class ThingBuilder(internal val name: String) {
         val builders = bases.mapNotNull { it.bodyBuilder } + listOfNotNull(bodyBuilder)
         val body = discernBody(possibleBody, possibleBodyName, builders)
 
-        val allBehaviors = (behaviors + bases.flatMap { it.behaviors }).map { BehaviorManager.getBehavior<Thing>(it) }
+        val allBehaviors = (behaviors + bases.flatMap { it.behaviors }).map { BehaviorThingManager.getBehavior(it) }
         val ai = ai ?: basesR.firstNotNullOfOrNull { it.ai } ?: discernAI(props)
         val mindParsed = mindP?.let { Mind(ai, CreatureMemory(mindP!!.facts.map { it.parsed() }, mindP!!.listFacts.map { it.parsed() })) }
         val mind = this.mind ?: mindParsed ?: basesR.firstNotNullOfOrNull { it.mind } ?: Mind(ai)

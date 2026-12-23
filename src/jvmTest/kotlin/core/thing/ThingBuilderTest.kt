@@ -40,8 +40,8 @@ class ThingBuilderTest {
         }))
         BodyManager.reset()
 
-        val behaviorParser = BehaviorsMock(listOf(Behavior("Burnable", ConditionalEvents(LookEvent::class))))
-        DependencyInjector.setImplementation(BehaviorsCollection::class, behaviorParser)
+        val behaviorParser = BehaviorsThingMock(listOf(Behavior("Burnable", ConditionalEvents(LookEvent::class))))
+        DependencyInjector.setImplementation(BehaviorsThingCollection::class, behaviorParser)
         BehaviorManager.reset()
     }
 

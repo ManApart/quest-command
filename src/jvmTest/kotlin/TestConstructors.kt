@@ -4,8 +4,8 @@ import core.DependencyInjector
 import core.GameState
 import core.ai.AIPackageManager
 import core.ai.behavior.BehaviorManager
-import core.ai.behavior.BehaviorsCollection
-import core.ai.behavior.BehaviorsMock
+import core.ai.behavior.BehaviorsThingCollection
+import core.ai.behavior.BehaviorsThingMock
 import core.body.*
 import core.commands.CommandParsers
 import core.commands.CommandsCollection
@@ -21,7 +21,6 @@ import core.properties.TagStrings.ITEM
 import core.properties.TagStrings.OPEN
 import core.properties.Tags
 import core.properties.ValueStrings.CAPACITY
-import core.properties.ValueStrings.SIZE
 import core.properties.ValueStrings.WEIGHT
 import core.properties.Values
 import core.thing.Thing
@@ -138,7 +137,7 @@ fun createMockedGame() {
 
         AIPackageManager.reset()
 
-        DependencyInjector.setImplementation(BehaviorsCollection::class, BehaviorsMock())
+        DependencyInjector.setImplementation(BehaviorsThingCollection::class, BehaviorsThingMock())
         BehaviorManager.reset()
 
         DependencyInjector.setImplementation(BodysCollection::class, BodysMock())

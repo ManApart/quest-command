@@ -1,6 +1,6 @@
 package resources.behaviors
 
-import core.ai.behavior.BehaviorResource
+import core.ai.behavior.BehaviorThingResource
 import core.ai.behavior.behaviors
 import core.commands.commandEvent.CommandEvent
 import core.eventWithPlayer
@@ -27,7 +27,7 @@ import use.UseEvent
 import use.eat.EatFoodEvent
 import use.interaction.InteractEvent
 
-class CommonBehaviors : BehaviorResource {
+class CommonBehaviors : BehaviorThingResource {
     override val values = behaviors<Thing> {
         behavior("Add on Eat", EatFoodEvent::class) {
             events { event, t ->
