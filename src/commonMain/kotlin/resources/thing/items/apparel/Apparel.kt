@@ -22,9 +22,7 @@ class Apparel : ItemResource {
     override suspend fun values() = things {
         thing("Brown Pants") {
             extends(burnable.get())
-            body {
-                mat(CLOTH)
-            }
+            body { mat(CLOTH) }
             description("These pants used to be white.")
             param(FIRE_HEALTH to 1)
             param(ITEM_NAME to "Brown Pants")
@@ -37,9 +35,7 @@ class Apparel : ItemResource {
 
         thing("Old Shirt") {
             extends(burnable.get())
-            body {
-                mat(CLOTH)
-            }
+            body { mat(CLOTH) }
             description("A faint scent of soil oozes from the worn cloth.")
             param(FIRE_HEALTH to 1)
             param(ITEM_NAME to "Old Shirt")
@@ -51,9 +47,7 @@ class Apparel : ItemResource {
         }
 
         thing("Small Pouch") {
-            body {
-                mat(LEATHER)
-            }
+            body { mat(LEATHER) }
             description("A pouch for storing small items.")
             param(FIRE_HEALTH to 1)
             param(ITEM_NAME to "Small Pouch")

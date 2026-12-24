@@ -48,9 +48,7 @@ class Weapons : ItemResource {
         }
 
         thing("Dulled Hatchet") {
-            body {
-                mat(IRON)
-            }
+            body { mat(IRON) }
             description("The handle has been polished through much use.")
             equipToHoldOneHand()
             props {
