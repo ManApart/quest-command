@@ -1,6 +1,5 @@
 package resources.thing.activators
 
-import core.ai.behavior.BehaviorStrings.CHOP_ITEM
 import core.properties.ParameterStrings.FIRE_HEALTH
 import core.properties.ParameterStrings.ITEM_NAME
 import core.properties.TagStrings
@@ -14,8 +13,8 @@ import core.thing.things
 import crafting.material.MaterialStrings.IRON
 import crafting.material.MaterialStrings.PLANT
 import crafting.material.MaterialStrings.STONE
-import resources.thing.burnToAsh
-import resources.thing.burnable
+import resources.behaviors.burnToAsh
+import resources.behaviors.chopTree
 import traveling.scope.LIGHT
 
 class CommonActivators : ActivatorResource {
@@ -26,15 +25,12 @@ class CommonActivators : ActivatorResource {
             description("The apple tree's gnarled branches provide good footholds, and sparks of ruby dance among the emerald leaves.")
             body("tree")
             props {
-                value("chopHealth", 5)
                 value(CAPACITY, 1)
-                value(CHOP_ITEM, "Apple")
-                value(ValueStrings.FIRE_HEALTH, 5)
                 tag("Climbable", CONTAINER, "Flammable", OPEN, WOOD)
             }
             item("Apple")
-            behavior("Chop Tree")
-            behavior(burnToAsh)
+            burnToAsh(5)
+            chopTree(5, "Apple", "Logs")
             behavior("Climbable")
         }
         thing("Tree") {
@@ -46,13 +42,13 @@ class CommonActivators : ActivatorResource {
                 value(ValueStrings.FIRE_HEALTH, 5)
                 tag("Climbable", CONTAINER, "Flammable", OPEN, WOOD)
             }
-            behavior(burnToAsh)
+            chopTree(5)
             behavior("Climbable")
         }
 
         thing("Apple Tree Branches") {
             body { mat(WOOD) }
-            extends(burnable.get())
+            extends(burnToAsh.get())
             description("The branches are too thin to sit on comfortably, but their leaves rustle contentedly.")
             param(FIRE_HEALTH to 5, ITEM_NAME to "Apple Tree Branches")
             props {
@@ -61,7 +57,7 @@ class CommonActivators : ActivatorResource {
         }
 
         thing("Wheat Field") {
-            extends(burnable.get())
+            extends(burnToAsh.get())
             body { mat(PLANT) }
             description("The golden shafts of wheat whisper as they brush against each other.")
             sound(5, "a faint rustling sound")
@@ -75,16 +71,6 @@ class CommonActivators : ActivatorResource {
             )
             props {
                 tag(TagStrings.FARMABLE)
-            }
-        }
-
-        thing("Logs") {
-            extends(burnable.get())
-            body { mat(WOOD) }
-            description("A pile of logs.")
-            param(FIRE_HEALTH to 5, ITEM_NAME to "Ash")
-            props {
-                tag(WOOD)
             }
         }
 

@@ -9,6 +9,8 @@ import crafting.material.MaterialStrings.DIRT
 import crafting.material.MaterialStrings.IRON
 import crafting.material.MaterialStrings.LEATHER
 import crafting.material.MaterialStrings.WOOD
+import resources.behaviors.burnToAsh
+import resources.behaviors.learnRecipe
 import traveling.scope.LIT_LIGHT
 
 class Items : ItemResource {
@@ -16,27 +18,29 @@ class Items : ItemResource {
     override suspend fun values() = things {
 
         thing("Tinder Box") {
-            body {
-                mat(CLOTH)
-            }
+            body { mat(CLOTH) }
             description("This can light flammable things on fire.")
             props {
                 value("weight", 1)
                 tag("Fire Starter")
             }
         }
+        thing("Logs") {
+            body { mat(WOOD) }
+            description("A pile of logs.")
+            burnToAsh(1)
+            props {
+                value("weight", 1)
+            }
+        }
 
         thing("Ash") {
-            body {
-                mat(DIRT)
-            }
+            body { mat(DIRT) }
             description("The result of a fire's unconstrained hunger.")
         }
 
         thing("Pie Tin") {
-            body {
-                mat(IRON)
-            }
+            body { mat(IRON) }
             description("The tin ring is slightly bronzed from repeated trips through fire.")
             props {
                 value("weight", 1)
@@ -44,9 +48,7 @@ class Items : ItemResource {
         }
 
         thing("Bucket") {
-            body {
-                mat(WOOD)
-            }
+            body { mat(WOOD) }
             description("Any empty bucket that can be filled with liquids. Avoid kicking it.")
             props {
                 value("weight", 1)
@@ -54,9 +56,7 @@ class Items : ItemResource {
         }
 
         thing("Bucket of Water") {
-            body {
-                mat(WOOD)
-            }
+            body { mat(WOOD) }
             description("Looks clean enough.")
             props {
                 value("weight", 2)
@@ -81,7 +81,7 @@ class Items : ItemResource {
             props {
                 value("weight", 0)
             }
-            behavior("Learn Recipe", "recipe" to "Apple Pie")
+            learnRecipe("Apple Pie")
         }
 
         thing("Lantern") {
@@ -133,7 +133,7 @@ class Items : ItemResource {
             }
             description("A shining gemstone.")
             props {
-                tag( "Gem", SMALL)
+                tag("Gem", SMALL)
             }
         }
 

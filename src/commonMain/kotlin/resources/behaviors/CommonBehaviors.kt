@@ -1,6 +1,7 @@
 package resources.behaviors
 
-import core.ai.behavior.BehaviorStrings.CHOP_ITEM
+import core.ai.behavior.BehaviorStrings.ASH_AMOUNT
+import core.ai.behavior.BehaviorStrings.CHOP_ITEMS
 import core.ai.behavior.BehaviorThingResource
 import core.ai.behavior.behaviors
 import core.commands.commandEvent.CommandEvent
@@ -11,6 +12,7 @@ import core.properties.ValueStrings.COUNT
 import core.properties.propValChanged.PropertyStatMinnedEvent
 import core.thing.Thing
 import core.thing.activator.ActivatorManager
+import core.thing.item.ItemManager
 import core.utility.parseLocation
 import crafting.DiscoverRecipeEvent
 import crafting.RecipeManager
@@ -45,9 +47,7 @@ class CommonBehaviors : BehaviorThingResource {
                 listOf(
                     MessageEvent(event.thing, "The ${t.name} cracks and falls to the ground.", private = false),
                     RemoveScopeEvent(event.thing),
-                    SpawnActivatorEvent(ActivatorManager.getActivator("Logs"), thingLocation = event.thing.location),
-                    SpawnItemEvent(t.propString(CHOP_ITEM, "Apple"), t.properties.getCount(), thingLocation = event.thing.location)
-                )
+                ) + t.properties.values.getList(CHOP_ITEMS).map { SpawnItemEvent(it, 1, thingLocation = event.thing.location) }
             }
         }
 
@@ -61,12 +61,11 @@ class CommonBehaviors : BehaviorThingResource {
             condition { event, _ ->
                 event.stat == "fireHealth"
             }
-            events { event, params ->
-                val name = params["name"] ?: "object"
+            events { event, t ->
                 listOf(
-                    MessageEvent(event.thing, "The $name smolders until it is nothing more than ash.", private = false),
+                    MessageEvent(event.thing, "The ${t.name} smolders until it is nothing more than ash.", private = false),
                     RemoveScopeEvent(event.thing),
-                    SpawnItemEvent("Ash", params["count"]?.toInt() ?: 1, thingLocation = event.thing.location, positionParent = event.thing)
+                    SpawnItemEvent("Ash", t.properties.values.getInt(ASH_AMOUNT, 1), thingLocation = event.thing.location, positionParent = event.thing)
                 )
             }
         }
@@ -75,7 +74,7 @@ class CommonBehaviors : BehaviorThingResource {
             condition { event, _ ->
                 event.stat == "fireHealth" && event.thing.soul.hasEffect("On Fire")
             }
-            events { event, params ->
+            events { event, t ->
                 listOf(
                     MessageEvent(event.thing, "The ${event.thing} smolders out and needs to be relit.", private = false),
                     RemoveConditionEvent(event.thing, event.thing.soul.getConditionWithEffect("On Fire")),
@@ -88,7 +87,7 @@ class CommonBehaviors : BehaviorThingResource {
             condition { event, _ ->
                 event.used.properties.tags.has("Sharp")
             }
-            events { event, params ->
+            events { event, t ->
                 val message = params[ParameterStrings.MESSAGE] ?: "You harvest ${event.usedOn} with ${event.used}."
                 val messageToOthers = params[ParameterStrings.MESSAGE_TO_OTHERS] ?: "${event.creature} harvests ${event.usedOn} with ${event.used}."
                 listOf(
@@ -99,7 +98,7 @@ class CommonBehaviors : BehaviorThingResource {
         }
 
         behavior("Tend Crop", InteractEvent::class) {
-            event { event, params ->
+            event { event, t ->
                 val message = params[ParameterStrings.MESSAGE] ?: "You tend the ${event.interactionTarget.name}."
                 val messageToOthers = params[ParameterStrings.MESSAGE_TO_OTHERS] ?: "${event.creature.name} tends the ${event.interactionTarget.name}."
                 MessageEvent(event.creature, message, messageToOthers, false)
@@ -107,7 +106,7 @@ class CommonBehaviors : BehaviorThingResource {
         }
 
         behavior("Restrict Destination", InteractEvent::class) {
-            events { event, params ->
+            events { event, t ->
                 val source = event.creature
                 val sourceLocation = parseLocation(params, source, "sourceNetwork", "sourceLocation")
                 val destinationLocation = parseLocation(params, source, "destinationNetwork", "destinationLocation")
@@ -122,7 +121,7 @@ class CommonBehaviors : BehaviorThingResource {
             }
         }
         behavior("Rest", InteractEvent::class) {
-            events { event, params ->
+            events { event, t ->
                 val hoursRested = params["hoursRested"]?.toIntOrNull() ?: 10
                 listOf(
                     MessageEvent(event.creature, "You rest for $hoursRested hours.", "${event.creature.name} rests for $hoursRested hours."),
@@ -132,10 +131,10 @@ class CommonBehaviors : BehaviorThingResource {
         }
 
         behavior("Mill", ItemPickedUpEvent::class) {
-            condition { event, params ->
+            condition { event, t ->
                 event.item.name == params["sourceItem"]
             }
-            events { event, params ->
+            events { event, t ->
                 val resultItem = params["resultItem"] ?: "Wheat Flour"
                 val sourceItemName = params["sourceItem"] ?: "Wheat Bundle"
                 val sourceItem = event.source.inventory.getItem(sourceItemName)
@@ -154,16 +153,14 @@ class CommonBehaviors : BehaviorThingResource {
         }
 
         behavior("Learn Recipe", InteractEvent::class) {
-            events { event, params ->
-                val sourceItem = event.creature.inventory.getItem(params["sourceItem"])
-                val recipe = RecipeManager.getRecipeOrNull(params["recipe"] ?: "")
+            events { event, t ->
+                val recipe = RecipeManager.getRecipeOrNull(t.propString("recipe"))
                 when {
                     recipe == null -> listOf()
                     !event.creature.isPlayer() -> listOf()
-                    sourceItem == null -> listOfNotNull(eventWithPlayer(event.creature) { DiscoverRecipeEvent(it, recipe) })
                     else -> listOfNotNull(
-                        RemoveItemEvent(event.creature, sourceItem),
-                        RemoveScopeEvent(sourceItem),
+                        RemoveItemEvent(event.creature, t),
+                        RemoveScopeEvent(t),
                         eventWithPlayer(event.creature) { DiscoverRecipeEvent(it, recipe) }
                     )
                 }
