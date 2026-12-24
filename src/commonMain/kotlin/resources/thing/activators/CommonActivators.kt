@@ -1,7 +1,5 @@
 package resources.thing.activators
 
-import core.properties.ParameterStrings.FIRE_HEALTH
-import core.properties.ParameterStrings.ITEM_NAME
 import core.properties.TagStrings
 import core.properties.TagStrings.CONTAINER
 import core.properties.TagStrings.OPEN
@@ -13,8 +11,12 @@ import core.thing.things
 import crafting.material.MaterialStrings.IRON
 import crafting.material.MaterialStrings.PLANT
 import crafting.material.MaterialStrings.STONE
+import resources.behaviors.burnOut
 import resources.behaviors.burnToAsh
 import resources.behaviors.chopTree
+import resources.behaviors.mill
+import resources.behaviors.restrictDestination
+import resources.behaviors.slashHarvest
 import traveling.scope.LIGHT
 
 class CommonActivators : ActivatorResource {
@@ -48,27 +50,20 @@ class CommonActivators : ActivatorResource {
 
         thing("Apple Tree Branches") {
             body { mat(WOOD) }
-            extends(burnToAsh.get())
+            burnToAsh(5)
             description("The branches are too thin to sit on comfortably, but their leaves rustle contentedly.")
-            param(FIRE_HEALTH to 5, ITEM_NAME to "Apple Tree Branches")
             props {
                 tag(WOOD)
             }
         }
 
         thing("Wheat Field") {
-            extends(burnToAsh.get())
+            burnToAsh(2)
             body { mat(PLANT) }
             description("The golden shafts of wheat whisper as they brush against each other.")
             sound(5, "a faint rustling sound")
-            param(FIRE_HEALTH to 2, ITEM_NAME to "Wheat Field")
             behavior("Tend Crop")
-            behavior(
-                "Slash Harvest",
-                ITEM_NAME to "Wheat Bundle",
-                "message" to "The wheat falls with little more than a whisper.",
-                "count" to 3
-            )
+            slashHarvest("Wheat Bundle", 3, "The wheat falls with little more than a whisper.")
             props {
                 tag(TagStrings.FARMABLE)
             }
@@ -88,16 +83,7 @@ class CommonActivators : ActivatorResource {
             props {
                 tag("Door")
             }
-            behavior(
-                "Restrict Destination",
-                "sourceNetwork" to "Kanbara",
-                "sourceLocation" to "Kanbara Gate",
-                "destinationNetwork" to "Kanbara",
-                "destinationLocation" to "Kanbara City",
-                "makeRestricted" to true,
-                "message" to "The gates swing closed.",
-                "replacementActivator" to "Kanbara Gate (Closed)"
-            )
+            restrictDestination("Kanbara", "Kanbara Gate", "Kanbara", "Kanbara City", true, "The gates swing closed.", "Kanbara Gate (Closed)")
         }
 
         thing("Kanbara Gate (Closed)") {
@@ -106,16 +92,7 @@ class CommonActivators : ActivatorResource {
             props {
                 tag("Door")
             }
-            behavior(
-                "Restrict Destination",
-                "sourceNetwork" to "Kanbara",
-                "sourceLocation" to "Kanbara Gate",
-                "destinationNetwork" to "Kanbara",
-                "destinationLocation" to "Kanbara City",
-                "makeRestricted" to false,
-                "message" to "The gates swing open.",
-                "replacementActivator" to "Kanbara Gate (Open)"
-            )
+            restrictDestination("Kanbara", "Kanbara Gate", "Kanbara", "Kanbara City", false, "The gates swing open.", "Kanbara Gate (Open)")
         }
 
         thing("Range") {
@@ -128,7 +105,7 @@ class CommonActivators : ActivatorResource {
                 value("fireHealth", 2)
                 tag("Metal", "Flammable", "Range")
             }
-            behavior("Burn Out", "fireHealth" to 5)
+            burnOut(5)
         }
 
         thing("Grain Chute") {
@@ -139,13 +116,9 @@ class CommonActivators : ActivatorResource {
                 value(CAPACITY, 3)
                 tag(OPEN, CONTAINER)
             }
-            behavior(
-                "Mill",
-                "sourceItem" to "Wheat Bundle",
-                "resultItem" to "Wheat Flour",
-                "resultItemNetwork" to "Kanbara Countryside",
-                "resultItemLocation" to "Windmill"
-            )
+            mill("Wheat Bundle", "Wheat Flour")
+            //TODO - location builder props should add dest location and grain
+//            mill("Wheat Bundle", "Wheat Flour", "Kanbara Countryside", "Windmill")
         }
 
         thing("Grain Bin") {
@@ -220,6 +193,7 @@ class CommonActivators : ActivatorResource {
             description("A simple, unadorned bed.")
             behavior("Rest")
             props {
+                value("restOnUseDuration", 5)
                 tag("Bed")
             }
         }

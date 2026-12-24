@@ -9,6 +9,7 @@ import crafting.material.MaterialStrings.DIRT
 import crafting.material.MaterialStrings.IRON
 import crafting.material.MaterialStrings.LEATHER
 import crafting.material.MaterialStrings.WOOD
+import resources.behaviors.burnOut
 import resources.behaviors.burnToAsh
 import resources.behaviors.learnRecipe
 import traveling.scope.LIT_LIGHT
@@ -88,7 +89,7 @@ class Items : ItemResource {
                 value(LIT_LIGHT, 7)
                 tag("Metal", "Flammable", "Light", SMALL)
             }
-            behavior("Burn Out", "fireHealth" to 5)
+            burnOut(5)
         }
 
         thing("Leather") {

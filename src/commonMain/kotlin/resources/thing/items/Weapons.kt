@@ -5,13 +5,10 @@ import core.thing.item.ItemResource
 import core.thing.things
 import crafting.material.MaterialStrings
 import crafting.material.MaterialStrings.IRON
-import resources.thing.burnable
 
 class Weapons : ItemResource {
 
     override suspend fun values() = things {
-        thing(burnable.get())
-
         thing("Rusty Dagger") {
             body("Dagger")
             description("It once held a cutting edge, but those days are little remembered.")

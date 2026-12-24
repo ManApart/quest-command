@@ -14,6 +14,7 @@ class PropsBuilder {
     fun value(values: Map<String, Any>) = this.values.entry(values)
     fun value(vararg values: Pair<String, Any>) = this.values.entry(values.toList())
     fun value(key: String, value: String) = values.entry(key, value)
+    fun value(key: String, value: Boolean) = values.entry(key, value)
     fun value(key: String, value: List<String>) = values.entry(key, value.joinToString(","))
     fun value(key: String, value: Int) = values.entry(key, value)
 

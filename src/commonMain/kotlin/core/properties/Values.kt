@@ -1,9 +1,10 @@
 package core.properties
 
+import core.GameState.properties
 import core.properties.GuardManager.getGuardedValue
 import core.utility.*
 
-fun values(vararg props: Pair<String, Int>) = Values(props.associate { (k,v) -> k to v.toString() }.toMutableMap())
+fun values(vararg props: Pair<String, Int>) = Values(props.associate { (k, v) -> k to v.toString() }.toMutableMap())
 
 @kotlinx.serialization.Serializable
 data class Values(private val properties: MutableMap<String, String> = mutableMapOf()) {
@@ -66,9 +67,8 @@ data class Values(private val properties: MutableMap<String, String> = mutableMa
     }
 
     operator fun get(key: String) = getString(key)
-    fun getString(key: String, default: String = ""): String {
-        return properties[key.lowercase()] ?: default
-    }
+    fun getString(key: String, default: String = "") = getStringOrNull(key) ?: default
+    fun getStringOrNull(key: String) = properties[key.lowercase()]
 
     fun getList(key: String, delimiter: String = ",", default: List<String> = listOf()): List<String> {
         return properties[key.lowercase()]?.split(delimiter) ?: default

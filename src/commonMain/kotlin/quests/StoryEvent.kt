@@ -6,7 +6,7 @@ data class StoryEvent(
     val questName: String,
     val stage: Int,
     val journal: String,
-    val triggeredEvent: ConditionalEvents<*>,
+    val triggeredEvent: ConditionalEvents<*, Quest>,
     private val repeatable: Boolean = false,
     private var availableAfter: Int = -1,
     private var availableBefore: Int = -1,
@@ -15,8 +15,8 @@ data class StoryEvent(
 ) {
     var completed = false
 
-    suspend fun matches(event: Event): Boolean {
-        return triggeredEvent.matches(event)
+    suspend fun matches(event: Event, quest: Quest): Boolean {
+        return triggeredEvent.matches(event, quest)
     }
 
     fun canBeListenedFor(stage: Int): Boolean {
@@ -32,9 +32,9 @@ data class StoryEvent(
         }
     }
 
-    suspend fun execute(triggeringEvent: Event) {
+    suspend fun execute(triggeringEvent: Event, quest: Quest) {
         if (triggeringEvent::class == triggeredEvent.triggerEvent) {
-            triggeredEvent.execute(triggeringEvent)
+            triggeredEvent.execute(triggeringEvent, quest)
         } else {
             println("${questName}'s event at stage $stage matched but had the wrong event type (${triggeringEvent::class.simpleName}. This should not happen!")
         }

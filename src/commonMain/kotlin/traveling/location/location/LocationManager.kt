@@ -8,6 +8,8 @@ import core.utility.NameSearchableList
 import core.utility.lazyM
 import core.utility.toNameSearchableList
 import traveling.location.Network
+import traveling.location.location.LocationManager.getNetwork
+import traveling.location.location.LocationManager.getNetworks
 import traveling.location.network.*
 
 object LocationManager {
@@ -53,6 +55,8 @@ object LocationManager {
     fun getNetworks(): List<Network> {
         return networks.toList()
     }
+
+    fun getLocation(network: String, location: String) = getNetwork(network).getLocationNode(location)
 
     fun findLocationInAnyNetwork(source: Thing, name: String): LocationNode? {
         val network = getNetwork(source.location.parent)

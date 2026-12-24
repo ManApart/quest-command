@@ -38,7 +38,7 @@ class Quest(override val name: String, var stage: Int = 0) : Named {
     }
 
     suspend fun getMatchingEvent(event: Event): StoryEvent? {
-        return listenedForEvents.firstOrNull { it.matches(event) }
+        return listenedForEvents.firstOrNull { it.matches(event, this) }
     }
 
     fun getAllJournalEntries(): List<String> {
@@ -54,7 +54,7 @@ class Quest(override val name: String, var stage: Int = 0) : Named {
     }
 
     suspend fun executeEvent(event: StoryEvent, triggeringEvent: Event) {
-        event.execute(triggeringEvent)
+        event.execute(triggeringEvent, this)
         journalEntries.add(event.journal)
         event.completed = true
 

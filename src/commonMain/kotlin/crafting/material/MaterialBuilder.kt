@@ -1,7 +1,7 @@
 package crafting.material
 
 import core.ai.behavior.Behavior
-import core.ai.behavior.BehaviorManager
+import core.ai.behavior.BehaviorMaterialManager
 import core.ai.behavior.BehaviorsBuilder
 import core.properties.Properties
 import core.properties.PropsBuilder
@@ -46,7 +46,7 @@ class MaterialBuilder(val name: String) {
             density,
             roughness,
             propsBuilder.build(parentProps),
-            (parentBehaviors + behaviors).map { BehaviorManager.getBehavior<Material>(it) } + parentCustomBehaviors + (behaviorBuilders?.build() ?: emptyList()),
+            (parentBehaviors + behaviors).map { BehaviorMaterialManager.getBehavior(it) } + parentCustomBehaviors + (behaviorBuilders?.build() ?: emptyList()),
             interaction)
     }
 }

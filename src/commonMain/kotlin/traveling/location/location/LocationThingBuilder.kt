@@ -6,6 +6,7 @@ import core.utility.ParamBuilder
 import core.utility.ParamBuilderI
 import traveling.position.*
 
+// TODO - replace paramBuilder with prop builder
 class LocationThingBuilder(
     private val name: String
 ) : VectorParent by VectorParentI(), ParamBuilder by ParamBuilderI() {

@@ -6,14 +6,11 @@ import core.ai.behavior.BehaviorThingResource
 import core.ai.behavior.behaviors
 import core.commands.commandEvent.CommandEvent
 import core.eventWithPlayer
-import core.properties.ParameterStrings
-import core.properties.ParameterStrings.ITEM_NAME
-import core.properties.ValueStrings.COUNT
+import core.properties.ValueStrings.FIRE_HEALTH
 import core.properties.propValChanged.PropertyStatMinnedEvent
 import core.thing.Thing
 import core.thing.activator.ActivatorManager
-import core.thing.item.ItemManager
-import core.utility.parseLocation
+import core.utility.plural
 import crafting.DiscoverRecipeEvent
 import crafting.RecipeManager
 import inventory.pickupItem.ItemPickedUpEvent
@@ -22,6 +19,7 @@ import status.rest.RestEvent
 import status.statChanged.StatChangeEvent
 import system.message.MessageEvent
 import traveling.RestrictLocationEvent
+import traveling.location.location.LocationManager
 import traveling.scope.remove.RemoveItemEvent
 import traveling.scope.remove.RemoveScopeEvent
 import traveling.scope.spawn.SpawnActivatorEvent
@@ -34,7 +32,7 @@ class CommonBehaviors : BehaviorThingResource {
     override val values = behaviors<Thing> {
         behavior("Add on Eat", EatFoodEvent::class) {
             events { event, t ->
-                //TODO - add prop instead of behavior
+                //TODO - add count
                 listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), t.properties.getCount(), event.creature))
             }
         }
@@ -74,11 +72,11 @@ class CommonBehaviors : BehaviorThingResource {
             condition { event, _ ->
                 event.stat == "fireHealth" && event.thing.soul.hasEffect("On Fire")
             }
-            events { event, t ->
+            events { _, t ->
                 listOf(
-                    MessageEvent(event.thing, "The ${event.thing} smolders out and needs to be relit.", private = false),
-                    RemoveConditionEvent(event.thing, event.thing.soul.getConditionWithEffect("On Fire")),
-                    StatChangeEvent(event.thing, "lighting", "fireHealth", params["fireHealth"]?.toInt() ?: 1)
+                    MessageEvent(t, "The ${t.name} smolders out and needs to be relit.", private = false),
+                    RemoveConditionEvent(t, t.soul.getConditionWithEffect("On Fire")),
+                    StatChangeEvent(t, "lighting", "fireHealth", t.properties.values.getInt(FIRE_HEALTH, 1))
                 )
             }
         }
@@ -88,43 +86,51 @@ class CommonBehaviors : BehaviorThingResource {
                 event.used.properties.tags.has("Sharp")
             }
             events { event, t ->
-                val message = params[ParameterStrings.MESSAGE] ?: "You harvest ${event.usedOn} with ${event.used}."
-                val messageToOthers = params[ParameterStrings.MESSAGE_TO_OTHERS] ?: "${event.creature} harvests ${event.usedOn} with ${event.used}."
-                listOf(
+                val message = t.propString("harvestMessage", "You harvest ${event.usedOn} with ${event.used}.")
+                val messageToOthers = t.propString("harvestMessageForOthers", "${event.creature} harvests ${event.usedOn} with ${event.used}.")
+                val spawn = t.propString("harvestItem").takeIf { it != "" }
+                listOfNotNull(
                     MessageEvent(event.creature, message, messageToOthers, false),
-                    SpawnItemEvent(params[ITEM_NAME] ?: "Apple", params[COUNT]?.toInt() ?: 1, thingLocation = event.usedOn.location, positionParent = event.usedOn)
+                    spawn?.let {
+                        SpawnItemEvent(it, t.properties.values.getInt("harvestCount", 1), thingLocation = event.usedOn.location, positionParent = event.usedOn)
+                    }
                 )
             }
         }
 
         behavior("Tend Crop", InteractEvent::class) {
             event { event, t ->
-                val message = params[ParameterStrings.MESSAGE] ?: "You tend the ${event.interactionTarget.name}."
-                val messageToOthers = params[ParameterStrings.MESSAGE_TO_OTHERS] ?: "${event.creature.name} tends the ${event.interactionTarget.name}."
-                MessageEvent(event.creature, message, messageToOthers, false)
+                val message = t.propString("tendMessage", "You tend the ${event.interactionTarget.name}.")
+                val messageToOthers = t.propString("tendMessageForOthers", "${t.name} tends the ${event.interactionTarget.name}.")
+                MessageEvent(t, message, messageToOthers, false)
             }
         }
 
         behavior("Restrict Destination", InteractEvent::class) {
             events { event, t ->
-                val source = event.creature
-                val sourceLocation = parseLocation(params, source, "sourceNetwork", "sourceLocation")
-                val destinationLocation = parseLocation(params, source, "destinationNetwork", "destinationLocation")
-                val makeRestricted = false
-                val replacement = ActivatorManager.getActivator(params["replacementActivator"] ?: "Logs")
-                listOf(
-                    MessageEvent(event.creature, params["message"] ?: ""),
-                    RestrictLocationEvent(event.interactionTarget, sourceLocation, destinationLocation, makeRestricted),
+                val sourceLocation = LocationManager.getLocation(t.propString("connectionSourceNetwork"), "connectionSourceLocation")
+                val destLocation = LocationManager.getLocation(t.propString("connectionDestinationNetwork"), "connectionDestinationLocation")
+
+                val restricted = t.properties.values.getBoolean("connectionRestricted")
+                val replacement = t.properties.values.getStringOrNull("connectionReplacementActivator")?.let { ActivatorManager.getActivator(it) }
+                val message = t.properties.values.getStringOrNull("connectionMessage")
+                listOfNotNull(
+                    message?.let { MessageEvent(t, it) },
+                    RestrictLocationEvent(event.interactionTarget, sourceLocation, destLocation, restricted),
                     RemoveScopeEvent(event.interactionTarget),
-                    SpawnActivatorEvent(replacement, true, event.interactionTarget.location)
+                    replacement?.let { SpawnActivatorEvent(it, true, event.interactionTarget.location) }
                 )
             }
         }
         behavior("Rest", InteractEvent::class) {
             events { event, t ->
-                val hoursRested = params["hoursRested"]?.toIntOrNull() ?: 10
+                val hoursRested = t.properties.values.getInt("restOnUseDuration", 1)
                 listOf(
-                    MessageEvent(event.creature, "You rest for $hoursRested hours.", "${event.creature.name} rests for $hoursRested hours."),
+                    MessageEvent(
+                        event.creature,
+                        "You rest in the ${t.name} for $hoursRested ${hoursRested.plural("hours")}.",
+                        "${event.creature.name} rests in the ${t.name} for $hoursRested ${hoursRested.plural("hours")}."
+                    ),
                     RestEvent(event.creature, hoursRested)
                 )
             }
@@ -132,14 +138,18 @@ class CommonBehaviors : BehaviorThingResource {
 
         behavior("Mill", ItemPickedUpEvent::class) {
             condition { event, t ->
-                event.item.name == params["sourceItem"]
+                event.item.name == t.propString("toBeMilled")
             }
             events { event, t ->
-                val resultItem = params["resultItem"] ?: "Wheat Flour"
-                val sourceItemName = params["sourceItem"] ?: "Wheat Bundle"
-                val sourceItem = event.source.inventory.getItem(sourceItemName)
-                val depositLocation = parseLocation(params, event.source, "resultItemNetwork", "resultItemLocation")
-                val depositThing = depositLocation.getLocation().getThings(params["resultContainer"] ?: "Grain Bin").firstOrNull()
+                val v = t.properties.values
+                val resultItem = v.getString("millResult", "Wheat Flour")
+                val toBeMilled = v.getString("toBeMilled", "Wheat Bundle")
+                val sourceItem = event.source.inventory.getItem(toBeMilled)
+                val depositLocation = if (v.has("millDestNetwork") && v.has("millDestLocation")) {
+                    LocationManager.getLocation(t.propString("millDestNetwork"), t.propString("millDestLocation"))
+                } else t.location
+                val resultContainer = v.getString("millResultContainer", "Grain Bin")
+                val depositThing = depositLocation.getLocation().getThings(resultContainer).firstOrNull()
                 if (sourceItem == null || depositThing == null) {
                     listOf(MessageEvent(event.source, "Unable to Mill.", "${event.source} fails to mill the ${event.item.name}."))
                 } else {

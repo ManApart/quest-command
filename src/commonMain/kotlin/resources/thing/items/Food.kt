@@ -8,7 +8,7 @@ import core.thing.item.ItemResource
 import core.thing.things
 import crafting.material.MaterialStrings.FLESH
 import crafting.material.MaterialStrings.FOOD
-import resources.thing.burnable
+import resources.behaviors.burnToAsh
 
 class Food : ItemResource {
 
@@ -38,9 +38,8 @@ class Food : ItemResource {
         thing("Wheat Bundle") {
             body { mat(FOOD) }
             description("It's stems lightly scratch your hands.")
-            extends(burnable.get())
+            burnToAsh()
             param(ParameterStrings.FIRE_HEALTH, 1)
-            param(ParameterStrings.ITEM_NAME, "Wheat Bundle")
             props {
                 value(HEAL_AMOUNT, 1)
                 value(WEIGHT, 1)
@@ -74,8 +73,5 @@ class Food : ItemResource {
             }
 
         }
-
-
     }
-
 }
