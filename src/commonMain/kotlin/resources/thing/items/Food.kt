@@ -1,6 +1,5 @@
 package resources.thing.items
 
-import core.ai.behavior.BehaviorStrings.EAT_ITEM
 import core.properties.ParameterStrings
 import core.properties.ValueStrings.HEAL_AMOUNT
 import core.properties.ValueStrings.WEIGHT
@@ -29,7 +28,7 @@ class Food : ItemResource {
             props {
                 value(HEAL_AMOUNT, 10)
                 value(WEIGHT, 1)
-                value(EAT_ITEM, "Pie Tin")
+                value("eatItem", "Pie Tin")
                 tag(FOOD)
             }
             behavior("Add on Eat")

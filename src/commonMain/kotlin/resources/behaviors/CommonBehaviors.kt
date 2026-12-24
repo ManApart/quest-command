@@ -1,7 +1,5 @@
 package resources.behaviors
 
-import core.ai.behavior.BehaviorStrings.ASH_AMOUNT
-import core.ai.behavior.BehaviorStrings.CHOP_ITEMS
 import core.ai.behavior.BehaviorThingResource
 import core.ai.behavior.behaviors
 import core.commands.commandEvent.CommandEvent
@@ -32,8 +30,7 @@ class CommonBehaviors : BehaviorThingResource {
     override val values = behaviors<Thing> {
         behavior("Add on Eat", EatFoodEvent::class) {
             events { event, t ->
-                //TODO - add count
-                listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), t.properties.getCount(), event.creature))
+                listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), 1, event.creature))
             }
         }
 
@@ -45,7 +42,7 @@ class CommonBehaviors : BehaviorThingResource {
                 listOf(
                     MessageEvent(event.thing, "The ${t.name} cracks and falls to the ground.", private = false),
                     RemoveScopeEvent(event.thing),
-                ) + t.properties.values.getList(CHOP_ITEMS).map { SpawnItemEvent(it, 1, thingLocation = event.thing.location) }
+                ) + t.properties.values.getList("chopItems").map { SpawnItemEvent(it, 1, thingLocation = event.thing.location) }
             }
         }
 
@@ -63,7 +60,7 @@ class CommonBehaviors : BehaviorThingResource {
                 listOf(
                     MessageEvent(event.thing, "The ${t.name} smolders until it is nothing more than ash.", private = false),
                     RemoveScopeEvent(event.thing),
-                    SpawnItemEvent("Ash", t.properties.values.getInt(ASH_AMOUNT, 1), thingLocation = event.thing.location, positionParent = event.thing)
+                    SpawnItemEvent("Ash", t.properties.values.getInt("ashAmount", 1), thingLocation = event.thing.location, positionParent = event.thing)
                 )
             }
         }

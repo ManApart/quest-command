@@ -1,7 +1,5 @@
 package resources.behaviors
 
-import core.ai.behavior.BehaviorStrings.ASH_AMOUNT
-import core.ai.behavior.BehaviorStrings.CHOP_ITEMS
 import core.properties.ValueStrings.FIRE_HEALTH
 import core.thing.ThingBuilder
 
@@ -9,7 +7,7 @@ fun ThingBuilder.burnToAsh(fireHealth: Int = 1, ashAmount: Int = 1) {
     behavior("Burn to Ash")
     props {
         value(FIRE_HEALTH, fireHealth)
-        value(ASH_AMOUNT, ashAmount)
+        value("ashAmount", ashAmount)
         tag("Flammable")
     }
 }
@@ -26,7 +24,7 @@ fun ThingBuilder.chopTree(chopHealth: Int, vararg resultItems: String = arrayOf(
     behavior("Chop Tree")
     props {
         value("chopHealth", chopHealth)
-        value(CHOP_ITEMS, resultItems.toList())
+        value("chopItems", resultItems.toList())
     }
 }
 

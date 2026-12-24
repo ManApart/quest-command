@@ -117,8 +117,6 @@ class CommonActivators : ActivatorResource {
                 tag(OPEN, CONTAINER)
             }
             mill("Wheat Bundle", "Wheat Flour")
-            //TODO - location builder props should add dest location and grain
-//            mill("Wheat Bundle", "Wheat Flour", "Kanbara Countryside", "Windmill")
         }
 
         thing("Grain Bin") {
