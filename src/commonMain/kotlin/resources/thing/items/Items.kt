@@ -64,9 +64,7 @@ class Items : ItemResource {
         }
 
         thing("Pot") {
-            body {
-                mat(DIRT)
-            }
+            body { mat(DIRT) }
             description("An empty pot that can be filled with fine grained solids.")
             props {
                 value("weight", 1)
@@ -74,9 +72,7 @@ class Items : ItemResource {
         }
 
         thing("Apple Pie Recipe") {
-            body {
-                mat(CLOTH)
-            }
+            body { mat(CLOTH) }
             description("It's a recipe to make Apple Pie")
             props {
                 value("weight", 0)
@@ -85,9 +81,7 @@ class Items : ItemResource {
         }
 
         thing("Lantern") {
-            body {
-                mat(IRON)
-            }
+            body { mat(IRON) }
             description("The metal cage is battered, and the glass seems to seep down towards the base.")
             props {
                 value("fireHealth", 2)
@@ -98,9 +92,7 @@ class Items : ItemResource {
         }
 
         thing("Leather") {
-            body {
-                mat(LEATHER)
-            }
+            body { mat(LEATHER) }
             description("It's odd to think this was once something's skin.")
             props {
                 tag(SMALL)
@@ -108,9 +100,7 @@ class Items : ItemResource {
         }
 
         thing("Bronze Ingot") {
-            body {
-                mat(BRONZE)
-            }
+            body { mat(BRONZE) }
             description("A bar of pure metal, ready to be worked into something more.")
             props {
                 tag("Ingot", SMALL)
@@ -118,9 +108,7 @@ class Items : ItemResource {
         }
 
         thing("Iron Ingot") {
-            body {
-                mat(IRON)
-            }
+            body { mat(IRON) }
             description("A bar of pure metal, ready to be worked into something more.")
             props {
                 tag("Ingot", SMALL)
@@ -128,9 +116,7 @@ class Items : ItemResource {
         }
 
         thing("Gem") {
-            body {
-                mat("Emerald")
-            }
+            body { mat("Emerald") }
             description("A shining gemstone.")
             props {
                 tag("Gem", SMALL)
