@@ -2,6 +2,6 @@ package core.ai.behavior
 
 import core.thing.Thing
 
-interface BehaviorsThingCollection {
+interface BehaviorThingsCollection {
     val values: List<Behavior<*, Thing>>
 }

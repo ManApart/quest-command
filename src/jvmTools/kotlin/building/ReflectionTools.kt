@@ -3,7 +3,8 @@ package building
 import conversation.dsl.DialogueTree
 import conversation.dsl.DialogueTreeResource
 import core.ai.behavior.Behavior
-import core.ai.behavior.BehaviorResource
+import core.ai.behavior.BehaviorMaterialResource
+import core.ai.behavior.BehaviorThingResource
 import core.ai.packages.AIPackageTemplate
 import core.ai.packages.AIPackageTemplateResource
 import core.body.BodyResource
@@ -66,7 +67,8 @@ object ReflectionTools {
         generateResourcesFile(CreatureResource::class, ThingBuilder::class)
         generateResourcesFile(HelpTopicResource::class, HelpTopicBuilder::class)
         generateResourcesFile(ItemResource::class, ThingBuilder::class)
-        generateResourcesFile(BehaviorResource::class, Behavior::class)
+        generateResourcesFile(BehaviorThingResource::class, Behavior::class)
+        generateResourcesFile(BehaviorMaterialResource::class, Behavior::class)
         generateResourcesFile(DialogueTreeResource::class, DialogueTree::class)
         generateResourcesFile(EffectResource::class, EffectBase::class)
         generateResourcesFile(LocationResource::class, LocationRecipeBuilder::class)
@@ -138,7 +140,9 @@ object ReflectionTools {
         //TODO - use qualified name instead of package name?
         //resourceInterface.qualifiedName
         val packageName = resourceInterface.java.packageName.replace(".", "/")
-        File("$srcRoot/$packageName/${newClassName}sCollection.kt").printWriter().use {
+        val file = File("$srcRoot/$packageName/${newClassName}sCollection.kt")
+        if (file.exists()) return
+        file.printWriter().use {
             it.print(
                 """
                 package ${resourceInterface.java.packageName}
@@ -173,7 +177,9 @@ object ReflectionTools {
         val byLazyEnd = if(propOrFunction.startsWith("val")) "}" else ""
         val byLazyParens = if(propOrFunction.startsWith("val")) "" else "()"
 
-        File("$srcRoot/$packageName/${newClassName}sGenerated.kt").printWriter().use {
+        val file = File("$srcRoot/$packageName/${newClassName}sGenerated.kt")
+        if (file.exists()) return
+        file.printWriter().use {
             it.print(
                 """
                 package ${resourceInterface.java.packageName}

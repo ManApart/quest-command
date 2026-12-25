@@ -1,5 +1,5 @@
 package core.ai.behavior
 
-class BehaviorsThingGenerated : BehaviorsThingCollection {
+class BehaviorThingsGenerated : BehaviorThingsCollection {
     override val values by lazy { listOf<BehaviorThingResource>(resources.behaviors.CommonBehaviors()).flatMap { it.values }}
 }

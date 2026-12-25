@@ -2,6 +2,6 @@ package core.ai.behavior
 
 import crafting.material.Material
 
-interface BehaviorsMaterialCollection {
+interface BehaviorMaterialsCollection {
     val values: List<Behavior<*, Material>>
 }
