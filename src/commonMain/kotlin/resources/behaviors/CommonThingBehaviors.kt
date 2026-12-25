@@ -105,8 +105,8 @@ class CommonThingBehaviors : BehaviorThingResource {
 
         behavior("Restrict Destination", InteractEvent::class) {
             events { event, t ->
-                val sourceLocation = LocationManager.getLocation(t.propString("connectionSourceNetwork"), "connectionSourceLocation")
-                val destLocation = LocationManager.getLocation(t.propString("connectionDestinationNetwork"), "connectionDestinationLocation")
+                val sourceLocation = LocationManager.getLocation(t.propString("connectionSourceNetwork"), t.propString("connectionSourceLocation"))
+                val destLocation = LocationManager.getLocation(t.propString("connectionDestinationNetwork"), t.propString("connectionDestinationLocation"))
 
                 val restricted = t.properties.values.getBoolean("connectionRestricted")
                 val replacement = t.properties.values.getStringOrNull("connectionReplacementActivator")?.let { ActivatorManager.getActivator(it) }
