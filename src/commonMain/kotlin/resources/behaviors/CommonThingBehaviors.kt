@@ -26,7 +26,7 @@ import use.UseEvent
 import use.eat.EatFoodEvent
 import use.interaction.InteractEvent
 
-class CommonBehaviors : BehaviorThingResource {
+class CommonThingBehaviors : BehaviorThingResource {
     override val values = behaviors<Thing> {
         behavior("Add on Eat", EatFoodEvent::class) {
             events { event, t ->

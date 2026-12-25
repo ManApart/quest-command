@@ -7,6 +7,6 @@ import crafting.material.Material
 
 object BehaviorMaterialManager : BaseBehaviorManager<Material>() {
     override fun loadBehaviors(): Map<String, Behavior<*, Material>> {
-        return (DependencyInjector.getImplementation(BehaviorMaterialResource::class).values + ModManager.materialBehaviors).associateBy { it.name.lowercase() }
+        return (DependencyInjector.getImplementation(BehaviorMaterialsCollection::class).values + ModManager.materialBehaviors).associateBy { it.name.lowercase() }
     }
 }

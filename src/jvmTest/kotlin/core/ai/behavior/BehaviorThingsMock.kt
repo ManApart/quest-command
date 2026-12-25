@@ -1,4 +1,4 @@
 package core.ai.behavior
-import Behavior
+import core.thing.Thing
 
-class BehaviorThingsMock(override val values: List<Behavior<*>> = listOf()) : BehaviorThingsCollection
+class BehaviorThingsMock(override val values: List<Behavior<*, Thing>> = listOf()) : BehaviorThingsCollection

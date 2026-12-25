@@ -1,25 +1,30 @@
 package core.thing
 
+
 import core.DependencyInjector
-import core.ai.behavior.*
-import core.body.*
+import core.ai.behavior.Behavior
+import core.ai.behavior.BehaviorThingManager
+import core.ai.behavior.BehaviorThingsCollection
+import core.ai.behavior.BehaviorThingsMock
+import core.body.BodyManager
 import core.body.BodyPartStrings.LEFT_HAND
 import core.body.BodyPartStrings.RIGHT_HAND
+import core.body.BodysCollection
+import core.body.BodysMock
+import core.body.bodies
 import core.properties.Properties
 import core.properties.TagStrings.SMALL
 import core.properties.Tags
+import crafting.material.Material
+import crafting.material.MaterialManager
 import crafting.material.MaterialStrings.IRON
 import crafting.material.MaterialStrings.LEATHER
+import crafting.material.MaterialsCollection
+import crafting.material.MaterialsMock
 import explore.look.LookEvent
 import kotlinx.coroutines.runBlocking
-
-
 import quests.ConditionalEvents
-import kotlin.test.BeforeTest
-import kotlin.test.assertEquals
-import kotlin.test.Test
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
+import kotlin.test.*
 
 //TODO - test extends
 
@@ -27,6 +32,16 @@ class ThingBuilderTest {
 
     @BeforeTest
     fun setup() {
+        DependencyInjector.setImplementation(
+            MaterialsCollection::class, MaterialsMock(
+                listOf(
+                    Material(IRON, 50, 50),
+                    Material(LEATHER, 50, 50),
+                )
+            )
+        )
+        MaterialManager.reset()
+
         DependencyInjector.setImplementation(BodysCollection::class, BodysMock(bodies {
             body("Dagger") {
                 mat(IRON)
@@ -40,15 +55,15 @@ class ThingBuilderTest {
         }))
         BodyManager.reset()
 
-        val behaviorParser = BehaviorsThingMock(listOf(Behavior("Burnable", ConditionalEvents(LookEvent::class))))
-        DependencyInjector.setImplementation(BehaviorsThingCollection::class, behaviorParser)
-        BehaviorManager.reset()
+        val behaviorParser = BehaviorThingsMock(listOf(Behavior("Burnable", ConditionalEvents(LookEvent::class))))
+        DependencyInjector.setImplementation(BehaviorThingsCollection::class, behaviorParser)
+        BehaviorThingManager.reset()
     }
 
     @Test
     fun basicBuild() {
         runBlocking {
-            val behaviors = listOf(BehaviorRecipe("Burnable", mapOf("fireHealth" to "1"))).map { BehaviorManager.getBehavior(it) }
+            val behaviors = listOf(BehaviorThingManager.getBehavior("Burnable"))
             val expected = Thing(
                 "Bob",
                 params = mapOf("this" to "that"),
@@ -62,10 +77,11 @@ class ThingBuilderTest {
                 description("A normal dude")
                 param("this" to "that")
                 body("human")
+                param("this" to "that")
                 props {
                     tag("Person")
                 }
-                behavior("Burnable", "fireHealth" to 1)
+                behavior("Burnable")
             }.build()
 
             assertEquals(expected, actual)

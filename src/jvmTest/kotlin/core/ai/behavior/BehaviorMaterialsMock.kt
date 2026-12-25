@@ -1,4 +1,4 @@
 package core.ai.behavior
-import Behavior
+import crafting.material.Material
 
-class BehaviorMaterialsMock(override val values: List<Behavior<*>> = listOf()) : BehaviorMaterialsCollection
+class BehaviorMaterialsMock(override val values: List<Behavior<*, Material>> = listOf()) : BehaviorMaterialsCollection

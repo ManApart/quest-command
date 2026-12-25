@@ -3,9 +3,12 @@ import conversation.dsl.DialoguesMock
 import core.DependencyInjector
 import core.GameState
 import core.ai.AIPackageManager
-import core.ai.behavior.BehaviorManager
-import core.ai.behavior.BehaviorsThingCollection
-import core.ai.behavior.BehaviorsThingMock
+import core.ai.behavior.BehaviorMaterialManager
+import core.ai.behavior.BehaviorMaterialsCollection
+import core.ai.behavior.BehaviorMaterialsMock
+import core.ai.behavior.BehaviorThingManager
+import core.ai.behavior.BehaviorThingsCollection
+import core.ai.behavior.BehaviorThingsMock
 import core.body.*
 import core.commands.CommandParsers
 import core.commands.CommandsCollection
@@ -137,8 +140,11 @@ fun createMockedGame() {
 
         AIPackageManager.reset()
 
-        DependencyInjector.setImplementation(BehaviorsThingCollection::class, BehaviorsThingMock())
-        BehaviorManager.reset()
+        DependencyInjector.setImplementation(BehaviorThingsCollection::class, BehaviorThingsMock())
+        BehaviorThingManager.reset()
+
+        DependencyInjector.setImplementation(BehaviorMaterialsCollection::class, BehaviorMaterialsMock())
+        BehaviorMaterialManager.reset()
 
         DependencyInjector.setImplementation(BodysCollection::class, BodysMock())
         BodyManager.reset()

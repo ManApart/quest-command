@@ -2,9 +2,9 @@ package inventory
 
 
 import core.DependencyInjector
-import core.ai.behavior.BehaviorManager
-import core.ai.behavior.BehaviorsThingCollection
-import core.ai.behavior.BehaviorsThingMock
+import core.ai.behavior.BehaviorThingManager
+import core.ai.behavior.BehaviorThingsCollection
+import core.ai.behavior.BehaviorThingsMock
 import core.body.*
 import core.properties.Properties
 import core.properties.TagStrings.ITEM
@@ -36,9 +36,8 @@ class TransferItemPlaceTest {
             DependencyInjector.setImplementation(BodysCollection::class, BodysMock())
             BodyManager.reset()
 
-            val behaviorParser = BehaviorsThingMock()
-            DependencyInjector.setImplementation(BehaviorsThingCollection::class, behaviorParser)
-            BehaviorManager.reset()
+            DependencyInjector.setImplementation(BehaviorThingsCollection::class, BehaviorThingsMock())
+            BehaviorThingManager.reset()
 
             DependencyInjector.setImplementation(NetworksCollection::class, NetworksMock())
             DependencyInjector.setImplementation(LocationsCollection::class, LocationsMock())

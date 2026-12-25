@@ -1,15 +1,16 @@
 package inventory
 
 import core.DependencyInjector
-import core.ai.behavior.BehaviorManager
-import core.ai.behavior.BehaviorsThingCollection
-import core.ai.behavior.BehaviorsThingMock
-import core.body.*
+import core.ai.behavior.BehaviorThingManager
+import core.ai.behavior.BehaviorThingsCollection
+import core.ai.behavior.BehaviorThingsMock
+import core.body.BodyManager
+import core.body.BodysCollection
+import core.body.BodysMock
 import core.thing.Thing
 import inventory.dropItem.PlaceItem
 import inventory.dropItem.PlaceItemEvent
 import kotlinx.coroutines.runBlocking
-import kotlin.test.Test
 import traveling.location.location.LocationManager
 import traveling.location.location.LocationsCollection
 import traveling.location.location.LocationsMock
@@ -17,6 +18,7 @@ import traveling.location.network.NOWHERE_NODE
 import traveling.location.network.NetworksCollection
 import traveling.location.network.NetworksMock
 import kotlin.test.BeforeTest
+import kotlin.test.Test
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -28,9 +30,8 @@ class PlaceItemTest {
             DependencyInjector.setImplementation(BodysCollection::class, BodysMock())
             BodyManager.reset()
 
-            val behaviorParser = BehaviorsThingMock()
-            DependencyInjector.setImplementation(BehaviorsThingCollection::class, behaviorParser)
-            BehaviorManager.reset()
+            DependencyInjector.setImplementation(BehaviorThingsCollection::class, BehaviorThingsMock())
+            BehaviorThingManager.reset()
 
             DependencyInjector.setImplementation(NetworksCollection::class, NetworksMock())
             DependencyInjector.setImplementation(LocationsCollection::class, LocationsMock())
