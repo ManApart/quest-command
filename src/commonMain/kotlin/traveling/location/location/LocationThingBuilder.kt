@@ -18,9 +18,8 @@ class LocationThingBuilder(
     private var transformations = mutableListOf<(Thing) -> Unit>()
     private var propsBuilder = PropsBuilder()
 
-    //TODO - add prop builder to location thing and then that overrides the thing that's built from it
     fun build(): LocationThing {
-        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector, mapOf()) { thing -> transformations.forEach { it(thing) } }
+        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector) { thing -> transformations.forEach { it(thing) } }
     }
 
     fun location(location: String) {

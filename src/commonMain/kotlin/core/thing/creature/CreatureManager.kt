@@ -49,7 +49,7 @@ object CreatureManager {
         return things.map {
             it to thing(it.name) {
                 extends(getCreatures().get(it.name))
-                param(it.params)
+                props(it.properties)
             }.build().startingStats()
                 .also { thing -> it.transform(thing) }
         }
