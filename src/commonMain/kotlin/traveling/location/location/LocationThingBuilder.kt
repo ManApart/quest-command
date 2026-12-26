@@ -19,7 +19,7 @@ class LocationThingBuilder(
     private var propsBuilder = PropsBuilder()
 
     fun build(): LocationThing {
-        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector) { thing -> transformations.forEach { it(thing) } }
+        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector, propsBuilder.build()) { thing -> transformations.forEach { it(thing) } }
     }
 
     fun location(location: String) {
@@ -97,7 +97,7 @@ fun LocationThing.unBuild(): LocationThingBuilder {
         } else {
             vector(vector)
         }
-        //TODO - add props
+        props(properties)
         transform(transform)
     }
 }

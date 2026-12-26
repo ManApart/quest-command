@@ -1,6 +1,5 @@
 package core.properties
 
-import core.GameState.properties
 import core.properties.GuardManager.getGuardedValue
 import core.utility.*
 
@@ -33,7 +32,7 @@ data class Values(private val properties: MutableMap<String, String> = mutableMa
         val base = properties.toMap()
         properties.clear()
         base.entries.forEach {
-            properties[it.key.lowercase()] = it.value.lowercase()
+            properties[it.key.lowercase()] = it.value
         }
     }
 
@@ -116,8 +115,8 @@ data class Values(private val properties: MutableMap<String, String> = mutableMa
         return properties.matches(other.properties)
     }
 
-    fun has(value: String): Boolean {
-        return properties.containsKey(value.lowercase())
+    fun has(key: String): Boolean {
+        return properties.containsKey(key.lowercase())
     }
 
     fun hasInt(value: String): Boolean {
