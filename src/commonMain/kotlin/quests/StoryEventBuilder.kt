@@ -7,7 +7,7 @@ class StoryEventBuilder(val stage: Int) {
     private var journal = ""
     private var completesQuest = false
     private var repeatable = false
-    private var triggerBuilder: ConditionalEventsBuilder2<*, *>? = null
+    private var triggerBuilder: ConditionalEventsBuilder<*, QuestInstance>? = null
     private var availableBefore: Int? = null
     private var availableAfter: Int? = null
 
@@ -19,12 +19,12 @@ class StoryEventBuilder(val stage: Int) {
         return StoryEvent(questName, stage, journal, trigger, repeatable, before, after, completesQuest)
     }
 
-    fun <E : Event, P : Any> trigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder2<E, P>.() -> Unit) {
-        this.triggerBuilder = ConditionalEventsBuilder2<E, P>(trigger).apply(initializer)
+    fun <E : Event> trigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder<E, QuestInstance>.() -> Unit) {
+        this.triggerBuilder = ConditionalEventsBuilder<E, QuestInstance>(trigger).apply(initializer)
     }
 
-    fun <E : Event> questTrigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder2<E, QuestInstance>.() -> Unit) {
-        this.triggerBuilder = ConditionalEventsBuilder2<E, QuestInstance>(trigger).apply(initializer)
+    fun <E : Event> questTrigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder<E, QuestInstance>.() -> Unit) {
+        this.triggerBuilder = ConditionalEventsBuilder<E, QuestInstance>(trigger).apply(initializer)
     }
 
     fun completesQuest() {

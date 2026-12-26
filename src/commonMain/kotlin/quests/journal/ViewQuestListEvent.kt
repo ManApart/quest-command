@@ -1,6 +1,6 @@
 package quests.journal
 
+import core.Player
 import core.events.Event
-import core.thing.Thing
 
-class ViewQuestListEvent(val source: Thing, val justActive: Boolean = false) : Event
+class ViewQuestListEvent(val source: Player, val justActive: Boolean = false) : Event

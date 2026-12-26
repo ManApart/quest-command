@@ -36,12 +36,9 @@ class Tutorial : StoryEventResource {
             ConditionalEvents(
                 ViewQuestListEvent::class,
                 createEvents = { event, _ ->
-                    listOfNotNull(eventWithPlayer(event.source) {
-                        MessageEvent(
-                            it,
-                            "I should familiarize myself with some basic commands. I'll start by typing 'map' to see where I am."
-                        )
-                    })
+                    listOfNotNull(
+                        MessageEvent(event.source, "I should familiarize myself with some basic commands. I'll start by typing 'map' to see where I am.")
+                    )
                 }
             )
         ),

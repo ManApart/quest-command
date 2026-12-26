@@ -4,11 +4,13 @@ import core.Player
 import core.events.Event
 import core.events.EventManager
 
-class QuestInstance(val player: Player, val recipe: QuestRecipe, var stage: Int = 0) {
+class QuestInstance(val player: Player, val recipe: Quest, var stage: Int = 0) {
     var complete = false
     var active = false
     val completedStages: MutableSet<Int> = mutableSetOf()
     private val listenedForEvents = mutableListOf<StoryEvent>()
+    private val journalEntries = mutableListOf<String>()
+
 
     fun calculateListenedForEvents() {
         listenedForEvents.clear()
@@ -18,7 +20,7 @@ class QuestInstance(val player: Player, val recipe: QuestRecipe, var stage: Int 
     fun getListenedForEvents() = listenedForEvents.toList()
 
     suspend fun getMatchingEvent(event: Event): StoryEvent? {
-        return listenedForEvents.firstOrNull { it.matches(event) }
+        return listenedForEvents.firstOrNull { it.matches(event, this) }
     }
 
     fun completeQuest() {
@@ -31,7 +33,7 @@ class QuestInstance(val player: Player, val recipe: QuestRecipe, var stage: Int 
     }
 
     suspend fun executeEvent(event: StoryEvent, triggeringEvent: Event) {
-        event.execute(triggeringEvent)
+        event.execute(triggeringEvent, this)
         completedStages.add(event.stage)
 
         if (!complete) {
@@ -43,5 +45,17 @@ class QuestInstance(val player: Player, val recipe: QuestRecipe, var stage: Int 
         if (event.completesQuest || listenedForEvents.isEmpty()) {
             EventManager.postEvent(CompleteQuestEvent(this))
         }
+    }
+
+    fun addAllEntries(journalEntries: List<String>) {
+        this.journalEntries.addAll(journalEntries)
+    }
+
+    fun getAllJournalEntries(): List<String> {
+        return journalEntries.toList()
+    }
+
+    fun getLatestJournalEntry(): String {
+        return journalEntries.last()
     }
 }

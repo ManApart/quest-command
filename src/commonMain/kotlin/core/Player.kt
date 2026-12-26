@@ -45,11 +45,19 @@ data class Player(
 
     suspend fun getPerceivedPartNames() = getPerceivedParts().toList().map { it.name }.toSet().toList()
 
-    fun initQuests() = getQuests()
-    fun getQuests(): List<QuestInstance> {
+    fun initQuests() {
+        quests = QuestManager.createQuestInstances(this, quests ?: emptyList())
+    }
+    fun getQuests(includeComplete: Boolean = false): List<QuestInstance> {
         if (quests == null) {
-            quests = QuestManager.createQuestInstances(this)
+            quests = QuestManager.createQuestInstances(this, emptyList())
         }
-        return quests!!
+        val questList = if (includeComplete) quests?.filter { q -> q.active || q.complete } else quests?.filter { q -> q.active }
+        return questList ?: emptyList()
+    }
+
+    fun getQuest(name: String): QuestInstance? {
+        val questMap = getQuests(true).associateBy { it.recipe.name }
+        return questMap[name.lowercase()]
     }
 }

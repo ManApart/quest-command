@@ -1,7 +1,7 @@
 package quests.journal
 
+import core.Player
 import core.events.Event
-import core.thing.Thing
-import quests.Quest
+import quests.QuestInstance
 
-class ViewQuestJournalEvent(val source: Thing, val quest: Quest) : Event
+class ViewQuestJournalEvent(val source: Player, val quest: QuestInstance) : Event

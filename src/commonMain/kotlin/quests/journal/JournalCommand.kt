@@ -29,7 +29,7 @@ class JournalCommand : Command() {
 
     override suspend fun suggest(source: Player, keyword: String, args: List<String>): List<String> {
         return when{
-            args.isEmpty() -> listOf("all", "active") + QuestManager.getAllPlayerQuests().map { it.name }
+            args.isEmpty() -> listOf("all", "active") + source.getQuests(true).map { it.recipe.name }
             else -> listOf()
         }
     }
@@ -38,17 +38,17 @@ class JournalCommand : Command() {
         when {
             args.isEmpty() && keyword == "Quest" -> clarifyQuest(source)
 
-            args.isEmpty() -> EventManager.postEvent(ViewQuestListEvent(source.thing, justActive = true))
-            args.size == 1 && args[0] == "active" -> EventManager.postEvent(ViewQuestListEvent(source.thing, justActive = true))
+            args.isEmpty() -> EventManager.postEvent(ViewQuestListEvent(source, justActive = true))
+            args.size == 1 && args[0] == "active" -> EventManager.postEvent(ViewQuestListEvent(source, justActive = true))
 
-            args.size == 1 && args[0] == "all" -> EventManager.postEvent(ViewQuestListEvent(source.thing, justActive = false))
+            args.size == 1 && args[0] == "all" -> EventManager.postEvent(ViewQuestListEvent(source, justActive = false))
 
             args.size == 1 && args[0] == "quest" -> clarifyWhichQuest(source)
 
             else -> {
-                val quest = QuestManager.quests.getOrNull(args.joinToString())
+                val quest = source.getQuest(args.joinToString())
                 if (quest != null) {
-                    EventManager.postEvent(ViewQuestJournalEvent(source.thing, quest))
+                    EventManager.postEvent(ViewQuestJournalEvent(source, quest))
                 } else {
                     source.displayToMe("Couldn't find quest: ${args.joinToString(" ")}")
                 }
@@ -64,14 +64,12 @@ class JournalCommand : Command() {
         }
     }
 
-    private suspend fun clarifyWhichQuest(source: Player) {
+    private fun clarifyWhichQuest(source: Player) {
         source.respond("You don't have any quests.") {
             message("Info about which quest?")
-            optionsNamed(QuestManager.getAllPlayerQuests())
+            optionsNamed(source.getQuests(true).map { it.recipe })
             command { "quest $it" }
         }
     }
 
 }
-
-

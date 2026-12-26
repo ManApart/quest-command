@@ -16,17 +16,12 @@ object QuestManager {
         return (DependencyInjector.getImplementation(StoryEventsCollection::class).values + ModManager.quests).map { it.copy() }
     }
 
-    //TODO
-    fun createQuestInstances(source: Player): List<QuestInstance> {
-        return emptyList()
-    }
+    fun createQuestInstances(source: Player, existing: List<QuestInstance>): List<QuestInstance> {
+        val questMap = quests.map { (QuestInstance(source, it)) }.associateBy { it.recipe.name }.toMutableMap()
 
-    fun getActiveQuests(): NameSearchableList<Quest> {
-        return NameSearchableList(quests.filter { it.active })
-    }
+        existing.forEach { q -> questMap[q.recipe.name] = q }
 
-    fun getAllPlayerQuests(): NameSearchableList<Quest> {
-        return NameSearchableList(quests.filter { it.active || it.complete })
+        return questMap.values.toList()
     }
 
     fun reset() {
