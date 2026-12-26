@@ -5,9 +5,9 @@ import core.history.displayToMe
 
 class ViewRoute : EventListener<ViewRouteEvent>() {
     override suspend fun complete(event: ViewRouteEvent) {
-        when (val route = event.source.mind.route) {
-            null -> event.source.displayToMe("You currently don't have a route.")
-            else -> event.source.displayToMe(route.getRouteProgressString(event.source.location))
+        when (val route = event.subject.mind.route) {
+            null -> event.subject.displayToMe("You currently don't have a route.")
+            else -> event.subject.displayToMe(route.getRouteProgressString(event.subject.location))
         }
     }
 

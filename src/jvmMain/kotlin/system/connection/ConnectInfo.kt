@@ -8,9 +8,9 @@ actual class ConnectInfo : EventListener<ConnectInfoEvent>() {
     actual override suspend fun complete(event: ConnectInfoEvent) {
         val info = WebClient.getServerInfo()
             when {
-                CommandParsers.getParser(event.source).commandInterceptor !is ConnectionCommandInterceptor -> event.source.displayToMe("You're not connected to a server. You're targeting $info.")
-                info.validServer -> event.source.displayToMe(info.toString())
-                else -> event.source.displayToMe("${WebClient.host}:${WebClient.port} is not a valid server.")
+                CommandParsers.getParser(event.subject).commandInterceptor !is ConnectionCommandInterceptor -> event.subject.displayToMe("You're not connected to a server. You're targeting $info.")
+                info.validServer -> event.subject.displayToMe(info.toString())
+                else -> event.subject.displayToMe("${WebClient.host}:${WebClient.port} is not a valid server.")
         }
     }
 }

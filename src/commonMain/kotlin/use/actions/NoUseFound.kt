@@ -15,16 +15,16 @@ class NoUseFound : UseListener() {
     }
 
     override suspend fun executeUseEvent(event: UseEvent) {
-        if (event.creature.canInteract()) {
-            if (!event.usedOn.isWithinRangeOf(event.creature)) {
-                event.creature.display { event.creature.asSubject(it) + " " + event.creature.isAre(it) + " too far away to interact with ${event.usedOn}." }
+        if (event.subject.canInteract()) {
+            if (!event.usedOn.isWithinRangeOf(event.subject)) {
+                event.subject.display { event.subject.asSubject(it) + " " + event.subject.isAre(it) + " too far away to interact with ${event.usedOn}." }
             } else if (event.usedOn.canConsume(event)) {
                 event.usedOn.consume(event)
             } else {
-                event.creature.display { "${event.creature.asSubject(it)} use ${event.used.name} on ${event.usedOn.name} but nothing happens." }
+                event.subject.display { "${event.subject.asSubject(it)} use ${event.used.name} on ${event.usedOn.name} but nothing happens." }
             }
         } else {
-            event.creature.displayToMe("You can't interact with that right now.")
+            event.subject.displayToMe("You can't interact with that right now.")
         }
     }
 }

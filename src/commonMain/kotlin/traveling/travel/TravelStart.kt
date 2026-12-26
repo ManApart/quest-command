@@ -20,25 +20,25 @@ class TravelStart : EventListener<TravelStartEvent>() {
     override suspend fun complete(event: TravelStartEvent) {
         val connection = event.currentLocation.getConnection(event.destination)
         if (connection == null){
-            event.creature.displayToMe("Could not find a way to get to ${event.destination.name}.")
+            event.subject.displayToMe("Could not find a way to get to ${event.destination.name}.")
             return
         }
-        val vector = event.creature.position - connection.source.vector
-        val stamina = event.creature.soul.getCurrent(STAMINA)
+        val vector = event.subject.position - connection.source.vector
+        val stamina = event.subject.soul.getCurrent(STAMINA)
         val requiredStamina = getStaminaCost(vector)
         when {
-            event.destination == event.currentLocation -> event.creature.displayToMe("You realize that you're already at ${event.currentLocation}")
-            event.currentLocation.isMovingToRestricted(event.destination) -> event.creature.displayToMe("You're not able to get to ${event.destination.name}")
-            stamina == 0 -> event.creature.displayToMe("You're too tired to travel.")
-            stamina < requiredStamina ->  EventManager.postEvent(MoveEvent(event.creature, destination = connection.source.vector))
-            !event.creature.isSafe() -> event.creature.displayToMe("You can't travel while in danger.")
-            event.creature.getEncumbrance() >= 1 -> event.creature.displayToMe("You are too encumbered to travel.")
+            event.destination == event.currentLocation -> event.subject.displayToMe("You realize that you're already at ${event.currentLocation}")
+            event.currentLocation.isMovingToRestricted(event.destination) -> event.subject.displayToMe("You're not able to get to ${event.destination.name}")
+            stamina == 0 -> event.subject.displayToMe("You're too tired to travel.")
+            stamina < requiredStamina ->  EventManager.postEvent(MoveEvent(event.subject, destination = connection.source.vector))
+            !event.subject.isSafe() -> event.subject.displayToMe("You can't travel while in danger.")
+            event.subject.getEncumbrance() >= 1 -> event.subject.displayToMe("You are too encumbered to travel.")
             else -> {
                 if (!event.quiet) {
-                    event.creature.displayToOthers { "${event.creature.name} leaves ${event.currentLocation} heading ${connection.vector.direction.name.lowercase()}."  }
-                    event.creature.displayToMe("You leave ${event.currentLocation} travelling towards ${event.destination}.")
+                    event.subject.displayToOthers { "${event.subject.name} leaves ${event.currentLocation} heading ${connection.vector.direction.name.lowercase()}."  }
+                    event.subject.displayToMe("You leave ${event.currentLocation} travelling towards ${event.destination}.")
                 }
-                postArriveEvent(event.creature, connection.destination, requiredStamina, event.quiet)
+                postArriveEvent(event.subject, connection.destination, requiredStamina, event.quiet)
             }
         }
     }

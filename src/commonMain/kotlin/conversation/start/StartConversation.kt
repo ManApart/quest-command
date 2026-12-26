@@ -11,15 +11,15 @@ import core.history.displayToMe
 class StartConversation : EventListener<StartConversationEvent>() {
 
     override suspend fun complete(event: StartConversationEvent) {
-        val interceptor = ConversationCommandInterceptor(Conversation(event.speaker.thing, event.listener))
+        val interceptor = ConversationCommandInterceptor(Conversation(event.subject.thing, event.listener))
 
-        CommandParsers.getParser(event.speaker).commandInterceptor = interceptor
+        CommandParsers.getParser(event.subject).commandInterceptor = interceptor
         GameState.getPlayer(event.listener)?.let { listener ->
             CommandParsers.getParser(listener).commandInterceptor = interceptor
         }
 
-        event.speaker.display("${event.speaker.thing.name} starts talking with ${event.listener.name}.")
-        event.speaker.displayToMe("The conversation can be ended by saying 'goodbye'.")
+        event.subject.display("${event.subject.thing.name} starts talking with ${event.listener.name}.")
+        event.subject.displayToMe("The conversation can be ended by saying 'goodbye'.")
         event.listener.displayToMe("The conversation can be ended by saying 'goodbye'.")
     }
 }

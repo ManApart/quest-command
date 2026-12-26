@@ -10,9 +10,9 @@ class ListSaves : EventListener<ListSavesEvent>() {
     override suspend fun complete(event: ListSavesEvent) {
         val gameNames = getGameNames()
         if (gameNames.isEmpty()) {
-            event.source.displayToMe("No game saves to load")
+            event.subject.displayToMe("No game saves to load")
         } else {
-            event.source.displayToMe("Game Saves:\n\t" + gameNames.joinToString("\n\t") { highlightCurrent(it, GameState.gameName) })
+            event.subject.displayToMe("Game Saves:\n\t" + gameNames.joinToString("\n\t") { highlightCurrent(it, GameState.gameName) })
         }
     }
 

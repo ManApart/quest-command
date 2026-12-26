@@ -8,13 +8,13 @@ import explore.listen.addSoundEffect
 class ViewQuestList : EventListener<ViewQuestListEvent>() {
 
     override suspend fun complete(event: ViewQuestListEvent) {
-        val quests = event.source.getQuests(!event.justActive)
+        val quests = event.subject.getQuests(!event.justActive)
 
         val message = quests.joinToString("\n") {
             "${it.recipe.name}\n\t${it.getLatestJournalEntry()}"
         }
 
-        displayQuestMessage(event.source, message, event)
+        displayQuestMessage(event.subject, message, event)
     }
 
     private fun displayQuestMessage(source: Player, message: String, event: ViewQuestListEvent) {
@@ -26,7 +26,7 @@ class ViewQuestList : EventListener<ViewQuestListEvent>() {
             }
         } else {
             source.displayToMe(message)
-            event.source.thing.addSoundEffect("Reading", "the soft rustle of paper", 1)
+            event.subject.thing.addSoundEffect("Reading", "the soft rustle of paper", 1)
         }
     }
 

@@ -7,13 +7,13 @@ import core.history.displayToMe
 actual class Disconnect : EventListener<DisconnectEvent>() {
 
     actual override suspend fun complete(event: DisconnectEvent) {
-        if (CommandParsers.getParser(event.source).commandInterceptor is ConnectionCommandInterceptor) {
+        if (CommandParsers.getParser(event.subject).commandInterceptor is ConnectionCommandInterceptor) {
             WebClient.doPolling = false
             WebClient.latestResponse = 0
-            CommandParsers.getParser(event.source).commandInterceptor = null
-            event.source.displayToMe("Disconnected.")
+            CommandParsers.getParser(event.subject).commandInterceptor = null
+            event.subject.displayToMe("Disconnected.")
         } else {
-            event.source.displayToMe("You're not connected to a server.")
+            event.subject.displayToMe("You're not connected to a server.")
         }
     }
 }

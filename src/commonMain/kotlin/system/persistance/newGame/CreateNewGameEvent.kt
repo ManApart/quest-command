@@ -1,6 +1,6 @@
 package system.persistance.newGame
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class CreateNewGameEvent(val source: Player, val saveName: String) : Event
+class CreateNewGameEvent(override val subject: Player, val saveName: String) : PlayerEvent

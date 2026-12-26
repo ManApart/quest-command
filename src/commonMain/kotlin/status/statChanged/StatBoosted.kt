@@ -15,14 +15,14 @@ class StatBoosted : EventListener<StatBoostEvent>() {
     override suspend fun complete(event: StatBoostEvent) {
         val change = (event.amount > 0).then("increases", "decreases")
 
-        val soul = event.thing.soul
+        val soul = event.subject.soul
         soul.incStatMax(event.type, event.amount)
 
         val current = soul.getCurrent(event.type)
         val max = soul.getTotal(event.type)
-        event.thing.display{
-            val subject = event.thing.asSubjectPossessive(it)
-            "${event.source} $change $subject max ${event.type} by ${abs(event.amount)} ($current/$max)."
+        event.subject.display{
+            val subject = event.subject.asSubjectPossessive(it)
+            "${event.boostSource} $change $subject max ${event.type} by ${abs(event.amount)} ($current/$max)."
         }
     }
 }

@@ -5,10 +5,8 @@ import conversation.dialogue.DialogueEvent
 import conversation.parsing.QuestionType
 import conversation.parsing.Verb
 import core.events.Event
-import core.thing.Thing
 import core.utility.Named
 import core.utility.applySuspending
-import traveling.location.network.LocationNode
 
 class DialogueBuilder {
     var priority: Int? = null

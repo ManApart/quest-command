@@ -20,22 +20,22 @@ data class Sound(val description: String, val level: Int, val distance: Vector, 
 class Listen : EventListener<ListenEvent>() {
 
     override suspend fun complete(event: ListenEvent) {
-        val location = event.source.location.getLocation()
+        val location = event.subject.location.getLocation()
         val sounds =
-            location.getThingSounds(event.source) + listOfNotNull(location.getSound(), location.weather.getSound())
+            location.getThingSounds(event.subject) + listOfNotNull(location.getSound(), location.weather.getSound())
         val threshold = (sounds.maxOfOrNull { it.strength } ?: 0) - 50
 
         val filteredSounds = sounds.filter { it.strength > threshold }.sortedBy { it.strength }
 
         if (filteredSounds.isEmpty()) {
-            event.source.displayToMe("It is silent.")
+            event.subject.displayToMe("It is silent.")
         } else {
             val soundText = filteredSounds.joinToStringAnd {
                 if (it.distance == NO_VECTOR) it.description else {
                     "${it.description.replace(".", "")} ${it.distance.direction.directionString()}"
                 }
             }
-            event.source.displayToMe("You hear $soundText.")
+            event.subject.displayToMe("You hear $soundText.")
         }
     }
 

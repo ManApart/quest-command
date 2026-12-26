@@ -18,21 +18,21 @@ class Status : EventListener<StatusEvent>() {
         printImportantStats(event)
         printOtherStats(event)
         printOtherConditions(event)
-        event.source.displayToOthers("${event.source.name} examines ${event.examined.name}'s stats.")
+        event.subject.displayToOthers("${event.subject.name} examines ${event.examined.name}'s stats.")
     }
 
     private fun printImportantStats(event: StatusEvent) {
         val soul = event.examined.soul
         if (soul.hasStat(HEALTH) || soul.hasStat(STAMINA) || soul.hasStat(FOCUS)) {
             val youHave =
-                (event.examined == event.source.thing).then("You (${event.examined.name}) have", "${event.examined.name} has")
-            val youAre = (event.examined == event.source.thing).then("You are", "${event.examined.name} is")
+                (event.examined == event.subject.thing).then("You (${event.examined.name}) have", "${event.examined.name} has")
+            val youAre = (event.examined == event.subject.thing).then("You are", "${event.examined.name} is")
             val encumbrancePercent = (event.examined.getEncumbrance() * 100).toInt()
             val additionalEncumbrancePercent = event.examined.properties.values.getInt(ENCUMBRANCE, 0)
             val encumberedStats =
                 "${event.examined.inventory.getWeight()}/${event.examined.getMaxWeight()} + $additionalEncumbrancePercent% additional encumbrance"
             val capacityStats = "${event.examined.inventory.getUsedCapacity()}/${event.examined.getCapacity()}"
-            event.source.displayToMe(
+            event.subject.displayToMe(
                 "$youHave ${soul.getCurrent(HEALTH)}/${soul.getTotal(HEALTH)} HP, ${
                     soul.getCurrent(
                         FOCUS

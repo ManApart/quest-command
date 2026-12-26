@@ -82,10 +82,10 @@ object EventManager {
 
     private suspend fun <E : Event> startEvent(event: E) {
         if (event is TemporalEvent) {
-            val greatestCurrentTime = event.creature.mind.ai.actions.maxOfOrNull { it.timeLeft } ?: 0
+            val greatestCurrentTime = event.subject.mind.ai.actions.maxOfOrNull { it.timeLeft } ?: 0
             event.timeLeft += greatestCurrentTime
             if (event.timeLeft > 0) {
-                event.creature.mind.ai.actions.add(event)
+                event.subject.mind.ai.actions.add(event)
                 eventsInProgress.add(event)
             }
         }
@@ -107,7 +107,7 @@ object EventManager {
 
     fun removeInProgressEvents(creature: Thing) {
         creature.mind.ai.actions.clear()
-        eventsInProgress.removeAll(eventsInProgress.filter { it.creature == creature })
+        eventsInProgress.removeAll(eventsInProgress.filter { it.subject == creature })
     }
 
     private suspend fun completeEvents() {
@@ -119,7 +119,7 @@ object EventManager {
     }
 
     private suspend fun <E : Event> completeEvent(event: E) {
-        if (event is TemporalEvent) event.creature.mind.ai.actions.remove(event)
+        if (event is TemporalEvent) event.subject.mind.ai.actions.remove(event)
         getListeners(event)
             .forEach { it.complete(event) }
     }

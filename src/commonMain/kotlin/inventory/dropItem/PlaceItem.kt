@@ -11,10 +11,10 @@ import traveling.position.Vector
 
 class PlaceItem : EventListener<PlaceItemEvent>() {
     override suspend fun complete(event: PlaceItemEvent) {
-        if (event.creature.canReach(event.position)) {
-            placeItem(event.creature, event.item, event.position, event.silent)
+        if (event.subject.canReach(event.position)) {
+            placeItem(event.subject, event.item, event.position, event.silent)
         } else {
-            event.creature.display { event.creature.asSubject(it) + " " + event.creature.isAre(it) + " too far away to place at ${event.position}." }
+            event.subject.display { event.subject.asSubject(it) + " " + event.subject.isAre(it) + " too far away to place at ${event.position}." }
         }
     }
 

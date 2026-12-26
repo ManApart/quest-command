@@ -1,7 +1,6 @@
 package quests
 
 import core.events.Event
-import core.utility.MapBuilder
 import kotlin.reflect.KClass
 
 class ConditionalEventsBuilder<E : Event, P: Any>(private val trigger: KClass<E>) {

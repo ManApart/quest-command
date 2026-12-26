@@ -1,6 +1,6 @@
 package quests.journal
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class ViewQuestListEvent(val source: Player, val justActive: Boolean = false) : Event
+class ViewQuestListEvent(override val subject: Player, val justActive: Boolean = false) : PlayerEvent

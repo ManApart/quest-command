@@ -7,9 +7,9 @@ import system.message.MessageEvent
 
 class MessageHandler : EventListener<MessageEvent>() {
     override suspend fun complete(event: MessageEvent) {
-        event.source.displayToMe(event.messageToYou)
+        event.subject.displayToMe(event.messageToYou)
         if (!event.private) {
-            event.source.displayToOthers(event.messageToOthers)
+            event.subject.displayToOthers(event.messageToOthers)
         }
     }
 }

@@ -1,6 +1,6 @@
 package system.alias
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class CreateAliasEvent(val source: Player, val alias: String, val command: String) : Event
+class CreateAliasEvent(override val subject: Player, val alias: String, val command: String) : PlayerEvent

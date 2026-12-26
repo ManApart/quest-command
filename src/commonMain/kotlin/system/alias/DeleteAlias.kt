@@ -8,9 +8,9 @@ class DeleteAlias : EventListener<DeleteAliasEvent>() {
     override suspend fun complete(event: DeleteAliasEvent) {
         if (GameState.aliases.containsKey(event.alias.lowercase())) {
             GameState.aliases.remove(event.alias.lowercase())
-            event.source.displayToMe("Removed alias " + event.alias)
+            event.subject.displayToMe("Removed alias " + event.alias)
         } else {
-            event.source.displayToMe("No alias exists for " + event.alias)
+            event.subject.displayToMe("No alias exists for " + event.alias)
         }
     }
 }

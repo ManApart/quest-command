@@ -3,9 +3,7 @@ package core.ai
 import conversation.ConversationManager
 import conversation.dialogue.DialogueEvent
 import core.ai.packages.AIPackage
-import core.ai.packages.aiPackage
 import core.events.EventManager
-import core.events.TemporalEvent
 import core.history.display
 import core.utility.RandomManager
 
@@ -22,7 +20,7 @@ class PackageBasedAI(val aiPackage: AIPackage) : AI() {
     }
 
     override suspend fun hear(event: DialogueEvent) {
-        event.speaker.display(event.line)
+        event.subject.display(event.line)
         val matches = ConversationManager.getMatchingDialogue(event.conversation)
         val priority = matches.maxOf { it.priority }
         val topMatches = matches.filter { it.priority == priority }

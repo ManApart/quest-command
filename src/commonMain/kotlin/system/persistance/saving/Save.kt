@@ -10,7 +10,7 @@ class Save : EventListener<SaveEvent>() {
         save(GameState.gameName.lowercase())
 
         if (!event.silent) {
-            displayGlobal("Saved ${event.source.thing.name} in ${GameState.gameName.lowercase()}.")
+            displayGlobal("Saved ${event.subject.thing.name} in ${GameState.gameName.lowercase()}.")
         }
     }
 }

@@ -3,8 +3,7 @@ package quests
 import core.GameState
 import core.events.Event
 import core.events.EventListener
-import core.events.PlayerEvent
-import core.events.ThingEvent
+import core.events.getPlayerSubject
 import kotlin.reflect.KClass
 
 class QuestListener : EventListener<Event>() {
@@ -19,12 +18,8 @@ class QuestListener : EventListener<Event>() {
         }
         val clazz = event::class
         if (listeners.containsKey(clazz)) {
-            val source = when (event) {
-                is PlayerEvent -> event.source
-                is ThingEvent -> GameState.getPlayer(event.source)
-                else -> null
-            }
-            val quests = listeners[clazz]?.toList()?.let { qs -> if (source == null) qs else qs.filter { it.player == source } }
+            val subject = event.getPlayerSubject()
+            val quests = listeners[clazz]?.toList()?.let { qs -> if (subject == null) qs else qs.filter { it.player == subject } }
             quests?.forEach { quest ->
                 val storyEvent = quest.getMatchingEvent(event)
                 if (storyEvent != null) {

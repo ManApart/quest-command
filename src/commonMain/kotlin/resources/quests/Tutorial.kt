@@ -23,7 +23,7 @@ class Tutorial: QuestResource {
         }
         stage(20) {
             trigger(ViewHelpEvent::class) {
-                event { e, _ -> MessageEvent(e.source, "I have made progress in a quest! To see my progress I should type `journal`.") }
+                event { e, _ -> MessageEvent(e.subject, "I have made progress in a quest! To see my progress I should type `journal`.") }
             }
             journal("To see my progress I should type `journal`.")
         }
@@ -41,7 +41,7 @@ class Tutorial: QuestResource {
         stage(40) {
             trigger(ReadMapEvent::class) {
                 event { e, _ ->
-                    MessageEvent(e.source, "I should travel to the Farmer's Hut. I can do so by typing 'travel farmer's hut'.")
+                    MessageEvent(e.subject, "I should travel to the Farmer's Hut. I can do so by typing 'travel farmer's hut'.")
                 }
             }
             journal("I should travel to Farmer's Hut.")
@@ -49,10 +49,10 @@ class Tutorial: QuestResource {
         stage(50) {
             trigger(ArriveEvent::class) {
                 condition { e, q ->
-                    e.creature == q.player && e.destination.location.name == "Farmer's Hut"
+                    e.subject == q.player && e.destination.location.name == "Farmer's Hut"
                 }
                 event { e, _ ->
-                    eventWithPlayer(e.creature) { MessageEvent(it, "Now I should travel to the Farmer's Hut Interior.") }
+                    eventWithPlayer(e.subject) { MessageEvent(it, "Now I should travel to the Farmer's Hut Interior.") }
                 }
             }
             journal("I should continue traveling to the interior of Farmer's Hut.")
@@ -60,10 +60,10 @@ class Tutorial: QuestResource {
         stage(60) {
             trigger(ArriveEvent::class) {
                 condition { e, q ->
-                    e.creature == q.player && e.destination.location.name == "Farmer's Hut Interior"
+                    e.subject == q.player && e.destination.location.name == "Farmer's Hut Interior"
                 }
                 event { e, _ ->
-                    eventWithPlayer(e.creature) { MessageEvent(it, "I should use the 'look' command to see what surrounds me.") }
+                    eventWithPlayer(e.subject) { MessageEvent(it, "I should use the 'look' command to see what surrounds me.") }
                 }
             }
             journal("I should look for the Apple Pie Recipe.")

@@ -1,6 +1,6 @@
 package system.persistance.loading
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class ListSavesEvent(val source: Player) : Event
+class ListSavesEvent(override val subject: Player) : PlayerEvent

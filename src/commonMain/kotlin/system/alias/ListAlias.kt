@@ -8,12 +8,12 @@ import core.history.displayToMe
 class ListAlias : EventListener<ListAliasesEvent>() {
     override suspend fun complete(event: ListAliasesEvent) {
         if (GameState.aliases.isEmpty()) {
-            event.source.displayToMe("There are currently no aliases.")
+            event.subject.displayToMe("There are currently no aliases.")
         } else {
             val input = mutableListOf(listOf("Alias", "Command"))
             input.addAll(GameState.aliases.map { listOf(it.key, it.value) })
             val aliasTable = StringTable(input, 2, rightPadding = 2)
-            event.source.displayToMe(aliasTable.getString())
+            event.subject.displayToMe(aliasTable.getString())
         }
     }
 }

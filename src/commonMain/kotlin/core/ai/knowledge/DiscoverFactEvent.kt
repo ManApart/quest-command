@@ -1,13 +1,13 @@
 package core.ai.knowledge
 
 import core.FactKindStrings
-import core.events.Event
+import core.events.ThingEvent
 import core.properties.Properties
 import core.properties.ValueStrings
 import core.thing.Thing
 import traveling.location.network.LocationNode
 
-data class DiscoverFactEvent(val source: Thing, val fact: Fact) : Event
+data class DiscoverFactEvent(override val subject: Thing, val fact: Fact) : ThingEvent
 
 fun Thing.discover(target: Thing, kind: String): DiscoverFactEvent {
     return DiscoverFactEvent(this, Fact(Subject(target), kind))
