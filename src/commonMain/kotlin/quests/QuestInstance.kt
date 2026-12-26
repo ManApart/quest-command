@@ -4,7 +4,7 @@ import core.Player
 import core.events.Event
 import core.events.EventManager
 
-class QuestInstance(val player: Player, val recipe: Quest, var stage: Int = 0) {
+class QuestInstance(val player: Player, val name: String, val recipe: Quest, var stage: Int = 0) {
     var complete = false
     var active = false
     val completedStages: MutableSet<Int> = mutableSetOf()

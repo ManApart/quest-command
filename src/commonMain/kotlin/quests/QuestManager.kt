@@ -14,13 +14,14 @@ object QuestManager {
     private fun loadStoryEvents(): List<StoryEvent> {
         return emptyList()
     }
+
     private fun loadQuests(): NameSearchableList<Quest> {
         startupLog("Loading Quests.")
         return (DependencyInjector.getImplementation(QuestsCollection::class).values + ModManager.quests).map { it.build() }.let { NameSearchableList(it) }
     }
 
     fun createQuestInstances(source: Player, existing: List<QuestInstance>): List<QuestInstance> {
-        val questMap = quests.map { (QuestInstance(source, it)) }.associateBy { it.recipe.name }.toMutableMap()
+        val questMap = quests.map { (QuestInstance(source, it.name, it)) }.associateBy { it.recipe.name }.toMutableMap()
 
         existing.forEach { q -> questMap[q.recipe.name] = q }
 

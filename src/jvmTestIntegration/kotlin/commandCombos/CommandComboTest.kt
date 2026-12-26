@@ -208,7 +208,7 @@ class CommandComboTest {
             CommandParsers.parseCommand(GameState.player, input)
 
             assertNotNull(GameState.player.thing.inventory.getItem("Apple Pie"))
-            assertEquals(true, QuestManager.quests.get("A Simple Pie").complete)
+            assertEquals(true, GameState.player.getQuest("A Simple Pie")!!.complete)
         }
     }
 
@@ -217,7 +217,7 @@ class CommandComboTest {
         val input = "help commands && journal && m && w && s && ls && mv 0,10,0 && read recipe "
         runBlocking { CommandParsers.parseCommand(GameState.player, input) }
 
-        assertEquals(true, QuestManager.quests.get("Tutorial").complete)
+        assertEquals(true, GameState.player.getQuest("Tutorial")!!.complete)
     }
 
     @Test

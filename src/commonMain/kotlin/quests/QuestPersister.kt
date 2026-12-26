@@ -28,11 +28,11 @@ data class QuestP(
     val completedStages: Set<Int> = emptySet(),
     val journalEntries: List<String> = emptyList(),
 ) {
-    constructor(b: QuestInstance) : this(b.recipe.name, b.stage, b.complete, b.active, b.completedStages, b.getAllJournalEntries())
+    constructor(b: QuestInstance) : this(b.name, b.stage, b.complete, b.active, b.completedStages, b.getAllJournalEntries())
 
     fun parsed(player: Player): QuestInstance {
         val recipe = QuestManager.quests.getOrNull(name)!!
-        return QuestInstance(player, recipe, stage).also {
+        return QuestInstance(player, name, recipe, stage).also {
             it.complete = complete
             it.active = active
             it.completedStages.addAll(completedStages)
