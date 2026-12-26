@@ -7,11 +7,14 @@ class QuestBuilder(val name: String) {
         events.add(StoryEventBuilder(stage).apply(initializer))
     }
 
-    fun build(): QuestRecipe {
+    fun build(): Quest {
         //TODO -write validator for no duplicate quest stages
+        if (events.toSet().size != events.size){
+            throw IllegalStateException("Quest $name has duplicate stage definitions!")
+        }
         val sortedEvents = events.sortedBy { it.stage }
         var stage = 0
-        return QuestRecipe(name, sortedEvents.map {
+        return Quest(name, sortedEvents.map {
             val previous = stage
             stage = it.stage
             it.build(name, previous)

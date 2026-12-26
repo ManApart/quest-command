@@ -16,6 +16,8 @@ import getForageKeys
 import inventory.Inventory
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
+import quests.QuestManager
+import quests.load
 import setForages
 import system.mapper
 import traveling.location.Network
@@ -135,7 +137,10 @@ actual suspend fun loadCharacter(gameName: String, saveName: String, playerName:
     val path = cleanPathToFile(".json", getSaveFolder(), gameName, saveName)
     val json: PlayerP = loadFromPath(path)!!
     val inventory = inventory.load(clean(path.removeSuffix(".json"), "inventory"))
-    return json.parsed(playerName, path, null, inventory)
+    return json.parsed(playerName, path, null, inventory).also {
+        val existingQuests = load(clean(path.removeSuffix(".json")), it)
+        it.initQuests(existingQuests)
+    }
 }
 
 actual suspend fun getGamesMetaData(): Properties {

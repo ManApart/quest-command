@@ -23,6 +23,8 @@ import crafting.material.MaterialResource
 import magic.spellCommands.SpellCommand
 import org.reflections.Reflections
 import org.reflections.scanners.SubTypesScanner
+import quests.QuestBuilder
+import quests.QuestResource
 import quests.StoryEvent
 import quests.StoryEventResource
 import status.conditions.ConditionRecipe
@@ -74,6 +76,7 @@ object ReflectionTools {
         generateResourcesFile(LocationResource::class, LocationRecipeBuilder::class)
         generateResourcesFile(MaterialResource::class, Material::class)
         generateResourcesFile(NetworkResource::class, NetworkBuilder::class)
+        generateResourcesFile(QuestResource::class, QuestBuilder::class)
         generateResourcesFile(RecipeResource::class, RecipeBuilder::class)
         generateResourcesFile(StoryEventResource::class, StoryEvent::class)
         generateResourcesFile(WeatherResource::class, Weather::class)

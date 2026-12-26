@@ -29,22 +29,24 @@ object QuestManager {
         quests = parseQuests(storyEvents)
     }
 
+    //TODO - delete / replace by quest builder
     private fun parseQuests(events: List<StoryEvent>): NameSearchableList<Quest> {
-        startupLog("Parsing Quests.")
-        val quests = mutableMapOf<String, Quest>()
-
-        events.forEach { event ->
-            if (!quests.containsKey(event.questName)) {
-                quests[event.questName] = Quest(event.questName)
-            }
-            quests[event.questName]?.addEvent(event)
-        }
-
-        quests.values.forEach {
-            it.initialize()
-        }
-
-        return NameSearchableList(quests.values.toList())
+//        startupLog("Parsing Quests.")
+//        val quests = mutableMapOf<String, Quest>()
+//
+//        events.forEach { event ->
+//            if (!quests.containsKey(event.questName)) {
+//                quests[event.questName] = Quest(event.questName)
+//            }
+//            quests[event.questName]?.addEvent(event)
+//        }
+//
+//        quests.values.forEach {
+//            it.initialize()
+//        }
+//
+//        return NameSearchableList(quests.values.toList())
+        return NameSearchableList()
     }
 
 
