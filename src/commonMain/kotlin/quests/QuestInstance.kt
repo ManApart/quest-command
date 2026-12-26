@@ -3,8 +3,9 @@ package quests
 import core.Player
 import core.events.Event
 import core.events.EventManager
+import core.utility.Named
 
-class QuestInstance(val player: Player, val name: String, val recipe: Quest, var stage: Int = 0) {
+class QuestInstance(val player: Player, override val name: String, val recipe: Quest, var stage: Int = 0) : Named {
     var complete = false
     var active = false
     val completedStages: MutableSet<Int> = mutableSetOf()
@@ -33,6 +34,7 @@ class QuestInstance(val player: Player, val name: String, val recipe: Quest, var
     }
 
     suspend fun executeEvent(event: StoryEvent, triggeringEvent: Event) {
+        journalEntries.add(event.journal)
         event.execute(triggeringEvent, this)
         completedStages.add(event.stage)
 

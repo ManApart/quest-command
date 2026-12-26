@@ -2,6 +2,7 @@ package core
 
 import core.body.BodyPart
 import core.thing.Thing
+import core.utility.NameSearchableList
 import quests.QuestInstance
 import quests.QuestManager
 import quests.quest
@@ -57,7 +58,6 @@ data class Player(
     }
 
     fun getQuest(name: String): QuestInstance? {
-        val questMap = getQuests(true).associateBy { it.recipe.name }
-        return questMap[name.lowercase()]
+        return NameSearchableList(getQuests(true)).getOrNull(name)
     }
 }

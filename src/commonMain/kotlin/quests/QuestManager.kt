@@ -24,6 +24,7 @@ object QuestManager {
         val questMap = quests.map { (QuestInstance(source, it.name, it)) }.associateBy { it.recipe.name }.toMutableMap()
 
         existing.forEach { q -> questMap[q.recipe.name] = q }
+        questMap.values.forEach { it.calculateListenedForEvents() }
 
         return questMap.values.toList()
     }

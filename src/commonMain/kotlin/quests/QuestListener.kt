@@ -49,7 +49,7 @@ class QuestListener : EventListener<Event>() {
     }
 
     private fun buildListeners() {
-        GameState.players.values.flatMap { it.getQuests() }.forEach { addListeners(it) }
+        GameState.players.values.flatMap { it.getRawQuests() }.forEach { addListeners(it) }
     }
 
     private fun addListeners(quest: QuestInstance) {
