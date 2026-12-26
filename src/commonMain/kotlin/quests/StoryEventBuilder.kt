@@ -23,10 +23,6 @@ class StoryEventBuilder(val stage: Int) {
         this.triggerBuilder = ConditionalEventsBuilder<E, QuestInstance>(trigger).apply(initializer)
     }
 
-    fun <E : Event> questTrigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder<E, QuestInstance>.() -> Unit) {
-        this.triggerBuilder = ConditionalEventsBuilder<E, QuestInstance>(trigger).apply(initializer)
-    }
-
     fun completesQuest() {
         completesQuest = true
     }
@@ -45,5 +41,10 @@ class StoryEventBuilder(val stage: Int) {
 
     fun availableAfter(i: Int) {
         availableAfter = i
+    }
+
+    fun availableBetween(after: Int, before: Int) {
+        availableAfter = after
+        availableBefore = before
     }
 }

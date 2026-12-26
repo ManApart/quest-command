@@ -14,7 +14,7 @@ import traveling.arrive.ArriveEvent
 class Tutorial: QuestResource {
     override val values = quest("Tutorial") {
         stage(10) {
-            questTrigger(GameStartEvent::class) {
+            trigger(GameStartEvent::class) {
                 event { _, _ ->
                     MessageEvent(GameState.player, "To see what I can do I should type 'help commands'")
                 }
@@ -22,13 +22,13 @@ class Tutorial: QuestResource {
             journal("I can remember what I can do by typing 'help commands'. I should do that now.")
         }
         stage(20) {
-            questTrigger(ViewHelpEvent::class) {
+            trigger(ViewHelpEvent::class) {
                 event { e, _ -> MessageEvent(e.source, "I have made progress in a quest! To see my progress I should type `journal`.") }
             }
             journal("To see my progress I should type `journal`.")
         }
         stage(30) {
-            questTrigger(ViewQuestListEvent::class) {
+            trigger(ViewQuestListEvent::class) {
                 event { _, q ->
                     MessageEvent(
                         q.player,
@@ -39,7 +39,7 @@ class Tutorial: QuestResource {
             }
         }
         stage(40) {
-            questTrigger(ReadMapEvent::class) {
+            trigger(ReadMapEvent::class) {
                 event { e, _ ->
                     MessageEvent(e.source, "I should travel to the Farmer's Hut. I can do so by typing 'travel farmer's hut'.")
                 }
@@ -47,7 +47,7 @@ class Tutorial: QuestResource {
             journal("I should travel to Farmer's Hut.")
         }
         stage(50) {
-            questTrigger(ArriveEvent::class) {
+            trigger(ArriveEvent::class) {
                 condition { e, q ->
                     e.creature == q.player && e.destination.location.name == "Farmer's Hut"
                 }
@@ -58,7 +58,7 @@ class Tutorial: QuestResource {
             journal("I should continue traveling to the interior of Farmer's Hut.")
         }
         stage(60) {
-            questTrigger(ArriveEvent::class) {
+            trigger(ArriveEvent::class) {
                 condition { e, q ->
                     e.creature == q.player && e.destination.location.name == "Farmer's Hut Interior"
                 }
