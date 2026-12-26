@@ -5,6 +5,7 @@ import core.ai.behavior.Behavior
 import core.ai.packages.AIPackageTemplate
 import core.body.BodyBuilder
 import core.events.EventListener
+import core.thing.Thing
 import core.thing.ThingBuilder
 import crafting.RecipeBuilder
 import crafting.material.Material
@@ -20,7 +21,8 @@ object ModManager {
     val eventListeners = mutableMapOf<String, MutableList<EventListener<*>>>()
     val activators = mutableListOf<ThingBuilder>()
     val aiPackages = mutableListOf<AIPackageTemplate>()
-    val behaviors = mutableListOf<Behavior<*>>()
+    val thingBehaviors = mutableListOf<Behavior<*, Thing>>()
+    val materialBehaviors = mutableListOf<Behavior<*, Material>>()
     val bodies = mutableListOf<BodyBuilder>()
     val bodyParts = mutableListOf<LocationRecipeBuilder>()
     val creatures = mutableListOf<ThingBuilder>()
@@ -39,7 +41,8 @@ object ModManager {
     fun reset(){
         activators.clear()
         aiPackages.clear()
-        behaviors.clear()
+        thingBehaviors.clear()
+        materialBehaviors.clear()
         bodies.clear()
         bodyParts.clear()
         creatures.clear()

@@ -1,9 +1,11 @@
 package crafting.material
 
-import core.ai.behavior.BehaviorManager
-import core.ai.behavior.BehaviorRecipe
+import core.ai.behavior.Behavior
+import core.ai.behavior.BehaviorMaterialManager
+import core.ai.behavior.BehaviorsBuilder
 import core.properties.Properties
 import core.properties.PropsBuilder
+import core.thing.Thing
 import magic.Element
 
 class MaterialBuilder(val name: String) {
@@ -11,7 +13,8 @@ class MaterialBuilder(val name: String) {
     var roughness = 0
     var interaction: (Element) -> Int = { 0 }
     private var propsBuilder = PropsBuilder()
-    private val behaviors = mutableListOf<BehaviorRecipe>()
+    private val behaviors = mutableListOf<String>()
+    private var behaviorBuilders: BehaviorsBuilder<Thing>? = null
 
     fun props(initializer: PropsBuilder.() -> Unit) {
         propsBuilder.apply(initializer)
@@ -31,15 +34,19 @@ class MaterialBuilder(val name: String) {
         propsBuilder.value(value, amount)
     }
 
-    fun behavior(name: String, vararg params: Pair<String, Any>) {
-        behaviors.add(BehaviorRecipe(name, params.associate { it.first to it.second.toString() }))
+    fun behavior(vararg name: String) = behaviors.addAll(name)
+    fun behavior(name: List<String>) = behaviors.addAll(name)
+    fun behaviors(initializer: BehaviorsBuilder<Thing>.() -> Unit) {
+        behaviorBuilders = BehaviorsBuilder<Thing>().apply(initializer)
     }
 
-    fun behavior(vararg recipes: BehaviorRecipe) = behaviors.addAll(recipes)
-    fun behavior(recipes: List<BehaviorRecipe>) = behaviors.addAll(recipes)
-
-
-    fun build(parentProps: List<PropsBuilder>, parentBehaviors: List<BehaviorRecipe>): Material {
-        return Material(name, density, roughness, propsBuilder.build(parentProps), (parentBehaviors + behaviors).map { BehaviorManager.getBehavior(it) }, interaction)
+    fun build(parentProps: List<PropsBuilder>, parentBehaviors: List<String>, parentCustomBehaviors: List<Behavior<*, Material>>): Material {
+        return Material(
+            name,
+            density,
+            roughness,
+            propsBuilder.build(parentProps),
+            (parentBehaviors + behaviors).map { BehaviorMaterialManager.getBehavior(it) } + parentCustomBehaviors + (behaviorBuilders?.build() ?: emptyList()),
+            interaction)
     }
 }

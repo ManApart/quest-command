@@ -48,7 +48,7 @@ data class Thing(
     val inventory: Inventory = Inventory(),
     val properties: Properties = Properties(),
     val soul: Soul = Soul(),
-    val behaviors: List<Behavior<*>> = listOf(),
+    val behaviors: List<Behavior<*, Thing>> = listOf(),
     val params: Map<String, String> = mapOf()
 ) : Named {
     var position = Vector()
@@ -77,13 +77,13 @@ data class Thing(
     }
 
     suspend fun canConsume(event: Event): Boolean {
-        return !isPlayer() && behaviors.any { it.matches(event) }
+        return !isPlayer() && behaviors.any { it.matches(event, this) }
     }
 
     suspend fun consume(event: Event) {
         if (!isPlayer()) {
-            behaviors.filter { it.matches(event) }
-                .forEach { it.execute(event) }
+            behaviors.filter { it.matches(event, this) }
+                .forEach { it.execute(event, this) }
         }
     }
 
@@ -200,7 +200,7 @@ data class Thing(
     }
 
     /**
-        We assume dimensions are centered x and y on position, with z being the bottom of the dimensions
+    We assume dimensions are centered x and y on position, with z being the bottom of the dimensions
      */
     fun getDimensions(): Vector {
         return body.getDimensions(properties.values.getDouble(SCALE, 1.0))
@@ -236,6 +236,8 @@ data class Thing(
         if (GameState.getDebugBoolean(DebugType.CLARITY) || this === other) return true
         return location == other.location && getClarity() >= other.getStealthLevel(this) || inventory.exists(other)
     }
+
+    fun propString(key: String, default: String = "") = properties.values.getString(key, default)
 
 }
 

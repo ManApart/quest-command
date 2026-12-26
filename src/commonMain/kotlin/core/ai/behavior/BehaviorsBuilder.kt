@@ -4,30 +4,31 @@ import core.events.Event
 import quests.ConditionalEventsBuilder
 import kotlin.reflect.KClass
 
-class BehaviorsBuilder {
-    internal val children = mutableMapOf<String, ConditionalEventsBuilder<*>>()
+class BehaviorsBuilder<P : Any> {
+    internal val children = mutableMapOf<String, ConditionalEventsBuilder<*, P>>()
 
-    fun behavior(name: String, item: ConditionalEventsBuilder<*>) {
+    fun build() = children.build()
+
+    fun behavior(name: String, item: ConditionalEventsBuilder<*, P>) {
         children[name] = item
     }
 
-    fun <E : Event> behavior(name: String, trigger: KClass<E>, initializer: ConditionalEventsBuilder<E>.() -> Unit) {
-        children[name] = ConditionalEventsBuilder(trigger).apply(initializer)
+    fun <E : Event> behavior(name: String, trigger: KClass<E>, initializer: ConditionalEventsBuilder<E, P>.() -> Unit) {
+        children[name] = ConditionalEventsBuilder<E, P>(trigger).apply(initializer)
     }
 }
 
-fun behaviors(initializer: BehaviorsBuilder.() -> Unit): List<Behavior<*>> {
-    return BehaviorsBuilder().apply(initializer).children.build()
+fun <P : Any> behaviors(initializer: BehaviorsBuilder<P>.() -> Unit): List<Behavior<*, P>> {
+    return BehaviorsBuilder<P>().apply(initializer).children.build()
 }
 
-fun Map<String, ConditionalEventsBuilder<*>>.build(): List<Behavior<*>> {
+fun <P : Any>  Map<String, ConditionalEventsBuilder<*, P>>.build(): List<Behavior<*, P>> {
     return map { (name, builder) ->
         try {
-            val condEvents = builder.build()
-            Behavior(name, condEvents, condEvents.params)
+            Behavior(name, builder.build())
         } catch (e: Exception) {
             println("Failed to build ${name}: ${e.message ?: e.cause ?: e.toString()}")
-            throw  e
+            throw e
         }
     }
 }

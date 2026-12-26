@@ -86,13 +86,13 @@ class CommandComboTest {
             val input = "n && pickup hatchet && equip hatchet on right hand f && ch tree && ch tree"
             CommandParsers.parseCommand(GameState.player, input)
             assertEquals(0, GameState.player.thing.currentLocation().getActivators("tree").size)
-            assertEquals(1, GameState.player.thing.currentLocation().getActivators("logs").size)
+            assertEquals(1, GameState.player.thing.currentLocation().getItems("logs").size)
 
             CommandParsers.parseCommand(GameState.player, "cast flame 1 on logs")
-            assertTrue(GameState.player.thing.currentLocation().getActivators("logs").first().soul.hasEffect("On Fire"))
+            assertTrue(GameState.player.thing.currentLocation().getItems("logs").first().soul.hasEffect("On Fire"))
 
             CommandParsers.parseCommand(GameState.player, "eat apple && eat apple && cast flame 1 on logs && rest 3")
-            assertEquals(0, GameState.player.thing.currentLocation().getActivators("logs").size)
+            assertEquals(0, GameState.player.thing.currentLocation().getItems("logs").size)
             assertEquals(1, GameState.player.thing.currentLocation().getItems("ash").size)
         }
     }
@@ -308,7 +308,7 @@ class CommandComboTest {
                 "db clarity && rs 3 && w && s && rs 1 && rs 10 && mv bed"
             )
 
-            assertHistory("Farmer rests for 10 hours.")
+            assertHistory("Farmer rests in the Simple Bed for 5 hours.")
         }
     }
 

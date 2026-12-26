@@ -2,6 +2,7 @@ package system
 
 import core.DependencyInjector
 import core.body.*
+import core.properties.Properties
 import core.thing.activator.ActivatorManager
 import core.thing.activator.dsl.ActivatorsCollection
 import core.thing.activator.dsl.ActivatorsMock
@@ -46,36 +47,19 @@ class ActivatorManagerTest {
     }
 
     @Test
-    fun topLevelValueIsParameterized() {
+    fun propsAreExtended() {
         runBlocking {
             val activator = thing("Thing") {
-                description("This is a \$key")
+                props { value("test", "badValue") }
             }
             val mock = ActivatorsMock(listOf(activator))
             DependencyInjector.setImplementation(ActivatorsCollection::class, mock)
             ActivatorManager.reset()
 
-            val thing = LocationThing("Thing", null, null, null, NO_VECTOR, mapOf("key" to "value"))
+            val thing = LocationThing("Thing", null, null, null, NO_VECTOR, Properties("test" to "good value"))
             val result = ActivatorManager.getActivatorsFromLocationThings(listOf(thing)).first().second
 
-            assertEquals("This is a value", result.description)
-        }
-    }
-
-    @Test
-    fun nestedClimbableGetsParams() {
-        runBlocking {
-            val activator = thing("Thing") {
-                description("\$destination")
-            }
-            val mock = ActivatorsMock(listOf(activator))
-            DependencyInjector.setImplementation(ActivatorsCollection::class, mock)
-            ActivatorManager.reset()
-
-            val thing = LocationThing("Thing", null, null, null, NO_VECTOR, mapOf("destination" to "resort"))
-            val result = ActivatorManager.getActivatorsFromLocationThings(listOf(thing)).first().second
-
-            assertEquals("resort", result.description)
+            assertEquals("good value", result.propString("test"))
         }
     }
 
