@@ -308,7 +308,7 @@ class CommandComboTest {
                 "db clarity && rs 3 && w && s && rs 1 && rs 10 && mv bed"
             )
 
-            assertHistory("Farmer rests for 10 hours.")
+            assertHistory("Farmer rests in the Simple Bed for 5 hours.")
         }
     }
 

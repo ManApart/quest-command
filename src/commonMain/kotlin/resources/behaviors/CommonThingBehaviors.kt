@@ -98,7 +98,7 @@ class CommonThingBehaviors : BehaviorThingResource {
         behavior("Tend Crop", InteractEvent::class) {
             event { event, t ->
                 val message = t.propString("tendMessage", "You tend the ${event.interactionTarget.name}.")
-                val messageToOthers = t.propString("tendMessageForOthers", "${t.name} tends the ${event.interactionTarget.name}.")
+                val messageToOthers = t.propString("tendMessageForOthers", "${event.creature.name} tends the ${event.interactionTarget.name}.")
                 MessageEvent(t, message, messageToOthers, false)
             }
         }
@@ -125,8 +125,8 @@ class CommonThingBehaviors : BehaviorThingResource {
                 listOf(
                     MessageEvent(
                         event.creature,
-                        "You rest in the ${t.name} for $hoursRested ${hoursRested.plural("hours")}.",
-                        "${event.creature.name} rests in the ${t.name} for $hoursRested ${hoursRested.plural("hours")}."
+                        "You rest in the ${t.name} for $hoursRested ${hoursRested.plural("hour")}.",
+                        "${event.creature.name} rests in the ${t.name} for $hoursRested ${hoursRested.plural("hour")}."
                     ),
                     RestEvent(event.creature, hoursRested)
                 )
