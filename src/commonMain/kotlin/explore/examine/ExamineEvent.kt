@@ -7,4 +7,4 @@ import core.body.BodyPart
 import core.events.PlayerEvent
 import core.thing.Thing
 
-data class ExamineEvent(override val source: Player, val thing: Thing? = null, val body: Body? = null, val part: BodyPart? = null, val mind: Mind? = null) : PlayerEvent
+data class ExamineEvent(override val subject: Player, val thing: Thing? = null, val body: Body? = null, val part: BodyPart? = null, val mind: Mind? = null) : PlayerEvent

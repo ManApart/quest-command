@@ -13,26 +13,26 @@ class Arrive : EventListener<ArriveEvent>() {
     override suspend fun complete(event: ArriveEvent) {
         with(event) {
             if (origin != destination) {
-                source.setNotClimbing()
-                source.location = destination.location
+                subject.setNotClimbing()
+                subject.location = destination.location
                 if (!destination.thingName.isNullOrBlank()) {
                     val destThing = destination.location.getLocation().getThings(destination.thingName).first()
-                    source.position = destThing.position
-                    if (!silent) source.display { "${source.asSubject(it)} ${source.withS(method, it)} to ${destination}." }
+                    subject.position = destThing.position
+                    if (!silent) subject.display { "${subject.asSubject(it)} ${subject.withS(method, it)} to ${destination}." }
                 } else {
-                    source.position = destination.vector
+                    subject.position = destination.vector
                     if (!silent) {
                         if (quiet) {
-                            source.display { "${source.asSubject(it)} ${source.withS(method, it)} to ${destination}." }
+                            subject.display { "${subject.asSubject(it)} ${subject.withS(method, it)} to ${destination}." }
                         } else {
-                            source.display { "${source.asSubject(it)} ${source.withS(method, it)} to ${destination}." }
-                            source.displayToMe("It ${destination.location.getSiblings(false)}.")
+                            subject.display { "${subject.asSubject(it)} ${subject.withS(method, it)} to ${destination}." }
+                            subject.displayToMe("It ${destination.location.getSiblings(false)}.")
                         }
                     }
                 }
-                source.mind.route?.let { route ->
-                    if (route.destination == source.location) {
-                        source.mind.route = null
+                subject.mind.route?.let { route ->
+                    if (route.destination == subject.location) {
+                        subject.mind.route = null
                     }
                 }
             }

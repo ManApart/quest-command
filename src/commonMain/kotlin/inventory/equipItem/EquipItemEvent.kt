@@ -4,4 +4,4 @@ import core.body.EquipTarget
 import core.events.ThingEvent
 import core.thing.Thing
 
-data class EquipItemEvent(override val source: Thing, val item: Thing, val target: EquipTarget? = null) : ThingEvent
+data class EquipItemEvent(override val subject: Thing, val item: Thing, val target: EquipTarget? = null) : ThingEvent

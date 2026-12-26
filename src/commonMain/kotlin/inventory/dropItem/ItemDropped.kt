@@ -11,18 +11,18 @@ import traveling.position.isOn
 class ItemDropped : EventListener<ItemDroppedEvent>() {
     override suspend fun complete(event: ItemDroppedEvent) {
         if (!event.silent) {
-            event.source.display { listener -> "${event.source.asSubject(listener)} dropped ${event.item.name}." }
+            event.subject.display { listener -> "${event.subject.asSubject(listener)} dropped ${event.item.name}." }
         }
         val pos = event.item.position
         if (pos.z == 0) {
-            event.source.placeSound()
+            event.subject.placeSound()
             return
         }
         val things = event.item.location.getLocation().getThings()
-            .filter { it != event.item && it != event.source && it.getSize() > 0 }
+            .filter { it != event.item && it != event.subject && it.getSize() > 0 }
             .sortedByDescending { it.getTop() }
         if (things.any { event.item.isOn(it) }) {
-            event.source.placeSound()
+            event.subject.placeSound()
             return
         }
 

@@ -12,11 +12,11 @@ import system.persistance.getCharacterSaves
 
 class PlayAs : EventListener<PlayAsEvent>() {
     override suspend fun complete(event: PlayAsEvent) {
-        val newCharacter = GameState.players.values.firstOrNull { it.name.lowercase() == event.characterName.lowercase() } ?: loadCharacter(event.source, GameState.gameName, event.characterName)
+        val newCharacter = GameState.players.values.firstOrNull { it.name.lowercase() == event.characterName.lowercase() } ?: loadCharacter(event.subject, GameState.gameName, event.characterName)
         if (newCharacter != null) {
             GameState.player = newCharacter
             TerminalPrinter.reset()
-            displayGlobal("${event.source.name} is now playing ${newCharacter.name} in ${GameState.gameName}.")
+            displayGlobal("${event.subject.name} is now playing ${newCharacter.name} in ${GameState.gameName}.")
         }
 
     }

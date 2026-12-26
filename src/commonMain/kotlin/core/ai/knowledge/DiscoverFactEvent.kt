@@ -7,7 +7,7 @@ import core.properties.ValueStrings
 import core.thing.Thing
 import traveling.location.network.LocationNode
 
-data class DiscoverFactEvent(override val source: Thing, val fact: Fact) : ThingEvent
+data class DiscoverFactEvent(override val subject: Thing, val fact: Fact) : ThingEvent
 
 fun Thing.discover(target: Thing, kind: String): DiscoverFactEvent {
     return DiscoverFactEvent(this, Fact(Subject(target), kind))

@@ -4,4 +4,4 @@ import core.events.ThingEvent
 import core.thing.Thing
 import quests.Quest
 
-class ViewQuestJournalEvent(override val source: Thing, val quest: Quest) : ThingEvent
+class ViewQuestJournalEvent(override val subject: Thing, val quest: Quest) : ThingEvent

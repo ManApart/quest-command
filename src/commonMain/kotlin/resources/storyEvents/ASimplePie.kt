@@ -29,8 +29,8 @@ class ASimplePie : StoryEventResource {
 
         StoryEvent("A Simple Pie", 30, "I should use my dagger on the wheat in the Open Field to get some wheat.",
             ConditionalEvents(ItemPickedUpEvent::class,
-                { event, _ -> event.source.isPlayer() && event.item.name == "Apple" && event.item.properties.tags.has("Sliced") },
-                { event, _ -> listOf( MessageEvent(GameState.getPlayer(event.source)!!, "Next I should use my dagger on the wheat in the Open Field to get some wheat.")) }
+                { event, _ -> event.subject.isPlayer() && event.item.name == "Apple" && event.item.properties.tags.has("Sliced") },
+                { event, _ -> listOf( MessageEvent(GameState.getPlayer(event.subject)!!, "Next I should use my dagger on the wheat in the Open Field to get some wheat.")) }
             )
         ),
 
@@ -71,8 +71,8 @@ class ASimplePie : StoryEventResource {
 
         StoryEvent("A Simple Pie", 90, "I should take the pie tin, light the range, and then type 'craft apple pie`.",
             ConditionalEvents(ArriveEvent::class,
-                { event, _ -> event.source.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
-                { event, _ -> listOf(MessageEvent(GameState.getPlayer(event.source)!!, "I should take the pie tin, light the range, and then type 'craft apple pie`.")) }
+                { event, _ -> event.subject.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
+                { event, _ -> listOf(MessageEvent(GameState.getPlayer(event.subject)!!, "I should take the pie tin, light the range, and then type 'craft apple pie`.")) }
             )
         ),
 

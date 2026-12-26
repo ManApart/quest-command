@@ -5,4 +5,4 @@ import core.events.PlayerEvent
 import core.thing.Thing
 import crafting.Recipe
 
-class CraftRecipeEvent(override val source: Player, val recipe: Recipe, val tool: Thing? = null) : PlayerEvent
+class CraftRecipeEvent(override val subject: Player, val recipe: Recipe, val tool: Thing? = null) : PlayerEvent

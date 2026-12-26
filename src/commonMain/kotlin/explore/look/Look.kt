@@ -10,12 +10,12 @@ class Look : EventListener<LookEvent>() {
 
     override suspend fun complete(event: LookEvent) {
         when {
-            event.source.properties.values.getBoolean(IS_CLIMBING) -> describeClimbJourney(event.source)
-            event.body != null && event.thing != null -> describePerceived(event.source, event.thing) { describeBody(event.source, event.thing) }
-            event.part != null && event.thing != null -> describeBodyPart(event.source, event.thing, event.part)
-            event.thing != null -> describePerceived(event.source, event.thing) { describeThing(event.source, event.thing) }
-            event.source.mind.getAggroTarget() != null -> describeBattle(event.source)
-            else -> describeLocation(event.source, event.source.thing.currentLocation())
+            event.subject.properties.values.getBoolean(IS_CLIMBING) -> describeClimbJourney(event.subject)
+            event.body != null && event.thing != null -> describePerceived(event.subject, event.thing) { describeBody(event.subject, event.thing) }
+            event.part != null && event.thing != null -> describeBodyPart(event.subject, event.thing, event.part)
+            event.thing != null -> describePerceived(event.subject, event.thing) { describeThing(event.subject, event.thing) }
+            event.subject.mind.getAggroTarget() != null -> describeBattle(event.subject)
+            else -> describeLocation(event.subject, event.subject.thing.currentLocation())
         }
     }
 

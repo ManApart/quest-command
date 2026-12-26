@@ -9,7 +9,7 @@ import traveling.arrive.ArriveEvent
 
 class ClimbComplete : EventListener<ClimbCompleteEvent>() {
     override suspend fun shouldExecute(event: ClimbCompleteEvent): Boolean {
-        return event.source.isPlayer()
+        return event.subject.isPlayer()
     }
 
     override suspend fun complete(event: ClimbCompleteEvent) {
@@ -17,14 +17,14 @@ class ClimbComplete : EventListener<ClimbCompleteEvent>() {
         val climbBackOff = event.destination.location == event.origin.location
 
         if (climbBackOff) {
-            event.source.display { "${event.source.asSubject(it)} climb back off ${event.climbThing.thing.name}." }
+            event.subject.display { "${event.subject.asSubject(it)} climb back off ${event.climbThing.thing.name}." }
         }
 
         val position = event.origin.location.getPositionRelativeTo(event.destination.location)
         val method = if (position != null && position.z > 0) "descend" else "climb"
 
-        event.source.addSoundEffect("Climbing", "the rough scuffle of two surfaces scraping over each other")
-        EventManager.postEvent(ArriveEvent(event.source, event.origin, event.destination, method, silent = climbBackOff))
-        event.source.setNotClimbing()
+        event.subject.addSoundEffect("Climbing", "the rough scuffle of two surfaces scraping over each other")
+        EventManager.postEvent(ArriveEvent(event.subject, event.origin, event.destination, method, silent = climbBackOff))
+        event.subject.setNotClimbing()
     }
 }

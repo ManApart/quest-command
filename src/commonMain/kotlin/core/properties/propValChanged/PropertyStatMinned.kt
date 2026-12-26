@@ -4,10 +4,10 @@ import core.events.EventListener
 
 class PropertyStatMinned : EventListener<PropertyStatMinnedEvent>() {
     override suspend fun shouldExecute(event: PropertyStatMinnedEvent): Boolean {
-        return !event.source.isPlayer()
+        return !event.subject.isPlayer()
     }
 
     override suspend fun complete(event: PropertyStatMinnedEvent) {
-        event.source.consume(event)
+        event.subject.consume(event)
     }
 }

@@ -5,7 +5,7 @@ import core.history.displayToMe
 
 class ViewVersion : EventListener<ViewVersionEvent>() {
     override suspend fun complete(event: ViewVersionEvent) {
-        event.source.displayToMe("Version: ${getVersion()}")
+        event.subject.displayToMe("Version: ${getVersion()}")
     }
 }
 

@@ -23,14 +23,14 @@ class Tutorial : StoryEventResource {
 
         StoryEvent("Tutorial", 20, "To see my progress I should type `journal`.",
             ConditionalEvents(ViewHelpEvent::class,
-                createEvents = { event, _ -> listOf(MessageEvent(event.source, "I have made progress in a quest! To see my progress I should type `journal`.")) }
+                createEvents = { event, _ -> listOf(MessageEvent(event.subject, "I have made progress in a quest! To see my progress I should type `journal`.")) }
             )
         ),
 
         StoryEvent("Tutorial", 30, "I should read my map.",
             ConditionalEvents(ViewQuestListEvent::class,
                 createEvents = { event, _ ->
-                    listOfNotNull(eventWithPlayer(event.source) {
+                    listOfNotNull(eventWithPlayer(event.subject) {
                         MessageEvent(
                             it,
                             "I should familiarize myself with some basic commands. I'll start by typing 'map' to see where I am."
@@ -43,28 +43,28 @@ class Tutorial : StoryEventResource {
         StoryEvent("Tutorial", 40, "I should travel to Farmer's Hut.",
             ConditionalEvents(
                 ReadMapEvent::class,
-                createEvents = { event, _ -> listOf(MessageEvent(event.source, "I should travel to the Farmer's Hut. I can do so by typing 'travel farmer's hut'.")) }
+                createEvents = { event, _ -> listOf(MessageEvent(event.subject, "I should travel to the Farmer's Hut. I can do so by typing 'travel farmer's hut'.")) }
             )
         ),
 
         StoryEvent("Tutorial", 50, "I should continue traveling to the interior of Farmer's Hut.",
             ConditionalEvents(ArriveEvent::class,
-                { event, _ -> event.source.isPlayer() && event.destination.location.name == "Farmer's Hut" },
-                { event, _ -> listOfNotNull(eventWithPlayer(event.source) { MessageEvent(it, "Now I should travel to the Farmer's Hut Interior.") }) }
+                { event, _ -> event.subject.isPlayer() && event.destination.location.name == "Farmer's Hut" },
+                { event, _ -> listOfNotNull(eventWithPlayer(event.subject) { MessageEvent(it, "Now I should travel to the Farmer's Hut Interior.") }) }
             )
         ),
 
         StoryEvent("Tutorial", 60, "I should look for the Apple Pie Recipe.",
             ConditionalEvents(ArriveEvent::class,
-                { event, _ -> event.source.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
-                { event, _ -> listOfNotNull(eventWithPlayer(event.source) { MessageEvent(it, "I should use the 'look' command to see what surrounds me.") }) }
+                { event, _ -> event.subject.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
+                { event, _ -> listOfNotNull(eventWithPlayer(event.subject) { MessageEvent(it, "I should use the 'look' command to see what surrounds me.") }) }
             )
         ),
 
         StoryEvent("Tutorial", 70, "I should move to that recipe for Apple Pie by typing 'move 0,10,0'.",
             ConditionalEvents(LookEvent::class,
-                { event, _ -> event.source.location.name == "Farmer's Hut Interior" },
-                { event, _ -> listOf(MessageEvent(event.source, "I should move to that recipe for Apple Pie by typing 'move 0,10,0'.")) }
+                { event, _ -> event.subject.location.name == "Farmer's Hut Interior" },
+                { event, _ -> listOf(MessageEvent(event.subject, "I should move to that recipe for Apple Pie by typing 'move 0,10,0'.")) }
             )
         ),
 
@@ -92,7 +92,7 @@ class Tutorial : StoryEventResource {
         StoryEvent("Tutorial", 100, "I now have a basic knowledge of how I can explore this world. I can always learn more by using 'help commands' or 'help look' (or another command).",
             ConditionalEvents(QuestStageUpdatedEvent::class,
                 { event, _ -> event.quest == QuestManager.quests.get("Tutorial") && event.stage == 90 },
-                { event, _ -> listOfNotNull(eventWithPlayer(event.source) { MessageEvent(it, "Now that I've completed these tasks I feel ready to explore the world.") }) }
+                { event, _ -> listOfNotNull(eventWithPlayer(event.subject) { MessageEvent(it, "Now that I've completed these tasks I feel ready to explore the world.") }) }
             ), completesQuest = true
         ),
 

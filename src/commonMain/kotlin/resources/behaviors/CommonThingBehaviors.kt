@@ -30,7 +30,7 @@ class CommonThingBehaviors : BehaviorThingResource {
     override val values = behaviors<Thing> {
         behavior("Add on Eat", EatFoodEvent::class) {
             events { event, t ->
-                listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), 1, event.source))
+                listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), 1, event.subject))
             }
         }
 
@@ -40,9 +40,9 @@ class CommonThingBehaviors : BehaviorThingResource {
             }
             events { event, t ->
                 listOf(
-                    MessageEvent(event.source, "The ${t.name} cracks and falls to the ground.", private = false),
-                    RemoveScopeEvent(event.source),
-                ) + t.properties.values.getList("chopItems").map { SpawnItemEvent(it, 1, thingLocation = event.source.location) }
+                    MessageEvent(event.subject, "The ${t.name} cracks and falls to the ground.", private = false),
+                    RemoveScopeEvent(event.subject),
+                ) + t.properties.values.getList("chopItems").map { SpawnItemEvent(it, 1, thingLocation = event.subject.location) }
             }
         }
 
@@ -58,16 +58,16 @@ class CommonThingBehaviors : BehaviorThingResource {
             }
             events { event, t ->
                 listOf(
-                    MessageEvent(event.source, "The ${t.name} smolders until it is nothing more than ash.", private = false),
-                    RemoveScopeEvent(event.source),
-                    SpawnItemEvent("Ash", t.properties.values.getInt("ashAmount", 1), thingLocation = event.source.location, positionParent = event.source)
+                    MessageEvent(event.subject, "The ${t.name} smolders until it is nothing more than ash.", private = false),
+                    RemoveScopeEvent(event.subject),
+                    SpawnItemEvent("Ash", t.properties.values.getInt("ashAmount", 1), thingLocation = event.subject.location, positionParent = event.subject)
                 )
             }
         }
 
         behavior("Burn Out", PropertyStatMinnedEvent::class) {
             condition { event, _ ->
-                event.stat == "fireHealth" && event.source.soul.hasEffect("On Fire")
+                event.stat == "fireHealth" && event.subject.soul.hasEffect("On Fire")
             }
             events { _, t ->
                 listOf(
@@ -141,18 +141,18 @@ class CommonThingBehaviors : BehaviorThingResource {
                 val v = t.properties.values
                 val resultItem = v.getString("millResult", "Wheat Flour")
                 val toBeMilled = v.getString("toBeMilled", "Wheat Bundle")
-                val sourceItem = event.source.inventory.getItem(toBeMilled)
+                val sourceItem = event.subject.inventory.getItem(toBeMilled)
                 val depositLocation = if (v.has("millDestNetwork") && v.has("millDestLocation")) {
                     LocationManager.getLocation(t.propString("millDestNetwork"), t.propString("millDestLocation"))
                 } else t.location
                 val resultContainer = v.getString("millResultContainer", "Grain Bin")
                 val depositThing = depositLocation.getLocation().getThings(resultContainer).firstOrNull()
                 if (sourceItem == null || depositThing == null) {
-                    listOf(MessageEvent(event.source, "Unable to Mill.", "${event.source} fails to mill the ${event.item.name}."))
+                    listOf(MessageEvent(event.subject, "Unable to Mill.", "${event.subject} fails to mill the ${event.item.name}."))
                 } else {
                     listOf(
-                        MessageEvent(event.source, "The ${event.item.name} slides down the chute and is milled into $resultItem as it collects in the ${depositThing.name}.", private = false),
-                        RemoveItemEvent(event.source, sourceItem),
+                        MessageEvent(event.subject, "The ${event.item.name} slides down the chute and is milled into $resultItem as it collects in the ${depositThing.name}.", private = false),
+                        RemoveItemEvent(event.subject, sourceItem),
                         SpawnItemEvent(resultItem, 1, depositThing)
                     )
                 }

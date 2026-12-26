@@ -9,9 +9,9 @@ class AddCondition : EventListener<AddConditionEvent>() {
     }
 
     override suspend fun complete(event: AddConditionEvent) {
-        event.source.soul.addNewCondition(event.condition)
+        event.subject.soul.addNewCondition(event.condition)
         if (!event.silent) {
-            event.source.display("${event.source.name} is now ${event.condition.name}")
+            event.subject.display("${event.subject.name} is now ${event.condition.name}")
         }
     }
 }

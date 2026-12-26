@@ -11,9 +11,9 @@ class RestrictLocation : EventListener<RestrictLocationEvent>() {
 
         if (!event.silent) {
             if (event.makeRestricted) {
-                event.source.display("${event.destination.locationName} is no longer accessible from ${event.sourceLocation.locationName}.")
+                event.subject.display("${event.destination.locationName} is no longer accessible from ${event.sourceLocation.locationName}.")
             } else {
-                event.source.display("${event.destination.locationName} is now available from ${event.sourceLocation.locationName}.")
+                event.subject.display("${event.destination.locationName} is now available from ${event.sourceLocation.locationName}.")
             }
         }
     }

@@ -5,9 +5,9 @@ import conversation.parsing.SentenceParser
 import core.events.ThingEvent
 import core.thing.Thing
 
-class DialogueEvent(override val source: Thing, val conversation: Conversation, val line: String) : ThingEvent {
+class DialogueEvent(override val subject: Thing, val conversation: Conversation, val line: String) : ThingEvent {
     suspend fun parsed(): ParsedDialogue? {
-        return ((SentenceParser(source, conversation.getLatestListener(), line))).getParsedDialogue()
+        return ((SentenceParser(subject, conversation.getLatestListener(), line))).getParsedDialogue()
     }
     //TODO
 //    val parsed: ParsedDialogue? by lazy { ((SentenceParser(speaker, conversation.getLatestListener(), line))).getParsedDialogue() }

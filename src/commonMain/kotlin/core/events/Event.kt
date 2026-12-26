@@ -7,11 +7,11 @@ import core.thing.Thing
 interface Event
 
 interface ThingEvent: Event {
-    val source: Thing
+    val subject: Thing
 }
 
 interface PlayerEvent: Event {
-    val source: Player
+    val subject: Player
 }
 
 interface TemporalEvent : Event {
@@ -21,16 +21,16 @@ interface TemporalEvent : Event {
 
 fun Event.getSource(): Thing? {
     return when {
-        this is ThingEvent -> source
-        this is PlayerEvent -> source.thing
+        this is ThingEvent -> subject
+        this is PlayerEvent -> subject.thing
         else -> null
     }
 }
 
 fun Event.getPlayerSource(): Player? {
     return when {
-        this is ThingEvent -> GameState.getPlayer(source)
-        this is PlayerEvent -> source
+        this is ThingEvent -> GameState.getPlayer(subject)
+        this is PlayerEvent -> subject
         else -> null
     }
 }

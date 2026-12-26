@@ -17,7 +17,7 @@ class ViewQuestList : EventListener<ViewQuestListEvent>() {
             "${it.name}\n\t${it.getLatestJournalEntry()}"
         }
 
-        displayQuestMessage(event.source, message, event)
+        displayQuestMessage(event.subject, message, event)
     }
 
     private fun getQuests(event: ViewQuestListEvent): NameSearchableList<Quest> {
@@ -37,7 +37,7 @@ class ViewQuestList : EventListener<ViewQuestListEvent>() {
             }
         } else {
             source.displayToMe(message)
-            event.source.addSoundEffect("Reading", "the soft rustle of paper", 1)
+            event.subject.addSoundEffect("Reading", "the soft rustle of paper", 1)
         }
     }
 

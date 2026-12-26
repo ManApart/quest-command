@@ -9,17 +9,17 @@ import explore.listen.addSoundEffect
 
 class EquipItem : EventListener<EquipItemEvent>() {
     override suspend fun complete(event: EquipItemEvent) {
-        if (!event.item.isWithinRangeOf(event.source)) {
-            event.source.display{event.source.asSubject(it) + " " + event.source.isAre(it) + " too far away to equip ${event.item}."}
+        if (!event.item.isWithinRangeOf(event.subject)) {
+            event.subject.display{event.subject.asSubject(it) + " " + event.subject.isAre(it) + " too far away to equip ${event.item}."}
         } else {
-            val body = event.source.body
+            val body = event.subject.body
             val target = if (event.target != null) {
                 body.equip(event.item, event.target)
             } else {
                 body.equip(event.item)
             }
-            EventManager.postEvent(ItemEquippedEvent(event.source, event.item, target.toEquipTarget()))
-            event.source.addSoundEffect("Equipping", "the tightening of straps and muscle")
+            EventManager.postEvent(ItemEquippedEvent(event.subject, event.item, target.toEquipTarget()))
+            event.subject.addSoundEffect("Equipping", "the tightening of straps and muscle")
         }
     }
 }

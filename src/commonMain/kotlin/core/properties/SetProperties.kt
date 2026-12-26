@@ -5,6 +5,6 @@ import core.events.EventListener
 class SetProperties: EventListener<SetPropertiesEvent>() {
 
     override suspend fun complete(event: SetPropertiesEvent) {
-        event.source.properties.setFrom(event.properties)
+        event.subject.properties.setFrom(event.properties)
     }
 }

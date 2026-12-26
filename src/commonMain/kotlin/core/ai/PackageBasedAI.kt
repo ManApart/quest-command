@@ -20,7 +20,7 @@ class PackageBasedAI(val aiPackage: AIPackage) : AI() {
     }
 
     override suspend fun hear(event: DialogueEvent) {
-        event.source.display(event.line)
+        event.subject.display(event.line)
         val matches = ConversationManager.getMatchingDialogue(event.conversation)
         val priority = matches.maxOf { it.priority }
         val topMatches = matches.filter { it.priority == priority }

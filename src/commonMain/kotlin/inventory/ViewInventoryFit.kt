@@ -10,7 +10,7 @@ class ViewInventoryFit : EventListener<ViewInventoryFitEvent>() {
     override suspend fun complete(event: ViewInventoryFitEvent) {
         getAllContainers(event.taker)
             .joinToString("\n\t") { explainContainer(it, event.item) }
-            .let { event.source.displayToMe("Fit results:\n\t$it") }
+            .let { event.subject.displayToMe("Fit results:\n\t$it") }
     }
 
     private fun getAllContainers(taker: Thing): List<Thing> {

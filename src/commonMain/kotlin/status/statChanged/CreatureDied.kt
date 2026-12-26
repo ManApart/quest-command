@@ -12,12 +12,12 @@ import traveling.scope.remove.RemoveScopeEvent
 
 class CreatureDied : EventListener<StatMinnedEvent>() {
     override suspend fun shouldExecute(event: StatMinnedEvent): Boolean {
-        return !event.source.isPlayer() && event.stat.lowercase() == HEALTH.lowercase()
+        return !event.subject.isPlayer() && event.stat.lowercase() == HEALTH.lowercase()
     }
 
     override suspend fun complete(event: StatMinnedEvent) {
-        event.source.display("${event.source.name} has died.")
-        val creature = event.source
+        event.subject.display("${event.subject.name} has died.")
+        val creature = event.subject
 
         creature.location.getLocation().getCreatures()
             .filterList { it.mind.getAggroTarget() == creature }
@@ -29,7 +29,7 @@ class CreatureDied : EventListener<StatMinnedEvent>() {
             EventManager.postEvent(PlaceItemEvent(creature, it, silent = true))
         }
         EventManager.postEvent(CreatureDiedEvent(creature))
-        event.source.addSoundEffect("Death", "a sharp cry, cut short", 1)
+        event.subject.addSoundEffect("Death", "a sharp cry, cut short", 1)
     }
 
 }

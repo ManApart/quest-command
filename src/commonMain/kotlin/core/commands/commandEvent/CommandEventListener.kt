@@ -5,6 +5,6 @@ import core.events.EventListener
 
 class CommandEventListener : EventListener<CommandEvent>() {
     override suspend fun complete(event: CommandEvent) {
-        CommandParsers.parseCommand(event.source, event.command)
+        CommandParsers.parseCommand(event.subject, event.command)
     }
 }

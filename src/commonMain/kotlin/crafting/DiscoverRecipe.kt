@@ -9,14 +9,14 @@ import status.stat.SkillStrings.COOKING
 class DiscoverRecipe : EventListener<DiscoverRecipeEvent>() {
 
     override suspend fun complete(event: DiscoverRecipeEvent) {
-        if (event.source.thing.isPlayer()) {
-            if (!event.source.mind.knows(event.recipe)) {
-                event.source.mind.discover(event.recipe)
+        if (event.subject.thing.isPlayer()) {
+            if (!event.subject.mind.knows(event.recipe)) {
+                event.subject.mind.discover(event.recipe)
 
                 val amount = event.recipe.skills.values.maxOrNull() ?: 1
-                EventManager.postEvent(ExpGainedEvent(event.source.thing, COOKING, amount))
-                event.source.displayToMe("You've discovered how to make ${event.recipe.name}!")
-                event.source.displayToMe("\t${event.recipe.read()}")
+                EventManager.postEvent(ExpGainedEvent(event.subject.thing, COOKING, amount))
+                event.subject.displayToMe("You've discovered how to make ${event.recipe.name}!")
+                event.subject.displayToMe("\t${event.recipe.read()}")
             }
         }
     }

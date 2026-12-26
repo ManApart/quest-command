@@ -13,14 +13,14 @@ class ViewInventory : EventListener<ViewInventoryEvent>() {
     override suspend fun complete(event: ViewInventoryEvent) {
         when {
             !event.target.properties.tags.has("Container") -> {
-                event.source.displayToMe("Cannot view inventory of ${event.target.name}")
+                event.subject.displayToMe("Cannot view inventory of ${event.target.name}")
             }
 
-            !event.source.thing.perceives(event.target) -> event.source.displayToMe("You know it's there; you just can't see it.")
+            !event.subject.thing.perceives(event.target) -> event.subject.displayToMe("You know it's there; you just can't see it.")
             else -> {
                 if (event.target.inventory.getItems().isNotEmpty()) {
-                    event.source.displayToOthers("${event.source.name} looks at ${event.target.name}'s inventory.")
-                    event.source.displayToMe(
+                    event.subject.displayToOthers("${event.subject.name} looks at ${event.target.name}'s inventory.")
+                    event.subject.displayToMe(
                         "${event.target.name} has:${
                             inventoryToString(
                                 event.target.inventory,
@@ -28,9 +28,9 @@ class ViewInventory : EventListener<ViewInventoryEvent>() {
                             )
                         }"
                     )
-                    event.source.thing.addSoundEffect("Inventory", "the jostling of leather and metal", 2)
+                    event.subject.thing.addSoundEffect("Inventory", "the jostling of leather and metal", 2)
                 } else {
-                    event.source.displayToMe("${event.target.name} has no items.")
+                    event.subject.displayToMe("${event.target.name} has no items.")
                 }
             }
         }

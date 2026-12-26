@@ -8,8 +8,8 @@ class ViewQuestJournal : EventListener<ViewQuestJournalEvent>() {
 
     override suspend fun complete(event: ViewQuestJournalEvent) {
         val message = "\t" + event.quest.getAllJournalEntries().joinToString("\n\t")
-        event.source.displayToMe(message)
-        event.source.addSoundEffect("Reading", "the soft rustle of paper", 1)
+        event.subject.displayToMe(message)
+        event.subject.addSoundEffect("Reading", "the soft rustle of paper", 1)
     }
 
 }

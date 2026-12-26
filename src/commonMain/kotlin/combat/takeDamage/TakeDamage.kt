@@ -8,19 +8,18 @@ import core.thing.Thing
 import explore.listen.addSoundEffect
 import status.stat.AttributeStrings.HEALTH
 import status.statChanged.StatChangeEvent
-import traveling.location.location.Location
 import kotlin.math.max
 
 class TakeDamage : EventListener<TakeDamageEvent>() {
     override suspend fun complete(event: TakeDamageEvent) {
-        val undefendedDamage = getUndefendedDamage(event.source, event.damage, event.sourcePart, event.attackType)
+        val undefendedDamage = getUndefendedDamage(event.subject, event.damage, event.sourcePart, event.attackType)
 
-        if (hasSpecificHealth(event.source, event.attackType)) {
-            EventManager.postEvent(StatChangeEvent(event.source, event.damageSource, event.attackType.health, -undefendedDamage))
-        } else if (event.source.soul.hasStat(HEALTH)) {
-            EventManager.postEvent(StatChangeEvent(event.source, event.damageSource, HEALTH, -undefendedDamage))
+        if (hasSpecificHealth(event.subject, event.attackType)) {
+            EventManager.postEvent(StatChangeEvent(event.subject, event.damageSource, event.attackType.health, -undefendedDamage))
+        } else if (event.subject.soul.hasStat(HEALTH)) {
+            EventManager.postEvent(StatChangeEvent(event.subject, event.damageSource, HEALTH, -undefendedDamage))
         }
-        event.source.addSoundEffect("Pain", "a sharp intake of breath")
+        event.subject.addSoundEffect("Pain", "a sharp intake of breath")
     }
 
     private fun getUndefendedDamage(source: Thing, damage: Int, attackedPart: BodyPart, attackType: DamageType): Int {

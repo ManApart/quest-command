@@ -3,8 +3,8 @@ package status.statChanged
 import core.events.ThingEvent
 import core.thing.Thing
 
-class StatChangeEvent(override val source: Thing, val sourceOfChange: String, val statName: String, val amount: Int, val silent: Boolean = false) : ThingEvent {
+class StatChangeEvent(override val subject: Thing, val sourceOfChange: String, val statName: String, val amount: Int, val silent: Boolean = false) : ThingEvent {
     override fun toString(): String {
-        return "${source.name} $statName changed $amount by $sourceOfChange"
+        return "${subject.name} $statName changed $amount by $sourceOfChange"
     }
 }

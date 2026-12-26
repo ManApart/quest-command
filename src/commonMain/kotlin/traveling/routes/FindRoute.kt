@@ -13,26 +13,26 @@ import traveling.travel.TravelStartEvent
 class FindRoute : EventListener<FindRouteEvent>() {
     override suspend fun complete(event: FindRouteEvent) {
         if (event.sourceLocation == event.destination){
-            event.source.displayToMe("You are already there.")
+            event.subject.displayToMe("You are already there.")
             return
         }
 
         val ignoreHidden = !GameState.getDebugBoolean(DebugType.MAP_SHOW_ALL_LOCATIONS)
-        val player = if (event.source.isPlayer()) GameState.getPlayer(event.source) else null
+        val player = if (event.subject.isPlayer()) GameState.getPlayer(event.subject) else null
         val finder = RouteFinder(event.sourceLocation, event.destination, event.depth, ignoreHidden, ignoreHidden, player)
 
         if (finder.hasRoute()){
             val route = finder.getRoute()
-            event.source.mind.route = route
+            event.subject.mind.route = route
 
             if (event.startImmediately){
-                startTravel(event.source, route, event.quiet)
+                startTravel(event.subject, route, event.quiet)
             } else {
-                event.source.displayToMe(route.getRouteProgressString(event.source.location))
+                event.subject.displayToMe(route.getRouteProgressString(event.subject.location))
             }
 
         } else {
-            event.source.displayToMe("Unable to find a route.")
+            event.subject.displayToMe("Unable to find a route.")
         }
     }
 
