@@ -78,7 +78,6 @@ object ReflectionTools {
         generateResourcesFile(NetworkResource::class, NetworkBuilder::class)
         generateResourcesFile(QuestResource::class, QuestBuilder::class)
         generateResourcesFile(RecipeResource::class, RecipeBuilder::class)
-        generateResourcesFile(StoryEventResource::class, StoryEvent::class)
         generateResourcesFile(WeatherResource::class, Weather::class)
     }
 
@@ -180,9 +179,7 @@ object ReflectionTools {
         val byLazyEnd = if(propOrFunction.startsWith("val")) "}" else ""
         val byLazyParens = if(propOrFunction.startsWith("val")) "" else "()"
 
-        val file = File("$srcRoot/$packageName/${newClassName}sGenerated.kt")
-        if (file.exists()) return
-        file.printWriter().use {
+        File("$srcRoot/$packageName/${newClassName}sGenerated.kt").printWriter().use {
             it.print(
                 """
                 package ${resourceInterface.java.packageName}

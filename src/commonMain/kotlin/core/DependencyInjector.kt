@@ -28,6 +28,8 @@ import crafting.material.MaterialsCollection
 import crafting.material.MaterialsGenerated
 import magic.spellCommands.SpellCommandsCollection
 import magic.spellCommands.SpellCommandsGenerated
+import quests.QuestsCollection
+import quests.QuestsGenerated
 import quests.StoryEventsCollection
 import quests.StoryEventsGenerated
 import status.conditions.ConditionsCollection
@@ -93,10 +95,11 @@ object DependencyInjector {
             LocationsCollection::class to LocationsGenerated(),
             MaterialsCollection::class to MaterialsGenerated(),
             NetworksCollection::class to NetworksGenerated(),
+            QuestsCollection::class to QuestsGenerated(),
             RecipesCollection::class to RecipesGenerated(),
+            StoryEventsCollection::class to StoryEventsGenerated(),
             ResourceHelper::class to KotlinResourceHelper(),
             SpellCommandsCollection::class to SpellCommandsGenerated(),
-            StoryEventsCollection::class to StoryEventsGenerated(),
             WeathersCollection::class to WeathersGenerated(),
         )
     }

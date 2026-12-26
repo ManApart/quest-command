@@ -3,6 +3,7 @@ package resources.quests
 import core.GameState
 import core.eventWithPlayer
 import explore.map.ReadMapEvent
+import quests.QuestResource
 import quests.journal.ViewQuestListEvent
 import quests.quest
 import system.help.ViewHelpEvent
@@ -10,9 +11,8 @@ import system.message.MessageEvent
 import system.startup.GameStartEvent
 import traveling.arrive.ArriveEvent
 
-//TODO - make resource
-class Tutorial {
-    val values = quest("Tutorial") {
+class Tutorial: QuestResource {
+    override val values = quest("Tutorial") {
         stage(10) {
             questTrigger(GameStartEvent::class) {
                 event { _, _ ->
