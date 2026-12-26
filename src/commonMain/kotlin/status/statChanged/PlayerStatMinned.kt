@@ -18,13 +18,13 @@ import traveling.location.network.NetworkStrings.PLAYER_START_NETWORK
 
 class PlayerStatMinned : EventListener<StatMinnedEvent>() {
     override suspend fun shouldExecute(event: StatMinnedEvent): Boolean {
-        return event.thing.isPlayer()
+        return event.source.isPlayer()
     }
 
     override suspend fun complete(event: StatMinnedEvent) {
         when (event.stat.lowercase()) {
-            HEALTH.lowercase() -> GameState.getPlayer(event.thing)?.let { killPlayer(it) }
-            STAMINA.lowercase() -> event.thing.displayToMe("You are completely exhausted.")
+            HEALTH.lowercase() -> GameState.getPlayer(event.source)?.let { killPlayer(it) }
+            STAMINA.lowercase() -> event.source.displayToMe("You are completely exhausted.")
         }
     }
 

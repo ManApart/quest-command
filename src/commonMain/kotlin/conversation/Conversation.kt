@@ -7,7 +7,7 @@ class Conversation(private val firstSpeaker: Thing, private val firstListener: T
     val history: MutableList<DialogueEvent> = mutableListOf()
 
     fun getLatestSpeaker(): Thing{
-        return history.lastOrNull()?.speaker ?: firstSpeaker
+        return history.lastOrNull()?.source ?: firstSpeaker
     }
 
     fun getLatestListener() : Thing {

@@ -71,8 +71,8 @@ class ASimplePie : StoryEventResource {
 
         StoryEvent("A Simple Pie", 90, "I should take the pie tin, light the range, and then type 'craft apple pie`.",
             ConditionalEvents(ArriveEvent::class,
-                { event, _ -> event.creature.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
-                { event, _ -> listOf(MessageEvent(GameState.getPlayer(event.creature)!!, "I should take the pie tin, light the range, and then type 'craft apple pie`.")) }
+                { event, _ -> event.source.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
+                { event, _ -> listOf(MessageEvent(GameState.getPlayer(event.source)!!, "I should take the pie tin, light the range, and then type 'craft apple pie`.")) }
             )
         ),
 

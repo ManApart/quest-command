@@ -1,6 +1,6 @@
 package system.alias
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class DeleteAliasEvent(val source: Player, val alias: String) : Event
+class DeleteAliasEvent(override val source: Player, val alias: String) : PlayerEvent

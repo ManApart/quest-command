@@ -1,6 +1,6 @@
 package magic
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-class ViewWordHelpEvent(val source: Thing, val word: String? = null, val groups: Boolean = false) : Event
+class ViewWordHelpEvent(override val source: Thing, val word: String? = null, val groups: Boolean = false) : ThingEvent

@@ -13,26 +13,26 @@ class Arrive : EventListener<ArriveEvent>() {
     override suspend fun complete(event: ArriveEvent) {
         with(event) {
             if (origin != destination) {
-                creature.setNotClimbing()
-                creature.location = destination.location
+                source.setNotClimbing()
+                source.location = destination.location
                 if (!destination.thingName.isNullOrBlank()) {
                     val destThing = destination.location.getLocation().getThings(destination.thingName).first()
-                    creature.position = destThing.position
-                    if (!silent) creature.display { "${creature.asSubject(it)} ${creature.withS(method, it)} to ${destination}." }
+                    source.position = destThing.position
+                    if (!silent) source.display { "${source.asSubject(it)} ${source.withS(method, it)} to ${destination}." }
                 } else {
-                    creature.position = destination.vector
+                    source.position = destination.vector
                     if (!silent) {
                         if (quiet) {
-                            creature.display { "${creature.asSubject(it)} ${creature.withS(method, it)} to ${destination}." }
+                            source.display { "${source.asSubject(it)} ${source.withS(method, it)} to ${destination}." }
                         } else {
-                            creature.display { "${creature.asSubject(it)} ${creature.withS(method, it)} to ${destination}." }
-                            creature.displayToMe("It ${destination.location.getSiblings(false)}.")
+                            source.display { "${source.asSubject(it)} ${source.withS(method, it)} to ${destination}." }
+                            source.displayToMe("It ${destination.location.getSiblings(false)}.")
                         }
                     }
                 }
-                creature.mind.route?.let { route ->
-                    if (route.destination == creature.location) {
-                        creature.mind.route = null
+                source.mind.route?.let { route ->
+                    if (route.destination == source.location) {
+                        source.mind.route = null
                     }
                 }
             }

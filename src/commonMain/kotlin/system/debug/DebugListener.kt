@@ -30,12 +30,12 @@ class DebugToggleListener : EventListener<DebugToggleEvent>() {
 class DebugStatListener : EventListener<DebugStatEvent>() {
     override suspend fun complete(event: DebugStatEvent) {
         if (event.statKind == StatKind.LEVELED) {
-            event.thing.soul.setStat(event.statName, event.level)
-            val newStat = event.thing.soul.getStatOrNull(event.statName)
-            event.thing.displayToMe("Set ${event.thing.name}'s ${event.statName} to ${newStat?.current} / ${newStat?.max}")
+            event.source.soul.setStat(event.statName, event.level)
+            val newStat = event.source.soul.getStatOrNull(event.statName)
+            event.source.displayToMe("Set ${event.source.name}'s ${event.statName} to ${newStat?.current} / ${newStat?.max}")
         } else {
-            event.thing.properties.values.put(event.statName, event.level)
-            event.thing.displayToMe("Set ${event.thing.name}'s ${event.statName} to ${event.thing.properties.values.getInt(event.statName)}")
+            event.source.properties.values.put(event.statName, event.level)
+            event.source.displayToMe("Set ${event.source.name}'s ${event.statName} to ${event.source.properties.values.getInt(event.statName)}")
         }
     }
 }
@@ -43,11 +43,11 @@ class DebugStatListener : EventListener<DebugStatEvent>() {
 class DebugTagListener : EventListener<DebugTagEvent>() {
     override suspend fun complete(event: DebugTagEvent) {
         if (event.isAddingTag) {
-            event.thing.properties.tags.add(event.tag)
+            event.source.properties.tags.add(event.tag)
         } else {
-            event.thing.properties.tags.remove(event.tag)
+            event.source.properties.tags.remove(event.tag)
         }
-        event.thing.displayToMe("${event.thing}'s tags are now ${event.thing.properties.tags}")
+        event.source.displayToMe("${event.source}'s tags are now ${event.source.properties.tags}")
     }
 }
 

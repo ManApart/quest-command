@@ -1,6 +1,6 @@
 package quests
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-data class QuestStageUpdatedEvent(val source: Thing, val quest: Quest, val stage: Int) : Event
+data class QuestStageUpdatedEvent(override val source: Thing, val quest: Quest, val stage: Int) : ThingEvent

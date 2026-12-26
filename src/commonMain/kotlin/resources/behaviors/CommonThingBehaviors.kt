@@ -30,7 +30,7 @@ class CommonThingBehaviors : BehaviorThingResource {
     override val values = behaviors<Thing> {
         behavior("Add on Eat", EatFoodEvent::class) {
             events { event, t ->
-                listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), 1, event.creature))
+                listOf(SpawnItemEvent(t.propString("eatItem", "Apple"), 1, event.source))
             }
         }
 
@@ -40,9 +40,9 @@ class CommonThingBehaviors : BehaviorThingResource {
             }
             events { event, t ->
                 listOf(
-                    MessageEvent(event.thing, "The ${t.name} cracks and falls to the ground.", private = false),
-                    RemoveScopeEvent(event.thing),
-                ) + t.properties.values.getList("chopItems").map { SpawnItemEvent(it, 1, thingLocation = event.thing.location) }
+                    MessageEvent(event.source, "The ${t.name} cracks and falls to the ground.", private = false),
+                    RemoveScopeEvent(event.source),
+                ) + t.properties.values.getList("chopItems").map { SpawnItemEvent(it, 1, thingLocation = event.source.location) }
             }
         }
 
@@ -58,16 +58,16 @@ class CommonThingBehaviors : BehaviorThingResource {
             }
             events { event, t ->
                 listOf(
-                    MessageEvent(event.thing, "The ${t.name} smolders until it is nothing more than ash.", private = false),
-                    RemoveScopeEvent(event.thing),
-                    SpawnItemEvent("Ash", t.properties.values.getInt("ashAmount", 1), thingLocation = event.thing.location, positionParent = event.thing)
+                    MessageEvent(event.source, "The ${t.name} smolders until it is nothing more than ash.", private = false),
+                    RemoveScopeEvent(event.source),
+                    SpawnItemEvent("Ash", t.properties.values.getInt("ashAmount", 1), thingLocation = event.source.location, positionParent = event.source)
                 )
             }
         }
 
         behavior("Burn Out", PropertyStatMinnedEvent::class) {
             condition { event, _ ->
-                event.stat == "fireHealth" && event.thing.soul.hasEffect("On Fire")
+                event.stat == "fireHealth" && event.source.soul.hasEffect("On Fire")
             }
             events { _, t ->
                 listOf(

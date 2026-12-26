@@ -14,20 +14,15 @@ import status.ExpGainedEvent
 import status.stat.AttributeStrings.STAMINA
 import status.stat.SkillStrings.CLIMBING
 import status.statChanged.StatChangeEvent
-import traveling.arrive.ArriveEvent
 import traveling.direction.Direction
 import traveling.direction.getDirectionTo
 import traveling.jump.FallEvent
-import traveling.location.connection
 import traveling.location.location.LocationPoint
-import traveling.location.location.location
-import traveling.location.network.LocationNode
-import traveling.position.NO_VECTOR
 import kotlin.math.max
 
 class AttemptClimb : EventListener<AttemptClimbEvent>() {
     override suspend fun shouldExecute(event: AttemptClimbEvent): Boolean {
-        return event.creature.isPlayer() && event.climbThing.thing.properties.tags.has("Climbable")
+        return event.source.isPlayer() && event.climbThing.thing.properties.tags.has("Climbable")
     }
 
     override suspend fun complete(event: AttemptClimbEvent) {
@@ -35,24 +30,24 @@ class AttemptClimb : EventListener<AttemptClimbEvent>() {
 
         when {
             !isWithinRange(event) ->
-                event.creature.display { event.creature.asSubject(it) + " " + event.creature.isAre(it) + " too far away to climb ${climbed.name}." }
+                event.source.display { event.source.asSubject(it) + " " + event.source.isAre(it) + " too far away to climb ${climbed.name}." }
 
-            event.creature.climbThing == event.climbThing && event.creature.location == climbed.location && event.creature.position.y >= climbed.getHeight() ->
-                event.creature.displayToMe("You're already at the top of ${climbed.name}.")
+            event.source.climbThing == event.climbThing && event.source.location == climbed.location && event.source.position.y >= climbed.getHeight() ->
+                event.source.displayToMe("You're already at the top of ${climbed.name}.")
 
             isAtDestination(event) ->
-                event.creature.displayToMe("You've already climbed ${climbed.name}.")
+                event.source.displayToMe("You've already climbed ${climbed.name}.")
 
-            event.creature.getEncumbrance() >= 1 ->
-                event.creature.displayToMe("You are too encumbered to climb.")
+            event.source.getEncumbrance() >= 1 ->
+                event.source.displayToMe("You are too encumbered to climb.")
 
             else -> {
                 val distance = climbed.getHeight()
-                val chance = getChance(event.creature, distance)
+                val chance = getChance(event.source, distance)
 
-                event.creature.addSoundEffect("Climbing", "the rough scuffle of two surfaces scraping over each other")
-                EventManager.postEvent(StatChangeEvent(event.creature, "Climbing", STAMINA, -distance, event.quiet))
-                if (event.creature.getEncumbrance() < 1f && RandomManager.isSuccess(chance)) {
+                event.source.addSoundEffect("Climbing", "the rough scuffle of two surfaces scraping over each other")
+                EventManager.postEvent(StatChangeEvent(event.source, "Climbing", STAMINA, -distance, event.quiet))
+                if (event.source.getEncumbrance() < 1f && RandomManager.isSuccess(chance)) {
                     advance(event, distance, chance)
                 } else {
                     fall(event, distance)
@@ -63,13 +58,13 @@ class AttemptClimb : EventListener<AttemptClimbEvent>() {
     }
 
     private fun isWithinRange(event: AttemptClimbEvent): Boolean {
-        return event.creature.climbThing != null || event.climbThing.thing.isWithinRangeOf(event.creature)
-                || event.climbThing.thing.location != event.creature.location
+        return event.source.climbThing != null || event.climbThing.thing.isWithinRangeOf(event.source)
+                || event.climbThing.thing.location != event.source.location
     }
 
     private fun isAtDestination(event: AttemptClimbEvent): Boolean {
-        val actualDirection = event.creature.location.getDirectionTo(event.climbThing.thing.location)
-        return actualDirection != event.desiredDirection && event.climbThing.thing.location != event.creature.location
+        val actualDirection = event.source.location.getDirectionTo(event.climbThing.thing.location)
+        return actualDirection != event.desiredDirection && event.climbThing.thing.location != event.source.location
     }
 
     private fun getChance(creature: Thing, distance: Int): Double {
@@ -84,13 +79,13 @@ class AttemptClimb : EventListener<AttemptClimbEvent>() {
         val climbed = event.climbThing.thing
         val directionString = getDirectionString(event.desiredDirection)
         when {
-            distance == 0 && event.desiredDirection == Direction.BELOW -> event.creature.display("You descend ${climbed.name}.")
-            distance == 0 -> event.creature.display { "${event.creature.asSubject(it)} ${event.creature.withS("climb", it)} ${climbed.name}." }
-            else -> event.creature.display { "${event.creature.asSubject(it)} ${event.creature.withS("climb", it)} $distance ft$directionString ${climbed.name}." }
+            distance == 0 && event.desiredDirection == Direction.BELOW -> event.source.display("You descend ${climbed.name}.")
+            distance == 0 -> event.source.display { "${event.source.asSubject(it)} ${event.source.withS("climb", it)} ${climbed.name}." }
+            else -> event.source.display { "${event.source.asSubject(it)} ${event.source.withS("climb", it)} $distance ft$directionString ${climbed.name}." }
         }
 
-        event.creature.setClimbing(climbed)
-        awardEXP(event.creature, chance)
+        event.source.setClimbing(climbed)
+        awardEXP(event.source, chance)
 
         val connectedLocation = event.climbThing.exit
         when {
@@ -115,19 +110,19 @@ class AttemptClimb : EventListener<AttemptClimbEvent>() {
     }
 
     private fun fall(event: AttemptClimbEvent, distance: Int) {
-        EventManager.postEvent(FallEvent(event.creature, event.creature.location, distance, "You lose your grip on ${event.climbThing.thing.name}."))
+        EventManager.postEvent(FallEvent(event.source, event.source.location, distance, "You lose your grip on ${event.climbThing.thing.name}."))
     }
 
     private suspend fun climbToTop(event: AttemptClimbEvent) {
-        event.creature.position = event.climbThing.thing.position.plusZ(event.climbThing.thing.getHeight())
-        event.creature.display { event.creature.asSubject(it) + " " + event.creature.withS("climb", it) + " to the top of ${event.climbThing.thing.name}." }
+        event.source.position = event.climbThing.thing.position.plusZ(event.climbThing.thing.getHeight())
+        event.source.display { event.source.asSubject(it) + " " + event.source.withS("climb", it) + " to the top of ${event.climbThing.thing.name}." }
     }
 
     private fun dismount(event: AttemptClimbEvent, connectedLocation: LocationPoint?) {
-        val origin = LocationPoint(event.climbThing.thing.location, event.creature.position, event.climbThing.thing.name)
+        val origin = LocationPoint(event.climbThing.thing.location, event.source.position, event.climbThing.thing.name)
         val destination = connectedLocation ?: LocationPoint(event.climbThing.thing.location)
 
-        EventManager.postEvent(ClimbCompleteEvent(event.creature, event.climbThing, origin, destination))
+        EventManager.postEvent(ClimbCompleteEvent(event.source, event.climbThing, origin, destination))
     }
 
 }

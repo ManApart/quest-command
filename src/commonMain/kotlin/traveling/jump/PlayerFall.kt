@@ -16,27 +16,27 @@ import kotlin.math.max
 
 class PlayerFall : EventListener<FallEvent>() {
     override suspend fun shouldExecute(event: FallEvent): Boolean {
-        return event.creature.isPlayer()
+        return event.source.isPlayer()
     }
 
     override suspend fun complete(event: FallEvent) {
-        if (event.reason != null) event.creature.displayToMe(event.reason)
-        event.creature.display{"${event.creature.asSubject(it)} ${event.creature.withS("fall", it)} ${event.fallHeight}ft."}
+        if (event.reason != null) event.source.displayToMe(event.reason)
+        event.source.display{"${event.source.asSubject(it)} ${event.source.withS("fall", it)} ${event.fallHeight}ft."}
         takeDamage(event)
-        event.creature.addSoundEffect("Falling", "a sharp thud", 20)
-        if (event.creature.location != event.destination){
-            EventManager.postEvent(ArriveEvent(event.creature, destination = LocationPoint(event.destination), method = "fall"))
+        event.source.addSoundEffect("Falling", "a sharp thud", 20)
+        if (event.source.location != event.destination){
+            EventManager.postEvent(ArriveEvent(event.source, destination = LocationPoint(event.destination), method = "fall"))
         }
-        event.creature.setNotClimbing()
+        event.source.setNotClimbing()
     }
 
     private suspend fun takeDamage(event: FallEvent) {
         //TODO add defense per their foot defense
-        val amount = max(0, event.fallHeight - event.creature.soul.getCurrent(AGILITY))
+        val amount = max(0, event.fallHeight - event.source.soul.getCurrent(AGILITY))
         if (amount != 0) {
-            EventManager.postEvent(StatChangeEvent(event.creature, "Falling", HEALTH, -amount))
+            EventManager.postEvent(StatChangeEvent(event.source, "Falling", HEALTH, -amount))
         } else {
-            event.creature.display{"${event.creature.asSubject(it)} land without taking damage."}
+            event.source.display{"${event.source.asSubject(it)} land without taking damage."}
         }
 
     }

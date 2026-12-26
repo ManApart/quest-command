@@ -40,14 +40,14 @@ class JumpCommand : Command() {
         if (source.properties.values.getBoolean(IS_CLIMBING) && source.thing.climbThing != null) {
             val playerLocation = source.location
             val climbThing = source.thing.climbThing!!
-            EventManager.postEvent(JumpEvent(source.thing, source = playerLocation, destination = climbThing.location, fallDistance = climbThing.getHeight()))
+            EventManager.postEvent(JumpEvent(source.thing, sourceLocation = playerLocation, destination = climbThing.location, fallDistance = climbThing.getHeight()))
         } else {
             val arguments = args(args, "to")
             val toName = arguments.getString("to").takeIf { it.isNotBlank() }
             val locations = source.location.getNeighbors(Direction.BELOW).hasToName(toName)
             when {
                 locations.isEmpty() -> source.displayToMe("Couldn't find anything below to jump down to.")
-                locations.size == 1 -> EventManager.postEvent(JumpEvent(source.thing, source = source.location, destination = locations.first()))
+                locations.size == 1 -> EventManager.postEvent(JumpEvent(source.thing, sourceLocation = source.location, destination = locations.first()))
                 else -> source.respond("There is nothing to jump down to.") {
                     message("Jump to where?")
                     options(locations.map { "jump to ${it.name}" })

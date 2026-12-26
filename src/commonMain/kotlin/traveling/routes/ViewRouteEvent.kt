@@ -1,6 +1,6 @@
 package traveling.routes
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-class ViewRouteEvent(val source: Thing) : Event
+class ViewRouteEvent(override val source: Thing) : ThingEvent

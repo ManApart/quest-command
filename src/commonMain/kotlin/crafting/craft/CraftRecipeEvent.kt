@@ -1,8 +1,8 @@
 package crafting.craft
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 import core.thing.Thing
 import crafting.Recipe
 
-class CraftRecipeEvent(val source: Player, val recipe: Recipe, val tool: Thing? = null) : Event
+class CraftRecipeEvent(override val source: Player, val recipe: Recipe, val tool: Thing? = null) : PlayerEvent

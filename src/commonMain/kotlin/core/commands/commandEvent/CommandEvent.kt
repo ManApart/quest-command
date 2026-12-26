@@ -1,6 +1,6 @@
 package core.commands.commandEvent
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class CommandEvent(val source: Player, val command: String) : Event
+class CommandEvent(override val source: Player, val command: String) : PlayerEvent

@@ -1,6 +1,6 @@
 package system.persistance.changePlayer
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class PlayAsEvent(val source: Player, val characterName: String) : Event
+class PlayAsEvent(override val source: Player, val characterName: String) : PlayerEvent

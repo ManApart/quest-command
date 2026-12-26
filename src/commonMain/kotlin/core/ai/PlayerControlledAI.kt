@@ -10,7 +10,7 @@ class PlayerControlledAI : AI() {
     override fun copy() = PlayerControlledAI()
 
     override suspend fun hear(event: DialogueEvent) {
-        event.speaker.display("" + event.speaker.name + ": " + event.line)
+        event.source.display("" + event.source.name + ": " + event.line)
     }
 
     override suspend fun takeAction(): Boolean {

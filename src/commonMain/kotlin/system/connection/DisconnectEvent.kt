@@ -1,6 +1,6 @@
 package system.connection
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class DisconnectEvent(val source: Player) : Event
+class DisconnectEvent(override val source: Player) : PlayerEvent

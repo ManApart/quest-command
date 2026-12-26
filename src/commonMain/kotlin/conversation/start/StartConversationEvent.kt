@@ -1,7 +1,7 @@
 package conversation.start
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 import core.thing.Thing
 
-class StartConversationEvent(val speaker: Player, val listener: Thing) : Event
+class StartConversationEvent(override val source: Player, val listener: Thing) : PlayerEvent

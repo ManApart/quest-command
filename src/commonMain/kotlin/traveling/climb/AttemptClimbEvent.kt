@@ -1,8 +1,7 @@
 package traveling.climb
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 import traveling.direction.Direction
-import traveling.location.network.LocationNode
 
-data class AttemptClimbEvent(val creature: Thing, val climbThing: ClimbThing, val desiredDirection: Direction, val quiet: Boolean = false) : Event
+data class AttemptClimbEvent(override val source: Thing, val climbThing: ClimbThing, val desiredDirection: Direction, val quiet: Boolean = false) : ThingEvent

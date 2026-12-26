@@ -1,6 +1,6 @@
 package status.conditions
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-data class RemoveConditionEvent(val thing: Thing, val condition: Condition) : Event
+data class RemoveConditionEvent(override val source: Thing, val condition: Condition) : ThingEvent

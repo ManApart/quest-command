@@ -17,32 +17,32 @@ import kotlin.math.max
 
 class PlayerJump : EventListener<JumpEvent>() {
     override suspend fun shouldExecute(event: JumpEvent): Boolean {
-        return event.creature.isPlayer()
+        return event.source.isPlayer()
     }
 
     override suspend fun complete(event: JumpEvent) {
-        if (event.creature.properties.values.getBoolean(IS_CLIMBING) && event.creature.climbThing != null) {
-            event.creature.display { "${event.creature.asSubject(it)} jump from ${event.creature.climbThing?.name} in ${event.source}" }
+        if (event.source.properties.values.getBoolean(IS_CLIMBING) && event.source.climbThing != null) {
+            event.source.display { "${event.source.asSubject(it)} jump from ${event.source.climbThing?.name} in ${event.sourceLocation}" }
         } else {
-            event.creature.display { "${event.creature.asSubject(it)} jump from ${event.source}" }
+            event.source.display { "${event.source.asSubject(it)} jump from ${event.sourceLocation}" }
         }
         val damage = calculateJumpDamage(event)
 
-        event.creature.setNotClimbing()
+        event.source.setNotClimbing()
 
         if (damage != 0) {
-            EventManager.postEvent(StatChangeEvent(event.creature, "Falling", HEALTH, damage))
+            EventManager.postEvent(StatChangeEvent(event.source, "Falling", HEALTH, damage))
         } else {
-            event.creature.display { "${event.creature.asSubject(it)} land without taking damage." }
+            event.source.display { "${event.source.asSubject(it)} land without taking damage." }
         }
 
-        event.creature.addSoundEffect("Jumping", "a sharp thud", 20)
-        EventManager.postEvent(ArriveEvent(event.creature, destination = LocationPoint(event.destination), method = "fall"))
+        event.source.addSoundEffect("Jumping", "a sharp thud", 20)
+        EventManager.postEvent(ArriveEvent(event.source, destination = LocationPoint(event.destination), method = "fall"))
     }
 
     private fun calculateJumpDamage(event: JumpEvent): Int {
-        val soul = event.creature.soul
-        val position = event.source.getConnection(event.destination)?.source?.vector ?: NO_VECTOR
+        val soul = event.source.soul
+        val position = event.sourceLocation.getConnection(event.destination)?.source?.vector ?: NO_VECTOR
         val height = event.fallDistance ?: abs(position.z)
         val damage = height - 2 * soul.getCurrent(AGILITY)
 

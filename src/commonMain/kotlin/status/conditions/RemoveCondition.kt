@@ -9,10 +9,10 @@ class RemoveCondition : EventListener<RemoveConditionEvent>() {
     }
 
     override suspend fun complete(event: RemoveConditionEvent) {
-        if (event.thing.soul.hasCondition(event.condition)) {
-            event.thing.soul.removeCondition(event.condition)
+        if (event.source.soul.hasCondition(event.condition)) {
+            event.source.soul.removeCondition(event.condition)
             if (!event.condition.silent) {
-                event.thing.display("${event.thing.name} is no longer ${event.condition.name}.")
+                event.source.display("${event.source.name} is no longer ${event.condition.name}.")
             }
         }
     }

@@ -7,13 +7,13 @@ import status.stat.AttributeStrings.STAMINA
 
 class PlayerStatMaxed : EventListener<StatMaxedEvent>() {
     override suspend fun shouldExecute(event: StatMaxedEvent): Boolean {
-        return event.thing.isPlayer()
+        return event.source.isPlayer()
     }
 
     override suspend fun complete(event: StatMaxedEvent) {
         when (event.stat.lowercase()){
-            HEALTH.lowercase() -> event.thing.displayToMe("You feel the fullness of life beating in your bosom.")
-            STAMINA.lowercase() -> event.thing.displayToMe("You feel totally energized.")
+            HEALTH.lowercase() -> event.source.displayToMe("You feel the fullness of life beating in your bosom.")
+            STAMINA.lowercase() -> event.source.displayToMe("You feel totally energized.")
         }
     }
 }

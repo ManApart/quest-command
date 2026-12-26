@@ -2,6 +2,6 @@ package conversation.end
 
 import conversation.Conversation
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class EndConversationEvent(val source: Player, val conversation: Conversation) : Event
+class EndConversationEvent(override val source: Player, val conversation: Conversation) : PlayerEvent

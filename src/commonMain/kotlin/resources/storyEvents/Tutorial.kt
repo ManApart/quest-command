@@ -49,15 +49,15 @@ class Tutorial : StoryEventResource {
 
         StoryEvent("Tutorial", 50, "I should continue traveling to the interior of Farmer's Hut.",
             ConditionalEvents(ArriveEvent::class,
-                { event, _ -> event.creature.isPlayer() && event.destination.location.name == "Farmer's Hut" },
-                { event, _ -> listOfNotNull(eventWithPlayer(event.creature) { MessageEvent(it, "Now I should travel to the Farmer's Hut Interior.") }) }
+                { event, _ -> event.source.isPlayer() && event.destination.location.name == "Farmer's Hut" },
+                { event, _ -> listOfNotNull(eventWithPlayer(event.source) { MessageEvent(it, "Now I should travel to the Farmer's Hut Interior.") }) }
             )
         ),
 
         StoryEvent("Tutorial", 60, "I should look for the Apple Pie Recipe.",
             ConditionalEvents(ArriveEvent::class,
-                { event, _ -> event.creature.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
-                { event, _ -> listOfNotNull(eventWithPlayer(event.creature) { MessageEvent(it, "I should use the 'look' command to see what surrounds me.") }) }
+                { event, _ -> event.source.isPlayer() && event.destination.location.name == "Farmer's Hut Interior" },
+                { event, _ -> listOfNotNull(eventWithPlayer(event.source) { MessageEvent(it, "I should use the 'look' command to see what surrounds me.") }) }
             )
         ),
 

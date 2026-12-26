@@ -1,6 +1,6 @@
 package system.alias
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class ListAliasesEvent(val source: Player) : Event
+class ListAliasesEvent(override val source: Player) : PlayerEvent

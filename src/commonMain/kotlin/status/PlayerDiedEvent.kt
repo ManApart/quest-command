@@ -1,7 +1,6 @@
 package status
 
 import core.Player
-import core.events.Event
-import core.thing.Thing
+import core.events.PlayerEvent
 
-class PlayerDiedEvent(val player: Player) : Event
+class PlayerDiedEvent(override val source: Player) : PlayerEvent

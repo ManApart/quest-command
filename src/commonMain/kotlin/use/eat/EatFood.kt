@@ -11,16 +11,16 @@ import status.statChanged.StatChangeEvent
 class EatFood : EventListener<EatFoodEvent>() {
 
     override suspend fun complete(event: EatFoodEvent) {
-        event.creature.displayToMe("You eat ${event.food.name}.")
-        event.creature.displayToOthers("${event.creature.name} eats ${event.food.name}.")
+        event.source.displayToMe("You eat ${event.food.name}.")
+        event.source.displayToOthers("${event.source.name} eats ${event.food.name}.")
         val healAmount = getHealAmount(event.food)
-        EventManager.postEvent(StatChangeEvent(event.creature, event.food.name, "Health", healAmount))
-        event.creature.currentLocation().removeThingIncludingPlayerInventory(event.creature, event.food)
+        EventManager.postEvent(StatChangeEvent(event.source, event.food.name, "Health", healAmount))
+        event.source.currentLocation().removeThingIncludingPlayerInventory(event.source, event.food)
 
         if (event.food.canConsume(event)){
             event.food.consume(event)
         }
-        event.creature.addSoundEffect("Eating", "a soft crunching sound, mixed with smacks and spurts", 2)
+        event.source.addSoundEffect("Eating", "a soft crunching sound, mixed with smacks and spurts", 2)
     }
 
     private fun getHealAmount(item: Thing): Int {
