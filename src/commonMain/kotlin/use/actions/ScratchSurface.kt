@@ -12,6 +12,6 @@ class ScratchSurface : UseListener() {
     }
 
     override suspend fun executeUseEvent(event: UseEvent) {
-        event.creature.display("The ${event.used.name} scratches ${event.usedOn.name} but does no discernible harm.")
+        event.subject.display("The ${event.used.name} scratches ${event.usedOn.name} but does no discernible harm.")
     }
 }

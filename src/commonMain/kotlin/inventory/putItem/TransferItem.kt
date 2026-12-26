@@ -13,14 +13,14 @@ import inventory.pickupItem.ItemPickedUpEvent
 class TransferItem : EventListener<TransferItemEvent>() {
 
     override suspend fun complete(event: TransferItemEvent) {
-        val isTaking = event.creature == event.destination
-        val isPlacing = event.creature == event.source
+        val isTaking = event.subject == event.destination
+        val isPlacing = event.subject == event.source
         when {
-            isPlacing && !event.destination.isWithinRangeOf(event.creature) -> event.source.display{event.creature.asSubject(it) + " " + event.creature.isAre(it) + " too far away to place in ${event.destination.name}."}
-            isTaking && !event.source.isWithinRangeOf(event.creature) -> event.source.display{event.creature.asSubject(it) + " " + event.creature.isAre(it) + " too far away to take from ${event.source.name}."}
+            isPlacing && !event.destination.isWithinRangeOf(event.subject) -> event.source.display{event.subject.asSubject(it) + " " + event.subject.isAre(it) + " too far away to place in ${event.destination.name}."}
+            isTaking && !event.source.isWithinRangeOf(event.subject) -> event.source.display{event.subject.asSubject(it) + " " + event.subject.isAre(it) + " too far away to take from ${event.source.name}."}
             !isOpen(event.source) -> event.source.displayToMe("Can't take ${event.item.name} from ${event.source.name} because it's not an open container.")
             !isOpen(event.destination) -> event.source.displayToMe("Can't place ${event.item.name} in ${event.destination.name} because it's not an open container.")
-            event.source == event.destination -> event.creature.displayToMe("${event.item.name} is already there.")
+            event.source == event.destination -> event.subject.displayToMe("${event.item.name} is already there.")
             else -> moveItemFromSourceToDest(event.source, event.item, event.destination, event.silent)
         }
     }

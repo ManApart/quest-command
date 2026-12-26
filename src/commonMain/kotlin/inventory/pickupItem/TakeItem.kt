@@ -10,10 +10,10 @@ import core.utility.isAre
 
 class TakeItem : EventListener<TakeItemEvent>() {
     override suspend fun complete(event: TakeItemEvent) {
-        if (event.creature.canReach(event.item.position)) {
-            takeItem(event.creature, event.item, event.destination, event.silent)
+        if (event.subject.canReach(event.item.position)) {
+            takeItem(event.subject, event.item, event.destination, event.silent)
         } else {
-            event.creature.display { event.creature.asSubject(it) + " " + event.creature.isAre(it) + " too far away to take ${event.item}." }
+            event.subject.display { event.subject.asSubject(it) + " " + event.subject.isAre(it) + " too far away to take ${event.item}." }
         }
     }
 

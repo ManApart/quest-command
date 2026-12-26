@@ -14,23 +14,22 @@ interface PlayerEvent: Event {
     val subject: Player
 }
 
-interface TemporalEvent : Event {
-    val creature: Thing
+interface TemporalEvent : ThingEvent {
     var timeLeft: Int
 }
 
 fun Event.getSource(): Thing? {
-    return when {
-        this is ThingEvent -> subject
-        this is PlayerEvent -> subject.thing
+    return when (this) {
+        is ThingEvent -> subject
+        is PlayerEvent -> subject.thing
         else -> null
     }
 }
 
 fun Event.getPlayerSource(): Player? {
-    return when {
-        this is ThingEvent -> GameState.getPlayer(subject)
-        this is PlayerEvent -> subject
+    return when (this) {
+        is ThingEvent -> GameState.getPlayer(subject)
+        is PlayerEvent -> subject
         else -> null
     }
 }

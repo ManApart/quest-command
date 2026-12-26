@@ -48,7 +48,7 @@ class CommonThingBehaviors : BehaviorThingResource {
 
         behavior("Climbable", InteractEvent::class) {
             events { event, _ ->
-                listOfNotNull(eventWithPlayer(event.creature) { CommandEvent(it, "climb ${event.interactionTarget.name}") })
+                listOfNotNull(eventWithPlayer(event.subject) { CommandEvent(it, "climb ${event.interactionTarget.name}") })
             }
         }
 
@@ -84,10 +84,10 @@ class CommonThingBehaviors : BehaviorThingResource {
             }
             events { event, t ->
                 val message = t.propString("harvestMessage", "You harvest ${event.usedOn} with ${event.used}.")
-                val messageToOthers = t.propString("harvestMessageForOthers", "${event.creature} harvests ${event.usedOn} with ${event.used}.")
+                val messageToOthers = t.propString("harvestMessageForOthers", "${event.subject} harvests ${event.usedOn} with ${event.used}.")
                 val spawn = t.propString("harvestItem").takeIf { it != "" }
                 listOfNotNull(
-                    MessageEvent(event.creature, message, messageToOthers, false),
+                    MessageEvent(event.subject, message, messageToOthers, false),
                     spawn?.let {
                         SpawnItemEvent(it, t.properties.values.getInt("harvestCount", 1), thingLocation = event.usedOn.location, positionParent = event.usedOn)
                     }
@@ -98,7 +98,7 @@ class CommonThingBehaviors : BehaviorThingResource {
         behavior("Tend Crop", InteractEvent::class) {
             event { event, t ->
                 val message = t.propString("tendMessage", "You tend the ${event.interactionTarget.name}.")
-                val messageToOthers = t.propString("tendMessageForOthers", "${event.creature.name} tends the ${event.interactionTarget.name}.")
+                val messageToOthers = t.propString("tendMessageForOthers", "${event.subject.name} tends the ${event.interactionTarget.name}.")
                 MessageEvent(t, message, messageToOthers, false)
             }
         }
@@ -124,11 +124,11 @@ class CommonThingBehaviors : BehaviorThingResource {
                 val hoursRested = t.properties.values.getInt("restOnUseDuration", 1)
                 listOf(
                     MessageEvent(
-                        event.creature,
+                        event.subject,
                         "You rest in the ${t.name} for $hoursRested ${hoursRested.plural("hour")}.",
-                        "${event.creature.name} rests in the ${t.name} for $hoursRested ${hoursRested.plural("hour")}."
+                        "${event.subject.name} rests in the ${t.name} for $hoursRested ${hoursRested.plural("hour")}."
                     ),
-                    RestEvent(event.creature, hoursRested)
+                    RestEvent(event.subject, hoursRested)
                 )
             }
         }
@@ -164,11 +164,11 @@ class CommonThingBehaviors : BehaviorThingResource {
                 val recipe = RecipeManager.getRecipeOrNull(t.propString("recipe"))
                 when {
                     recipe == null -> listOf()
-                    !event.creature.isPlayer() -> listOf()
+                    !event.subject.isPlayer() -> listOf()
                     else -> listOfNotNull(
-                        RemoveItemEvent(event.creature, t),
+                        RemoveItemEvent(event.subject, t),
                         RemoveScopeEvent(t),
-                        eventWithPlayer(event.creature) { DiscoverRecipeEvent(it, recipe) }
+                        eventWithPlayer(event.subject) { DiscoverRecipeEvent(it, recipe) }
                     )
                 }
             }

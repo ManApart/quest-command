@@ -10,7 +10,7 @@ import traveling.position.ThingAim
 import kotlin.math.max
 
 
-data class AttackEvent(override val creature: Thing, val sourcePart: BodyPart, val aim: ThingAim, val type: DamageType, override var timeLeft: Int = 1) : TemporalEvent
+data class AttackEvent(override val subject: Thing, val sourcePart: BodyPart, val aim: ThingAim, val type: DamageType, override var timeLeft: Int = 1) : TemporalEvent
 
 suspend fun startAttack(source: Thing, sourcePart: BodyPart, thing: ThingAim, type: DamageType, timeLeft: Int? = null): AttackEvent {
     return AttackEvent(source, sourcePart, thing, type, timeLeft ?: calcTimeLeft(source, sourcePart))

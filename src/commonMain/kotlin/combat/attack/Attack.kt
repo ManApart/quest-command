@@ -21,7 +21,7 @@ import use.UseEvent
 class Attack : EventListener<AttackEvent>() {
 
     override suspend fun complete(event: AttackEvent) {
-        val source = event.creature
+        val source = event.subject
         val thingDistance = source.position.getDistance(event.aim.thing.position)
         val weaponRange = getRange(source, event.sourcePart)
         val damageSource = event.sourcePart.getEquippedWeapon()?.name ?: event.sourcePart.name
@@ -29,28 +29,28 @@ class Attack : EventListener<AttackEvent>() {
             val offensiveDamage = getOffensiveDamage(source, event.sourcePart, event.type)
 
             when {
-                weaponRange < thingDistance -> event.creature.displayToMe("${event.aim} is too far away to be hit by $damageSource.")
+                weaponRange < thingDistance -> event.subject.displayToMe("${event.aim} is too far away to be hit by $damageSource.")
                 offensiveDamage > 0 -> processAttack(event, damageSource, offensiveDamage)
                 event.sourcePart.getEquippedWeapon() != null -> EventManager.postEvent(
                     UseEvent(
-                        event.creature,
+                        event.subject,
                         event.sourcePart.getEquippedWeapon()!!,
                         event.aim.thing
                     )
                 )
 
-                else -> event.creature.displayToMe("Nothing happens.")
+                else -> event.subject.displayToMe("Nothing happens.")
             }
         } else {
             when {
-                weaponRange < thingDistance -> event.creature.displayToMe("${event.aim} is too far away for $damageSource to be used on it.")
+                weaponRange < thingDistance -> event.subject.displayToMe("${event.aim} is too far away for $damageSource to be used on it.")
                 else -> event.aim.thing.consume(event)
             }
         }
     }
 
     private suspend fun processAttack(event: AttackEvent, damageSource: String, offensiveDamage: Int) {
-        val source = event.creature
+        val source = event.subject
         val attackedParts = getAttackedParts(source, event.sourcePart, event.aim)
         if (source != event.aim.thing) {
             source.mind.setAggroTarget(event.aim.thing)
@@ -63,7 +63,7 @@ class Attack : EventListener<AttackEvent>() {
                 "$subject ${source.isPlayer().then("miss", "misses")} $missedParts!"
             }
         } else {
-            val verb = event.creature.isPlayer().then(event.type.verbPlural, event.type.verb)
+            val verb = event.subject.isPlayer().then(event.type.verbPlural, event.type.verb)
 //            display("$subject $verb at $defenderName.")
             attackedParts.forEach { attackedPart ->
                 processAttackHit(
@@ -81,7 +81,7 @@ class Attack : EventListener<AttackEvent>() {
 
     private fun processSound(event: AttackEvent, attackedParts: List<BodyPart>) {
         val soundLevel = if (attackedParts.isEmpty()) 10 else 30
-        event.creature.addSoundEffect("Attacking", "the din of battle", soundLevel)
+        event.subject.addSoundEffect("Attacking", "the din of battle", soundLevel)
     }
 
     private fun getAttackedParts(source: Thing, sourcePart: BodyPart, target: ThingAim): List<BodyPart> {
@@ -105,10 +105,10 @@ class Attack : EventListener<AttackEvent>() {
         defender: ThingAim,
         offensiveDamage: Int
     ) {
-        event.creature.display { listener ->
-            val subject = event.creature.asSubject(listener)
+        event.subject.display { listener ->
+            val subject = event.subject.asSubject(listener)
             val defenderName = event.aim.thing.asSubject(listener)
-            val possessive = event.creature.asSubjectPossessive(listener)
+            val possessive = event.subject.asSubjectPossessive(listener)
             "$subject $verb the ${attackedPart.name} of $defenderName with $possessive $damageSource."
         }
         EventManager.postEvent(

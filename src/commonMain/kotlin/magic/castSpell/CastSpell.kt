@@ -12,24 +12,24 @@ class CastSpell : EventListener<CastSpellEvent>() {
     override suspend fun complete(event: CastSpellEvent) {
         if (canCast(event)) {
             event.spell.cast(event)
-            if (event.spell.isHostile && event.thing.thing.soul.hasStat(HEALTH) && event.thing.thing != event.creature){
-                event.creature.mind.setAggroTarget(event.thing.thing)
-                event.thing.thing.mind.setAggroTarget(event.creature)
+            if (event.spell.isHostile && event.thing.thing.soul.hasStat(HEALTH) && event.thing.thing != event.subject){
+                event.subject.mind.setAggroTarget(event.thing.thing)
+                event.thing.thing.mind.setAggroTarget(event.subject)
             }
         }
     }
 
     //TODO - what if spell is hostile and thing has health?
     private fun canCast(event: CastSpellEvent): Boolean {
-        val level = event.creature.soul.getCurrent(event.spell.statRequired)
-        val focus = event.creature.soul.getCurrent(FOCUS)
+        val level = event.subject.soul.getCurrent(event.spell.statRequired)
+        val focus = event.subject.soul.getCurrent(FOCUS)
         return when {
             level < event.spell.levelRequired && !GameState.getDebugBoolean(DebugType.LEVEL_REQ) -> {
-                event.creature.displayToMe("You are too low level to speak this word with this amount of force. ($level/$event.spell.levelRequired)")
+                event.subject.displayToMe("You are too low level to speak this word with this amount of force. ($level/$event.spell.levelRequired)")
                 false
             }
             focus < event.spell.cost && !GameState.getDebugBoolean(DebugType.STAT_CHANGES) -> {
-                event.creature.displayToMe("You do not have enough focus to speak this word with this amount of force. ($focus/${event.spell.cost})")
+                event.subject.displayToMe("You do not have enough focus to speak this word with this amount of force. ($focus/${event.spell.cost})")
                 false
             }
             else -> true
