@@ -9,11 +9,14 @@ import core.utility.lazyM
 
 object QuestManager {
     var storyEvents by lazyM { loadStoryEvents() }
-    var quests by lazyM { parseQuests(storyEvents) }
+    var quests by lazyM { loadQuests() }
 
     private fun loadStoryEvents(): List<StoryEvent> {
-        startupLog("Loading Story Events.")
-        return (DependencyInjector.getImplementation(StoryEventsCollection::class).values + ModManager.quests).map { it.copy() }
+        return emptyList()
+    }
+    private fun loadQuests(): NameSearchableList<Quest> {
+        startupLog("Loading Quests.")
+        return (DependencyInjector.getImplementation(QuestsCollection::class).values + ModManager.quests).map { it.build() }.let { NameSearchableList(it) }
     }
 
     fun createQuestInstances(source: Player, existing: List<QuestInstance>): List<QuestInstance> {
@@ -26,28 +29,6 @@ object QuestManager {
 
     fun reset() {
         storyEvents = loadStoryEvents()
-        quests = parseQuests(storyEvents)
+        quests = loadQuests()
     }
-
-    //TODO - delete / replace by quest builder
-    private fun parseQuests(events: List<StoryEvent>): NameSearchableList<Quest> {
-//        startupLog("Parsing Quests.")
-//        val quests = mutableMapOf<String, Quest>()
-//
-//        events.forEach { event ->
-//            if (!quests.containsKey(event.questName)) {
-//                quests[event.questName] = Quest(event.questName)
-//            }
-//            quests[event.questName]?.addEvent(event)
-//        }
-//
-//        quests.values.forEach {
-//            it.initialize()
-//        }
-//
-//        return NameSearchableList(quests.values.toList())
-        return NameSearchableList()
-    }
-
-
 }

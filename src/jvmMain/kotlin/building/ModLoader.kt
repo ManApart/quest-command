@@ -13,6 +13,7 @@ import core.utility.putAbsent
 import crafting.RecipeResource
 import crafting.material.MaterialResource
 import kotlinx.coroutines.runBlocking
+import quests.QuestResource
 import quests.StoryEventResource
 import status.conditions.ConditionResource
 import status.effects.EffectResource
@@ -92,7 +93,7 @@ private suspend fun loadJar(jarFile: File) {
             c.interfaces.contains(NetworkResource::class.java) -> processNetwork(c as Class<NetworkResource>)
             c.interfaces.contains(MaterialResource::class.java) -> processMaterial(c as Class<MaterialResource>)
             c.interfaces.contains(RecipeResource::class.java) -> processRecipe(c as Class<RecipeResource>)
-            c.interfaces.contains(StoryEventResource::class.java) -> processQuest(c as Class<StoryEventResource>)
+            c.interfaces.contains(QuestResource::class.java) -> processQuest(c as Class<QuestResource>)
             c.interfaces.contains(WeatherResource::class.java) -> processWeather(c as Class<WeatherResource>)
         }
     }
@@ -119,5 +120,5 @@ private fun processLocation(c: Class<LocationResource>) = ModManager.locations.a
 private fun processNetwork(c: Class<NetworkResource>) = ModManager.networks.addAll(c.getDeclaredConstructor().newInstance().values)
 private fun processMaterial(c: Class<MaterialResource>) = ModManager.materials.addAll(c.getDeclaredConstructor().newInstance().values)
 private suspend fun processRecipe(c: Class<RecipeResource>) = ModManager.recipes.addAll(c.getDeclaredConstructor().newInstance().values())
-private fun processQuest(c: Class<StoryEventResource>) = ModManager.quests.addAll(c.getDeclaredConstructor().newInstance().values)
+private fun processQuest(c: Class<QuestResource>) = ModManager.quests.addAll(c.getDeclaredConstructor().newInstance().values)
 private fun processWeather(c: Class<WeatherResource>) = ModManager.weather.addAll(c.getDeclaredConstructor().newInstance().values)

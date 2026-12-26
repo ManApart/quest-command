@@ -8,8 +8,8 @@ class QuestBuilder(val name: String) {
     }
 
     fun build(): Quest {
-        //TODO -write validator for no duplicate quest stages
-        if (events.toSet().size != events.size){
+        val stages = events.map { it.stage }
+        if (stages.toSet().size != stages.size) {
             throw IllegalStateException("Quest $name has duplicate stage definitions!")
         }
         val sortedEvents = events.sortedBy { it.stage }

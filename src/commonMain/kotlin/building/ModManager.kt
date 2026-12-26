@@ -9,6 +9,7 @@ import core.thing.Thing
 import core.thing.ThingBuilder
 import crafting.RecipeBuilder
 import crafting.material.Material
+import quests.QuestBuilder
 import quests.StoryEvent
 import status.conditions.ConditionRecipe
 import status.effects.EffectBase
@@ -34,7 +35,7 @@ object ModManager {
     val networks = mutableListOf<NetworkBuilder>()
     val locations = mutableListOf<LocationRecipeBuilder>()
     val materials = mutableListOf<Material>()
-    val quests = mutableListOf<StoryEvent>()
+    val quests = mutableListOf<QuestBuilder>()
     val recipes = mutableListOf<RecipeBuilder>()
     val weather = mutableListOf<Weather>()
 
