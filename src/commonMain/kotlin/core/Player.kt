@@ -48,7 +48,10 @@ data class Player(
         quests = QuestManager.createQuestInstances(this, existing)
     }
 
-    fun getRawQuests() = quests
+    fun getRawQuests() :List<QuestInstance> {
+        if (quests.isEmpty()) initQuests()
+        return quests
+    }
 
     fun getQuests(includeComplete: Boolean = false): List<QuestInstance> {
         if (quests.isEmpty()) {

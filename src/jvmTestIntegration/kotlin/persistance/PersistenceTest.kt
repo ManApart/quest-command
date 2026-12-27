@@ -40,7 +40,6 @@ class PersistenceTest {
     fun reset() {
         runBlocking {
             EventManager.clear()
-            EventManager.reset()
             GameManager.newGame(playerName = "Saved Player", testing = true)
             EventManager.processEvents()
             File("./savesTest/").listFiles()?.forEach { it.deleteRecursively() }

@@ -11,7 +11,7 @@ class ViewQuestList : EventListener<ViewQuestListEvent>() {
         val quests = event.subject.getQuests(!event.justActive)
 
         val message = quests.joinToString("\n") {
-            "${it.recipe.name}\n\t${it.getLatestJournalEntry()}"
+            "${it.name}\n\t${it.getLatestJournalEntry()}"
         }
 
         displayQuestMessage(event.subject, message, event)

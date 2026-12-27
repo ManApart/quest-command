@@ -35,13 +35,14 @@ class QuestInstance(val player: Player, override val name: String, val recipe: Q
 
     suspend fun executeEvent(event: StoryEvent, triggeringEvent: Event) {
         journalEntries.add(event.journal)
-        event.execute(triggeringEvent, this)
         completedStages.add(event.stage)
+        stage = event.stage
 
         if (!complete) {
             active = true
         }
 
+        event.execute(triggeringEvent, this)
         EventManager.postEvent(QuestStageUpdatedEvent(this, stage))
         calculateListenedForEvents()
         if (event.completesQuest || listenedForEvents.isEmpty()) {

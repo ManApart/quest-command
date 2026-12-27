@@ -49,9 +49,8 @@ class StoryEventTest {
         assertTrue(event.canBeListenedFor(15, setOf()))
     }
 
-    private fun createEvent(previousStage: Int, availableBefore: Int = -1, availableAfter: Int = -1, repeatable: Boolean = false): StoryEvent {
+    private fun createEvent(previousStage: Int, availableBefore: Int = previousStage, availableAfter: Int = previousStage, repeatable: Boolean = false): StoryEvent {
         val event = StoryEvent("quest", 100, "journal", ConditionalEvents(InteractEvent::class), repeatable, availableAfter, availableBefore)
-        event.setDefaultAvailability(previousStage)
         return event
     }
 }
