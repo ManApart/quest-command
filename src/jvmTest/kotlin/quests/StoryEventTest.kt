@@ -34,7 +34,7 @@ class StoryEventTest {
     @Test
     fun canBeListenedForCompletedRepeatable() {
         val event = createEvent(5, repeatable = true)
-        assertTrue(event.canBeListenedFor(event.stage, setOf(event.stage)))
+        assertTrue(event.canBeListenedFor(5, setOf(event.stage)))
     }
 
     @Test

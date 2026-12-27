@@ -8,12 +8,7 @@ import core.utility.NameSearchableList
 import core.utility.lazyM
 
 object QuestManager {
-    var storyEvents by lazyM { loadStoryEvents() }
     var quests by lazyM { loadQuests() }
-
-    private fun loadStoryEvents(): List<StoryEvent> {
-        return emptyList()
-    }
 
     private fun loadQuests(): NameSearchableList<Quest> {
         startupLog("Loading Quests.")
@@ -30,7 +25,6 @@ object QuestManager {
     }
 
     fun reset() {
-        storyEvents = loadStoryEvents()
         quests = loadQuests()
     }
 }

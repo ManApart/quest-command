@@ -30,8 +30,6 @@ import magic.spellCommands.SpellCommandsCollection
 import magic.spellCommands.SpellCommandsGenerated
 import quests.QuestsCollection
 import quests.QuestsGenerated
-import quests.StoryEventsCollection
-import quests.StoryEventsGenerated
 import status.conditions.ConditionsCollection
 import status.conditions.ConditionsGenerated
 import status.effects.EffectsCollection
@@ -97,7 +95,6 @@ object DependencyInjector {
             NetworksCollection::class to NetworksGenerated(),
             QuestsCollection::class to QuestsGenerated(),
             RecipesCollection::class to RecipesGenerated(),
-            StoryEventsCollection::class to StoryEventsGenerated(),
             ResourceHelper::class to KotlinResourceHelper(),
             SpellCommandsCollection::class to SpellCommandsGenerated(),
             WeathersCollection::class to WeathersGenerated(),

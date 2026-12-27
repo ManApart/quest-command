@@ -46,8 +46,8 @@ import kotlinx.coroutines.runBlocking
 import magic.spellCommands.SpellCommandsCollection
 import magic.spellCommands.SpellCommandsMock
 import quests.QuestManager
-import quests.StoryEventsCollection
-import quests.StoryEventsMock
+import quests.QuestsCollection
+import quests.QuestsMock
 import status.Soul
 import status.conditions.ConditionManager
 import status.conditions.ConditionsCollection
@@ -172,7 +172,7 @@ fun createMockedGame() {
         DependencyInjector.setImplementation(RecipesCollection::class, RecipesMock())
         RecipeManager.reset()
 
-        DependencyInjector.setImplementation(StoryEventsCollection::class, StoryEventsMock())
+        DependencyInjector.setImplementation(QuestsCollection::class, QuestsMock())
         QuestManager.reset()
 
         DependencyInjector.setImplementation(SpellCommandsCollection::class, SpellCommandsMock())
