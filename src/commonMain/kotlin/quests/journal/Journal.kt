@@ -13,6 +13,24 @@ data class Journal(
     fun getTopics() = topics.toMap()
     fun getQuestEntries() = questEntries.toMap()
 
+    fun listTags() : Set<String>{
+        return (topics.values.flatMap { it.tags } + questEntries.values.flatMap { stage -> stage.flatMap { it.tags } }).toSet()
+    }
+
+    fun getEntry(topic: String) = topics[topic]
+
+    fun getEntry(quest: String, stage: Int): QuestEntry? {
+        return questEntries[quest]?.get(stage)
+    }
+
+    fun getEntriesByTag(tag: String): List<JournalEntry>{
+        return topics.values.filter { it.tags.contains(tag.lowercase()) }
+    }
+
+    fun getQuestEntriesByTag(tag: String): List<QuestEntry>{
+        return questEntries.values.flatMap { stages -> stages.filter { it.tags.contains(tag.lowercase()) }}
+    }
+
     fun addQuestEntry(questName: String, stage: Int, content: String, tags: List<String> = emptyList()) {
         questEntries.putAbsent(questName, mutableListOf())
         questEntries[questName]?.add(QuestEntry(questName, stage, content, tags))
