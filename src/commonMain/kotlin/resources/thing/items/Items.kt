@@ -6,6 +6,7 @@ import core.thing.things
 import crafting.material.MaterialStrings.BRONZE
 import crafting.material.MaterialStrings.CLOTH
 import crafting.material.MaterialStrings.DIRT
+import crafting.material.MaterialStrings.EMERALD
 import crafting.material.MaterialStrings.IRON
 import crafting.material.MaterialStrings.LEATHER
 import crafting.material.MaterialStrings.WOOD
@@ -117,7 +118,7 @@ class Items : ItemResource {
         }
 
         thing("Gem") {
-            body { mat("Emerald") }
+            body { mat(EMERALD) }
             description("A shining gemstone.")
             props {
                 tag("Gem", SMALL)
