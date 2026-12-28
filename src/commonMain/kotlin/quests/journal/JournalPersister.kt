@@ -29,13 +29,13 @@ data class JournalP(
     val questEntries: Map<QuestName, Map<Stage, JournalEntryP>>
 ) {
     constructor(b: Journal) : this(
-        b.topics.mapValues { (_, entry) -> JournalEntryP(entry) },
-        b.questEntries.mapValues { (_, entries) -> entries.toJournalP() }
+        b.getTopics().mapValues { (_, entry) -> JournalEntryP(entry) },
+        b.getQuestEntries().mapValues { (_, entries) -> entries.toJournalP() }
     )
 
     fun parsed(): Journal {
         val topicsLoaded = topics.mapValues { (t, entry) -> JournalEntry(t, entry.content, entry.tags) }
-        val entries = questEntries.mapValues { (quest, stages) -> stages.map { (stage, entry) -> QuestEntry(quest, stage, entry.content, entry.tags) } }
+        val entries = questEntries.mapValues { (quest, stages) -> stages.map { (stage, entry) -> QuestEntry(quest, stage, entry.content, entry.tags) }.toMutableList() }
 
         return Journal(topicsLoaded.toMutableMap(), entries.toMutableMap())
     }

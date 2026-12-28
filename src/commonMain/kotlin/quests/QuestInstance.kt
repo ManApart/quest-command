@@ -10,8 +10,6 @@ class QuestInstance(val player: Player, override val name: String, val recipe: Q
     var active = false
     val completedStages: MutableSet<Int> = mutableSetOf()
     private val listenedForEvents = mutableListOf<QuestStage>()
-    private val journalEntries = mutableListOf<String>()
-
 
     fun calculateListenedForEvents() {
         listenedForEvents.clear()
@@ -34,7 +32,7 @@ class QuestInstance(val player: Player, override val name: String, val recipe: Q
     }
 
     suspend fun executeEvent(event: QuestStage, triggeringEvent: Event) {
-        journalEntries.add(event.journal)
+        player.journal.addQuestEntry(name, event.id, event.journal)
         completedStages.add(event.id)
         stage = event.id
 
@@ -50,15 +48,11 @@ class QuestInstance(val player: Player, override val name: String, val recipe: Q
         }
     }
 
-    fun addAllEntries(journalEntries: List<String>) {
-        this.journalEntries.addAll(journalEntries)
-    }
-
-    fun getAllJournalEntries(): List<String> {
-        return journalEntries.toList()
+    fun getAllJournalEntries(): List<String>{
+        return player.journal.getQuestEntries()[name]?.map { it.content } ?: emptyList()
     }
 
     fun getLatestJournalEntry(): String {
-        return journalEntries.last()
+        return player.journal.getQuestEntries()[name]?.maxByOrNull { it.stage }?.content ?: ""
     }
 }
