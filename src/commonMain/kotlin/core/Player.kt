@@ -11,9 +11,8 @@ import traveling.location.Route
 data class Player(
     val name: String,
     val thing: Thing,
+    val journal: Journal = Journal(),
 ) {
-    //TODO - persist and load
-    val journal: Journal = Journal()
     var compassRoute: Route? = null
     private var quests: List<QuestInstance> = emptyList()
 

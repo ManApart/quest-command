@@ -151,7 +151,8 @@ actual suspend fun loadCharacter(gameName: String, saveName: String, playerName:
     val path = cleanPathToFile(".json", getSaveFolder(), gameName, saveName)
     val json: PlayerP = loadFromPath(path)!!
     val inventory = inventory.load(clean(path.removeSuffix(".json"), "inventory"))
-    return json.parsed(playerName, path, null, inventory)
+    val journal = quests.journal.load(clean(path.removeSuffix(".json"), "journal"))
+    return json.parsed(playerName, path, null, inventory, journal)
 }
 
 actual suspend fun getGamesMetaData(): Properties {

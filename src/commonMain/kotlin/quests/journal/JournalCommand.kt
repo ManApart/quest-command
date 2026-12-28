@@ -15,7 +15,7 @@ j quest all - view all
 j quest <quest> - view entries
 j quest <quest> <stage> - view entries for stage
 j topic - view entry tags
-j topic <topic> - view entries with this tag
+j topic <topic> - view entries with this tag (include quest stage entries
 j entry <entry> - view a specific entry
 
  */

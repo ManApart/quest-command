@@ -5,6 +5,8 @@ import inventory.Inventory
 import inventory.persist
 import kotlinx.serialization.encodeToString
 import quests.QuestInstance
+import quests.journal.Journal
+import quests.journal.persist
 import quests.load
 import quests.persist
 import system.mapper
@@ -22,6 +24,7 @@ suspend fun persist(dataObject: Player, path: String) {
     writeSave(path, saveName, data)
     persist(dataObject.inventory, clean(prefix, "inventory"))
     core.body.persist(dataObject.thing.body, prefix)
+    persist(dataObject.journal, path)
     persist(dataObject.getRawQuests(), prefix)
 }
 
@@ -31,7 +34,8 @@ data class PlayerP(
 ) {
     constructor(b: Player) : this(ThingP(b.thing))
 
-    suspend fun parsed(playerName: String, path: String, parentLocation: Network? = null, inventory: Inventory): Player {
-        return Player(playerName, thing.parsed(path, parentLocation, inventory))
+    //TODO - load quests
+    suspend fun parsed(playerName: String, path: String, parentLocation: Network? = null, inventory: Inventory, journal: Journal): Player {
+        return Player(playerName, thing.parsed(path, parentLocation, inventory), journal)
     }
 }
