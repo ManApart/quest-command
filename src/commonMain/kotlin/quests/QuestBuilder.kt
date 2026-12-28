@@ -2,6 +2,15 @@ package quests
 
 class QuestBuilder(val name: String) {
     private val events = mutableListOf<StoryEventBuilder>()
+    private var anySubject = false
+
+    /**
+    Sets the default for stages to be any subject instead of each stage being subject specific to the quest's owning player.
+    This changes the default. Individual stages can still be changed.
+     */
+    fun anySubject() {
+        anySubject = true
+    }
 
     fun stage(stage: Int, initializer: StoryEventBuilder.() -> Unit) {
         events.add(StoryEventBuilder(stage).apply(initializer))
@@ -17,7 +26,7 @@ class QuestBuilder(val name: String) {
         return Quest(name, sortedEvents.map {
             val previous = stage
             stage = it.stage
-            it.build(name, previous)
+            it.build(name, previous, anySubject)
         }.associateBy { it.stage })
     }
 }

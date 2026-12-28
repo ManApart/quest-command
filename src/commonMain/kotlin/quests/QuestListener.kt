@@ -19,14 +19,16 @@ class QuestListener : EventListener<Event>() {
         val clazz = event::class
         if (listeners.containsKey(clazz)) {
             val subject = event.getPlayerSubject()
-            val quests = listeners[clazz]?.toList()?.let { qs -> if (subject == null) qs else qs.filter { it.player == subject } }
-            quests?.forEach { quest ->
+            listeners[clazz]?.toList()?.forEach { quest ->
                 val storyEvent = quest.getMatchingEvent(event)
                 if (storyEvent != null) {
-                    removeListeners(quest)
-                    quest.executeEvent(storyEvent, event)
-                    if (!quest.complete) {
-                        addListeners(quest)
+                    val questMatchesSubject = subject == null || quest.player == subject
+                    if (questMatchesSubject || storyEvent.matchesAnySubject) {
+                        removeListeners(quest)
+                        quest.executeEvent(storyEvent, event)
+                        if (!quest.complete) {
+                            addListeners(quest)
+                        }
                     }
                 }
             }

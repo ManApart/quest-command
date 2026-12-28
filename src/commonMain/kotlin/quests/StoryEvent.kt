@@ -11,7 +11,8 @@ data class StoryEvent(
     private val repeatable: Boolean = false,
     private val availableAfter: Int = -1,
     private val availableBefore: Int = -1,
-    val completesQuest: Boolean = false
+    val completesQuest: Boolean = false,
+    val matchesAnySubject: Boolean = false,
 ) {
 
     suspend fun matches(event: Event, quest: QuestInstance): Boolean {
