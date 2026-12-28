@@ -2,9 +2,9 @@ package quests
 
 import core.events.Event
 
-data class StoryEvent(
+data class QuestStage(
     val questName: String,
-    val stage: Int,
+    val id: Int,
     //TODO - make this a function that takes the quest instance
     val journal: String,
     val triggeredEvent: ConditionalEvents<*, QuestInstance>,
@@ -27,7 +27,7 @@ data class StoryEvent(
         if (triggeringEvent::class == triggeredEvent.triggerEvent) {
             triggeredEvent.execute(triggeringEvent, quest)
         } else {
-            println("${questName}'s event at stage $stage matched but had the wrong event type (${triggeringEvent::class.simpleName}. This should not happen!")
+            println("${questName}'s event at stage $id matched but had the wrong event type (${triggeringEvent::class.simpleName}. This should not happen!")
         }
     }
 }

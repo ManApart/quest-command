@@ -9,18 +9,18 @@ class QuestInstance(val player: Player, override val name: String, val recipe: Q
     var complete = false
     var active = false
     val completedStages: MutableSet<Int> = mutableSetOf()
-    private val listenedForEvents = mutableListOf<StoryEvent>()
+    private val listenedForEvents = mutableListOf<QuestStage>()
     private val journalEntries = mutableListOf<String>()
 
 
     fun calculateListenedForEvents() {
         listenedForEvents.clear()
-        listenedForEvents.addAll(recipe.eventsToListenFor(stage, completedStages))
+        listenedForEvents.addAll(recipe.stagesToListenFor(stage, completedStages))
     }
 
     fun getListenedForEvents() = listenedForEvents.toList()
 
-    suspend fun getMatchingEvent(event: Event): StoryEvent? {
+    suspend fun getMatchingEvent(event: Event): QuestStage? {
         return listenedForEvents.firstOrNull { it.matches(event, this) }
     }
 
@@ -33,10 +33,10 @@ class QuestInstance(val player: Player, override val name: String, val recipe: Q
         return stage != 0 || active || complete
     }
 
-    suspend fun executeEvent(event: StoryEvent, triggeringEvent: Event) {
+    suspend fun executeEvent(event: QuestStage, triggeringEvent: Event) {
         journalEntries.add(event.journal)
-        completedStages.add(event.stage)
-        stage = event.stage
+        completedStages.add(event.id)
+        stage = event.id
 
         if (!complete) {
             active = true

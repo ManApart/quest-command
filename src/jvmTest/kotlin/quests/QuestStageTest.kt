@@ -5,7 +5,7 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class StoryEventTest {
+class QuestStageTest {
 
     @Test
     fun canBeListenedForExactStage() {
@@ -28,13 +28,13 @@ class StoryEventTest {
     @Test
     fun canNotBeListenedForCompleted() {
         val event = createEvent(5)
-        assertFalse(event.canBeListenedFor(event.stage, setOf(event.stage)))
+        assertFalse(event.canBeListenedFor(event.id, setOf(event.id)))
     }
 
     @Test
     fun canBeListenedForCompletedRepeatable() {
         val event = createEvent(5, repeatable = true)
-        assertTrue(event.canBeListenedFor(5, setOf(event.stage)))
+        assertTrue(event.canBeListenedFor(5, setOf(event.id)))
     }
 
     @Test
@@ -49,8 +49,8 @@ class StoryEventTest {
         assertTrue(event.canBeListenedFor(15, setOf()))
     }
 
-    private fun createEvent(previousStage: Int, availableBefore: Int = previousStage, availableAfter: Int = previousStage, repeatable: Boolean = false): StoryEvent {
-        val event = StoryEvent("quest", 100, "journal", ConditionalEvents(InteractEvent::class), repeatable, availableAfter, availableBefore)
+    private fun createEvent(previousStage: Int, availableBefore: Int = previousStage, availableAfter: Int = previousStage, repeatable: Boolean = false): QuestStage {
+        val event = QuestStage("quest", 100, "journal", ConditionalEvents(InteractEvent::class), repeatable, availableAfter, availableBefore)
         return event
     }
 }

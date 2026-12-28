@@ -3,7 +3,7 @@ package quests
 import core.events.Event
 import kotlin.reflect.KClass
 
-class StoryEventBuilder(val stage: Int) {
+class QuestStageBuilder(val id: Int) {
     private var journal = ""
     private var completesQuest = false
     private var repeatable = false
@@ -12,12 +12,12 @@ class StoryEventBuilder(val stage: Int) {
     private var availableAfter: Int? = null
     private var anySubject: Boolean? = null
 
-    fun build(questName: String, previousStage: Int, anySubjectDefault: Boolean = false): StoryEvent {
+    fun build(questName: String, previousStage: Int, anySubjectDefault: Boolean = false): QuestStage {
         val before = availableBefore ?: previousStage
         val after = availableAfter ?: previousStage
-        val trigger = triggerBuilder?.build() ?: throw IllegalArgumentException("$questName must have a trigger for stage $stage.")
+        val trigger = triggerBuilder?.build() ?: throw IllegalArgumentException("$questName must have a trigger for stage $id.")
 
-        return StoryEvent(questName, stage, journal, trigger, repeatable, before, after, completesQuest, anySubject ?: anySubjectDefault)
+        return QuestStage(questName, id, journal, trigger, repeatable, before, after, completesQuest, anySubject ?: anySubjectDefault)
     }
 
     fun <E : Event> trigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder<E, QuestInstance>.() -> Unit) {

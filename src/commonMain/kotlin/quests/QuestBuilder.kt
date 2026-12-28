@@ -1,7 +1,7 @@
 package quests
 
 class QuestBuilder(val name: String) {
-    private val events = mutableListOf<StoryEventBuilder>()
+    private val stages = mutableListOf<QuestStageBuilder>()
     private var anySubject = false
 
     /**
@@ -12,22 +12,22 @@ class QuestBuilder(val name: String) {
         anySubject = true
     }
 
-    fun stage(stage: Int, initializer: StoryEventBuilder.() -> Unit) {
-        events.add(StoryEventBuilder(stage).apply(initializer))
+    fun stage(stage: Int, initializer: QuestStageBuilder.() -> Unit) {
+        stages.add(QuestStageBuilder(stage).apply(initializer))
     }
 
     fun build(): Quest {
-        val stages = events.map { it.stage }
-        if (stages.toSet().size != stages.size) {
+        val stageIds = stages.map { it.id }
+        if (stageIds.toSet().size != stageIds.size) {
             throw IllegalStateException("Quest $name has duplicate stage definitions!")
         }
-        val sortedEvents = events.sortedBy { it.stage }
+        val sortedEvents = stages.sortedBy { it.id }
         var stage = 0
         return Quest(name, sortedEvents.map {
             val previous = stage
-            stage = it.stage
+            stage = it.id
             it.build(name, previous, anySubject)
-        }.associateBy { it.stage })
+        }.associateBy { it.id })
     }
 }
 

@@ -15,21 +15,21 @@ class QuestTest {
     @Test
     fun lowestStageIfNoCurrentActiveStage() {
         val quest = createQuest()
-        assertEquals(1, quest.getListenedForEvents().first().stage)
+        assertEquals(1, quest.getListenedForEvents().first().id)
     }
 
     @Test
     fun activeQuestIsLowestStageAfterCurrentStage() {
         val currentStage = 2
         val quest = createQuest(5, currentStage)
-        assertEquals(currentStage + 1, quest.getListenedForEvents().first().stage)
+        assertEquals(currentStage + 1, quest.getListenedForEvents().first().id)
     }
 
     @Test
     fun highestStageReturnedIfStageIsLastStage() {
         val currentStage = 4
         val quest = createQuest(5, currentStage)
-        assertEquals(5, quest.getListenedForEvents().first().stage)
+        assertEquals(5, quest.getListenedForEvents().first().id)
     }
 
     @Test

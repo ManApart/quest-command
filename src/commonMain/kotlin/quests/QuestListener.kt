@@ -20,12 +20,12 @@ class QuestListener : EventListener<Event>() {
         if (listeners.containsKey(clazz)) {
             val subject = event.getPlayerSubject()
             listeners[clazz]?.toList()?.forEach { quest ->
-                val storyEvent = quest.getMatchingEvent(event)
-                if (storyEvent != null) {
+                val stage = quest.getMatchingEvent(event)
+                if (stage != null) {
                     val questMatchesSubject = subject == null || quest.player == subject
-                    if (questMatchesSubject || storyEvent.matchesAnySubject) {
+                    if (questMatchesSubject || stage.matchesAnySubject) {
                         removeListeners(quest)
-                        quest.executeEvent(storyEvent, event)
+                        quest.executeEvent(stage, event)
                         if (!quest.complete) {
                             addListeners(quest)
                         }

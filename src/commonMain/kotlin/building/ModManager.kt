@@ -10,7 +10,6 @@ import core.thing.ThingBuilder
 import crafting.RecipeBuilder
 import crafting.material.Material
 import quests.QuestBuilder
-import quests.StoryEvent
 import status.conditions.ConditionRecipe
 import status.effects.EffectBase
 import system.help.HelpTopicBuilder

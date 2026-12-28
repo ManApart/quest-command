@@ -2,9 +2,9 @@ package quests
 
 import core.utility.Named
 
-class Quest(override val name: String, val storyEvents: Map<Int, StoryEvent>) : Named {
+class Quest(override val name: String, val questStages: Map<Int, QuestStage>) : Named {
 
-    fun eventsToListenFor(atStage: Int, completed: Set<Int>): List<StoryEvent> {
-        return storyEvents.values.filter { it.canBeListenedFor(atStage, completed) }
+    fun stagesToListenFor(atStage: Int, completed: Set<Int>): List<QuestStage> {
+        return questStages.values.filter { it.canBeListenedFor(atStage, completed) }
     }
 }
