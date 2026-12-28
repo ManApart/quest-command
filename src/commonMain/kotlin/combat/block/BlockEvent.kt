@@ -8,10 +8,10 @@ import kotlin.math.max
 
 
 class BlockEvent(
-    override val creature: Thing,
+    override val subject: Thing,
     val partThatWillShield: BodyPart,
     val partsThatWillBeShielded: List<BodyPart>,
-    override var timeLeft: Int = if (creature.isPlayer()) 1 else 0
+    override var timeLeft: Int = if (subject.isPlayer()) 1 else 0
 ) : TemporalEvent
 
 suspend fun startBlockEvent(source: Thing, partThatWillShield: BodyPart, partsThatWillBeShielded: List<BodyPart>, timeLeft: Int? = null): BlockEvent {

@@ -2,49 +2,29 @@ package quests
 
 import building.ModManager
 import core.DependencyInjector
+import core.Player
 import core.startupLog
 import core.utility.NameSearchableList
 import core.utility.lazyM
 
 object QuestManager {
-    var storyEvents by lazyM { loadStoryEvents() }
-    var quests by lazyM { parseQuests(storyEvents) }
+    var quests by lazyM { loadQuests() }
 
-    private fun loadStoryEvents(): List<StoryEvent> {
-        startupLog("Loading Story Events.")
-        return (DependencyInjector.getImplementation(StoryEventsCollection::class).values + ModManager.quests).map { it.copy() }
+    private fun loadQuests(): NameSearchableList<Quest> {
+        startupLog("Loading Quests.")
+        return (DependencyInjector.getImplementation(QuestsCollection::class).values + ModManager.quests).map { it.build() }.let { NameSearchableList(it) }
     }
 
-    fun getActiveQuests(): NameSearchableList<Quest> {
-        return NameSearchableList(quests.filter { it.active })
-    }
+    fun createQuestInstances(source: Player, existing: List<QuestInstance>): List<QuestInstance> {
+        val questMap = quests.map { (QuestInstance(source, it.name, it)) }.associateBy { it.recipe.name }.toMutableMap()
 
-    fun getAllPlayerQuests(): NameSearchableList<Quest> {
-        return NameSearchableList(quests.filter { it.active || it.complete })
+        existing.forEach { q -> questMap[q.recipe.name] = q }
+        questMap.values.forEach { it.calculateListenedForEvents() }
+
+        return questMap.values.toList()
     }
 
     fun reset() {
-        storyEvents = loadStoryEvents()
-        quests = parseQuests(storyEvents)
+        quests = loadQuests()
     }
-
-    private fun parseQuests(events: List<StoryEvent>): NameSearchableList<Quest> {
-        startupLog("Parsing Quests.")
-        val quests = mutableMapOf<String, Quest>()
-
-        events.forEach { event ->
-            if (!quests.containsKey(event.questName)) {
-                quests[event.questName] = Quest(event.questName)
-            }
-            quests[event.questName]?.addEvent(event)
-        }
-
-        quests.values.forEach {
-            it.initialize()
-        }
-
-        return NameSearchableList(quests.values.toList())
-    }
-
-
 }

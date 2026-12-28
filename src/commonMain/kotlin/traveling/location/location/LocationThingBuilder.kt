@@ -1,6 +1,8 @@
 package traveling.location.location
 
 import core.ai.knowledge.Subject
+import core.properties.Properties
+import core.properties.PropsBuilder
 import core.thing.Thing
 import core.utility.ParamBuilder
 import core.utility.ParamBuilderI
@@ -8,20 +10,28 @@ import traveling.position.*
 
 class LocationThingBuilder(
     private val name: String
-) : VectorParent by VectorParentI(), ParamBuilder by ParamBuilderI() {
+) : VectorParent by VectorParentI() {
     private var location: String? = null
     var relativeReference: String? = null
     var relative: Relative? = null
     var relativePosition: Vector? = null
     private var transformations = mutableListOf<(Thing) -> Unit>()
+    private var propsBuilder = PropsBuilder()
 
     fun build(): LocationThing {
-        val params = paramsBuilder.build()
-        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector, params) { thing -> transformations.forEach { it(thing) } }
+        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector, propsBuilder.build()) { thing -> transformations.forEach { it(thing) } }
     }
 
     fun location(location: String) {
         this.location = location
+    }
+
+    fun props(initializer: PropsBuilder.() -> Unit) {
+        propsBuilder.apply(initializer)
+    }
+
+    fun props(properties: Properties) {
+        propsBuilder.props(properties)
     }
 
     fun on(reference: String, x: Int = 0, y: Int = 0) = on(reference, Vector(x, y, 0))
@@ -68,7 +78,6 @@ class LocationThingBuilder(
         transformations.add { it.mind.learn(Subject(null, location, network), "MyWorkplace") }
     }
 
-    fun param(values: Map<String, Any>) = this.paramsBuilder.entry(values.toList())
 
 }
 
@@ -88,7 +97,7 @@ fun LocationThing.unBuild(): LocationThingBuilder {
         } else {
             vector(vector)
         }
-        param(params)
+        props(properties)
         transform(transform)
     }
 }

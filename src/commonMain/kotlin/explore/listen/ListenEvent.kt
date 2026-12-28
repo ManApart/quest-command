@@ -1,6 +1,6 @@
 package explore.listen
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-class ListenEvent(val source: Thing) : Event
+class ListenEvent(override val subject: Thing) : ThingEvent

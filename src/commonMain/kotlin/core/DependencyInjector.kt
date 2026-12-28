@@ -2,8 +2,10 @@ package core
 
 import conversation.dsl.DialoguesCollection
 import conversation.dsl.DialoguesGenerated
-import core.ai.behavior.BehaviorsCollection
-import core.ai.behavior.BehaviorsGenerated
+import core.ai.behavior.BehaviorMaterialsCollection
+import core.ai.behavior.BehaviorMaterialsGenerated
+import core.ai.behavior.BehaviorThingsCollection
+import core.ai.behavior.BehaviorThingsGenerated
 import core.ai.packages.AIPackageTemplatesCollection
 import core.ai.packages.AIPackageTemplatesGenerated
 import core.body.BodysCollection
@@ -26,8 +28,8 @@ import crafting.material.MaterialsCollection
 import crafting.material.MaterialsGenerated
 import magic.spellCommands.SpellCommandsCollection
 import magic.spellCommands.SpellCommandsGenerated
-import quests.StoryEventsCollection
-import quests.StoryEventsGenerated
+import quests.QuestsCollection
+import quests.QuestsGenerated
 import status.conditions.ConditionsCollection
 import status.conditions.ConditionsGenerated
 import status.effects.EffectsCollection
@@ -77,7 +79,8 @@ object DependencyInjector {
         return mapOf(
             ActivatorsCollection::class to ActivatorsGenerated(),
             AIPackageTemplatesCollection::class to AIPackageTemplatesGenerated(),
-            BehaviorsCollection::class to BehaviorsGenerated(),
+            BehaviorThingsCollection::class to BehaviorThingsGenerated(),
+            BehaviorMaterialsCollection::class to BehaviorMaterialsGenerated(),
             BodysCollection::class to BodysGenerated(),
             CreaturesCollection::class to CreaturesGenerated(),
             ConditionsCollection::class to ConditionsGenerated(),
@@ -90,10 +93,10 @@ object DependencyInjector {
             LocationsCollection::class to LocationsGenerated(),
             MaterialsCollection::class to MaterialsGenerated(),
             NetworksCollection::class to NetworksGenerated(),
+            QuestsCollection::class to QuestsGenerated(),
             RecipesCollection::class to RecipesGenerated(),
             ResourceHelper::class to KotlinResourceHelper(),
             SpellCommandsCollection::class to SpellCommandsGenerated(),
-            StoryEventsCollection::class to StoryEventsGenerated(),
             WeathersCollection::class to WeathersGenerated(),
         )
     }

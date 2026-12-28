@@ -1,6 +1,5 @@
 package core.thing
 
-import core.ai.behavior.BehaviorRecipe
 import core.ai.knowledge.MindP
 import core.properties.PropertiesP
 import inventory.Inventory
@@ -38,7 +37,7 @@ data class ThingP(
     val name: String,
     val mind: MindP = MindP(),
     val bodyName: String,
-    val behaviorRecipes: List<BehaviorRecipe> = emptyList(),
+    val behaviorRecipes: List<String> = emptyList(),
     val description: String,
     val networkName: String,
     val locationName: String,
@@ -50,7 +49,7 @@ data class ThingP(
         b.name,
         MindP(b.mind),
         b.body.name,
-        b.behaviors.map { BehaviorRecipe(it.name, it.params) },
+        b.behaviors.map { it.name },
         b.description,
         b.location.network.name,
         b.location.name,

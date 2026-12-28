@@ -61,3 +61,5 @@ fun <T> List<T>.joinToStringWithDifferentLast(lastDelimiter: String, transform: 
 fun String.highlightCurrent(current: String): String {
     return if (lowercase() == current.lowercase()) "*$this" else this
 }
+
+fun Int.plural(base: String) = if (this > 1) "${base}s" else base

@@ -1,7 +1,7 @@
 package inventory
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 import core.thing.Thing
 
-data class ViewInventoryEvent(val source: Player, val target: Thing) : Event
+data class ViewInventoryEvent(override val subject: Player, val target: Thing) : PlayerEvent

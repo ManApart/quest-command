@@ -6,7 +6,7 @@ import status.stat.AttributeStrings.AGILITY
 import traveling.position.Vector
 import kotlin.math.max
 
-data class MoveEvent(override val creature: Thing, val sourcePosition: Vector = creature.position, val destination: Vector, val staminaScalar: Float = 1f, val silent: Boolean = false, override var timeLeft: Int = 1) : TemporalEvent
+data class MoveEvent(override val subject: Thing, val sourcePosition: Vector = subject.position, val destination: Vector, val staminaScalar: Float = 1f, val silent: Boolean = false, override var timeLeft: Int = 1) : TemporalEvent
 
 suspend fun startMoveEvent(
     source: Thing,

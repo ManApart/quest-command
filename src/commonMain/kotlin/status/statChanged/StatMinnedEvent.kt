@@ -1,6 +1,6 @@
 package status.statChanged
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-data class StatMinnedEvent(val thing: Thing, val stat: String) : Event
+data class StatMinnedEvent(override val subject: Thing, val stat: String) : ThingEvent

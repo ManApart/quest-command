@@ -14,11 +14,11 @@ class ViewHelp : EventListener<ViewHelpEvent>() {
 
     override suspend fun complete(event: ViewHelpEvent) {
         when {
-            event.commandManual != null -> printManual(event.source, event.commandManual)
-            event.commandGroups && event.args.isEmpty() -> printCommandGroupsSummary(event.source)
-            event.commandGroups && event.args.isNotEmpty() && event.args[0] == "all" -> printCommandGroupsDetail(event.source)
-            event.commandGroups && event.args.isNotEmpty() -> printCommandGroup(event.source, event.args)
-            else -> event.source.displayToMe(description)
+            event.commandManual != null -> printManual(event.subject, event.commandManual)
+            event.commandGroups && event.args.isEmpty() -> printCommandGroupsSummary(event.subject)
+            event.commandGroups && event.args.isNotEmpty() && event.args[0] == "all" -> printCommandGroupsDetail(event.subject)
+            event.commandGroups && event.args.isNotEmpty() -> printCommandGroup(event.subject, event.args)
+            else -> event.subject.displayToMe(description)
         }
     }
 

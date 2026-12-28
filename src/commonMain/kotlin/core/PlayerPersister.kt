@@ -4,6 +4,9 @@ import core.thing.ThingP
 import inventory.Inventory
 import inventory.persist
 import kotlinx.serialization.encodeToString
+import quests.QuestInstance
+import quests.load
+import quests.persist
 import system.mapper
 import system.persistance.clean
 import system.persistance.cleanPathToFile
@@ -19,6 +22,7 @@ suspend fun persist(dataObject: Player, path: String) {
     writeSave(path, saveName, data)
     persist(dataObject.inventory, clean(prefix, "inventory"))
     core.body.persist(dataObject.thing.body, prefix)
+    persist(dataObject.getRawQuests(), prefix)
 }
 
 @kotlinx.serialization.Serializable

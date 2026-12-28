@@ -10,15 +10,14 @@ import core.utility.isAre
 import core.utility.joinToStringAnd
 import crafting.DiscoverRecipeEvent
 import explore.listen.addSoundEffect
-import inventory.Inventory
 import inventory.pickupItem.TakeItemEvent
 
 class Craft : EventListener<CraftRecipeEvent>() {
 
     override suspend fun complete(event: CraftRecipeEvent) {
-        val sourceT = event.source.thing
+        val sourceT = event.subject.thing
         when {
-            event.tool?.isWithinRangeOf(sourceT) == false -> event.source.display {
+            event.tool?.isWithinRangeOf(sourceT) == false -> event.subject.display {
                 sourceT.asSubject(it) + " " + sourceT.isAre(
                     it
                 ) + " too far away to use ${event.tool.name}."
@@ -26,18 +25,18 @@ class Craft : EventListener<CraftRecipeEvent>() {
             event.recipe.canBeCraftedBy(sourceT, event.tool) -> {
                 val ingredients = event.recipe.getUsedIngredients(sourceT, sourceT.inventory.getAllItems(), event.tool)
                 val usedIngredientList = ingredients.map { it.value.second }
-                val results = event.recipe.getResults(event.source.thing, event.tool, ingredients)
+                val results = event.recipe.getResults(event.subject.thing, event.tool, ingredients)
                 removeIngredients(sourceT, usedIngredientList)
                 addResults(results, sourceT)
-                EventManager.postEvent(DiscoverRecipeEvent(event.source, event.recipe))
+                EventManager.postEvent(DiscoverRecipeEvent(event.subject, event.recipe))
 //            TODO - Add XP
                 val ingredientNames = usedIngredientList.joinToStringAnd { it.name }
                 val resultNames = results.joinToString(", ") { it.name }
                 //TODO - make sound description materially based
-                event.source.thing.addSoundEffect("Crafting", "jingles of metal, the scraping of leather, and the pinging of hammers", 20)
-                event.source.displayToMe("You ${event.recipe.craftVerb} $ingredientNames and produce $resultNames.")
+                event.subject.thing.addSoundEffect("Crafting", "jingles of metal, the scraping of leather, and the pinging of hammers", 20)
+                event.subject.displayToMe("You ${event.recipe.craftVerb} $ingredientNames and produce $resultNames.")
             }
-            else -> event.source.displayToMe("You aren't able to craft ${event.recipe.name}.")
+            else -> event.subject.displayToMe("You aren't able to craft ${event.recipe.name}.")
         }
     }
 

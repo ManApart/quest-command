@@ -51,7 +51,7 @@ class PeasantAIPackage : AIPackageTemplateResource {
             }
             idea("Want to Sleep in Bed", takesTurn = false) {
                 cond { s ->
-                    GameState.timeManager.isNight() && s.mind.knownThingByKind(FactKindStrings.MY_BED) != null && s.useTargetGoal() != HowToUseStrings.SLEEP.lowercase()
+                    GameState.timeManager.isNight() && s.mind.knownThingByKind(FactKindStrings.MY_BED) != null && s.useTargetGoal() != HowToUseStrings.SLEEP
                 }
                 act { s -> s.mind.knownThingByKind(FactKindStrings.MY_BED)?.let { s.setUseTarget(it, HowToUseStrings.SLEEP) } }
             }

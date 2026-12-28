@@ -1,10 +1,10 @@
 package core.ai.knowledge
 
 import core.FactKindStrings
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-data class ForgetFactEvent(val source: Thing, val fact: Fact? = null, val listFact: ListFact? = null, val kind: String? = null) : Event {
+data class ForgetFactEvent(override val subject: Thing, val fact: Fact? = null, val listFact: ListFact? = null, val kind: String? = null) : ThingEvent {
     init {
         require(fact != null || listFact != null || kind != null)
     }

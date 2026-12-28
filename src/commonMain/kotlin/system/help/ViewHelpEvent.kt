@@ -2,10 +2,10 @@ package system.help
 
 import core.Player
 import core.commands.Command
-import core.events.Event
+import core.events.PlayerEvent
 
-data class ViewHelpEvent(val source: Player, val commandGroups: Boolean = false, val commandManual: Command? = null, val args: List<String> = listOf()) : Event
+data class ViewHelpEvent(override val subject: Player, val commandGroups: Boolean = false, val commandManual: Command? = null, val args: List<String> = listOf()) : PlayerEvent
 
-data class ViewHelpTopicEvent(val source: Player, val topic: String? = null) : Event
+data class ViewHelpTopicEvent(override val subject: Player, val topic: String? = null) : PlayerEvent
 
-data class ViewVersionEvent(val source: Player): Event
+data class ViewVersionEvent(override val subject: Player): PlayerEvent

@@ -7,6 +7,7 @@ import crafting.material.MaterialStrings.BLACKENED_STEEL
 import crafting.material.MaterialStrings.BRONZE
 import crafting.material.MaterialStrings.CLOTH
 import crafting.material.MaterialStrings.DIRT
+import crafting.material.MaterialStrings.EMERALD
 import crafting.material.MaterialStrings.FLESH
 import crafting.material.MaterialStrings.FOOD
 import crafting.material.MaterialStrings.FUR
@@ -65,5 +66,13 @@ class CommonMaterials : MaterialResource {
             }
         }
 
+        group("Gems") {
+            props {
+                tag("Gem")
+            }
+            material(EMERALD, 60, 5) {
+                value("Quality", 1)
+            }
+        }
     }
 }

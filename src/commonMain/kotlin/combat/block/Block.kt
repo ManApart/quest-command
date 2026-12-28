@@ -6,16 +6,15 @@ import core.events.EventListener
 import core.properties.DEFENSE
 import core.thing.Thing
 import explore.listen.addSoundEffect
-import traveling.location.location.Location
 
 class Block : EventListener<BlockEvent>() {
 
     override suspend fun complete(event: BlockEvent) {
-        val blockHelper = event.creature.body.blockHelper
+        val blockHelper = event.subject.body.blockHelper
         blockHelper.shield = getShield(event.partThatWillShield)
         blockHelper.blockBodyPart = event.partThatWillShield
         blockHelper.blockedBodyParts.addAll(event.partsThatWillBeShielded)
-        event.creature.addSoundEffect("Block", "the tightening of straps and sinew", 1)
+        event.subject.addSoundEffect("Block", "the tightening of straps and sinew", 1)
     }
 
     private fun getShield(partThatWillShield: BodyPart): Thing? {

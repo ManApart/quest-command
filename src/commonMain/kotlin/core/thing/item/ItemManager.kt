@@ -47,7 +47,7 @@ object ItemManager {
         return things.map {
             it to thing(it.name) {
                 extends(getItems().get(it.name))
-                param(it.params)
+                props(it.properties)
             }.build()
         }
     }

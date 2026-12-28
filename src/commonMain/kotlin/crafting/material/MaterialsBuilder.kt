@@ -22,7 +22,7 @@ class MaterialsBuilder {
     }
 
     fun build(): List<Material> {
-        return children.map { it.build(listOf(), listOf()) } + childrenGroups.flatMap { it.build() }
+        return children.map { it.build(emptyList(), emptyList(), emptyList()) } + childrenGroups.flatMap { it.build() }
     }
 }
 

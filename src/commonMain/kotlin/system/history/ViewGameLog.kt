@@ -9,9 +9,9 @@ class ViewGameLog : EventListener<ViewGameLogEvent>() {
 
 
     override suspend fun complete(event: ViewGameLogEvent) {
-        val historyList = GameLogger.getHistory(event.source).history.takeLast(event.numberOfLinesToShow)
+        val historyList = GameLogger.getHistory(event.subject).history.takeLast(event.numberOfLinesToShow)
         val message = createMessage(historyList, event.viewResponses)
-        event.source.displayToMe(message)
+        event.subject.displayToMe(message)
     }
 
     private fun createMessage(historyList: List<InputOutput>, viewResponses: Boolean): String {

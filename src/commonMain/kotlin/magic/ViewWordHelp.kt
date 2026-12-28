@@ -18,9 +18,9 @@ class ViewWordHelp : EventListener<ViewWordHelpEvent>() {
 
     override suspend fun complete(event: ViewWordHelpEvent) {
         when {
-            event.word == null -> listWords(event.source)
-            event.groups -> printWordGroup(event.source, event.word.lowercase())
-            else -> helpWord(event.source, event.word.lowercase())
+            event.word == null -> listWords(event.subject)
+            event.groups -> printWordGroup(event.subject, event.word.lowercase())
+            else -> helpWord(event.subject, event.word.lowercase())
         }
     }
 

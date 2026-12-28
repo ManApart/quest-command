@@ -4,10 +4,10 @@ import core.events.EventListener
 
 class StatMinned : EventListener<StatMinnedEvent>() {
     override suspend fun shouldExecute(event: StatMinnedEvent): Boolean {
-        return !event.thing.isPlayer()
+        return !event.subject.isPlayer()
     }
 
     override suspend fun complete(event: StatMinnedEvent) {
-        event.thing.consume(event)
+        event.subject.consume(event)
     }
 }

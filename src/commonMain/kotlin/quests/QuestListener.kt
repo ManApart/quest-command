@@ -1,19 +1,16 @@
 package quests
 
+import core.GameState
 import core.events.Event
 import core.events.EventListener
+import core.events.getPlayerSubject
 import kotlin.reflect.KClass
 
 class QuestListener : EventListener<Event>() {
-    private val listeners = mutableMapOf<KClass<*>, MutableList<Quest>>()
+    private val listeners = mutableMapOf<KClass<*>, MutableList<QuestInstance>>()
 
-    fun getListeners(): Map<KClass<*>, List<Quest>> {
-        return listeners
-    }
-
-    override fun getPriorityRank(): Int {
-        return 100
-    }
+    fun getListeners() = listeners
+    override fun getPriorityRank() = 100
 
     override suspend fun complete(event: Event) {
         if (listeners.isEmpty()) {
@@ -21,14 +18,17 @@ class QuestListener : EventListener<Event>() {
         }
         val clazz = event::class
         if (listeners.containsKey(clazz)) {
-            val quests = listeners[clazz]?.toList()
-            quests?.forEach { quest ->
-                val storyEvent = quest.getMatchingEvent(event)
-                if (storyEvent != null) {
-                    removeListeners(quest)
-                    quest.executeEvent(storyEvent, event)
-                    if (!quest.complete) {
-                        addListeners(quest)
+            val subject = event.getPlayerSubject()
+            listeners[clazz]?.toList()?.forEach { quest ->
+                val stage = quest.getMatchingEvent(event)
+                if (stage != null) {
+                    val questMatchesSubject = subject == null || quest.player == subject
+                    if (questMatchesSubject || stage.matchesAnySubject) {
+                        removeListeners(quest)
+                        quest.executeEvent(stage, event)
+                        if (!quest.complete) {
+                            addListeners(quest)
+                        }
                     }
                 }
             }
@@ -40,7 +40,7 @@ class QuestListener : EventListener<Event>() {
         buildListeners()
     }
 
-    private fun removeListeners(quest: Quest) {
+    private fun removeListeners(quest: QuestInstance) {
         quest.getListenedForEvents().forEach { event ->
             val clazz = event.triggeredEvent.triggerEvent
             listeners[clazz]?.remove(quest)
@@ -51,12 +51,10 @@ class QuestListener : EventListener<Event>() {
     }
 
     private fun buildListeners() {
-        QuestManager.quests.forEach {
-            addListeners(it)
-        }
+        GameState.players.values.flatMap { it.getRawQuests() }.forEach { addListeners(it) }
     }
 
-    private fun addListeners(quest: Quest) {
+    private fun addListeners(quest: QuestInstance) {
         quest.getListenedForEvents().forEach { event ->
             val clazz = event.triggeredEvent.triggerEvent
             if (!listeners.containsKey(clazz)) {
@@ -65,5 +63,4 @@ class QuestListener : EventListener<Event>() {
             listeners[clazz]?.add(quest)
         }
     }
-
 }

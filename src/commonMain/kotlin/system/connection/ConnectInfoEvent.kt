@@ -1,6 +1,6 @@
 package system.connection
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class ConnectInfoEvent(val source: Player) : Event
+class ConnectInfoEvent(override val subject: Player) : PlayerEvent

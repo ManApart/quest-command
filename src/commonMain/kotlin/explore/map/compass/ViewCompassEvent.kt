@@ -1,6 +1,6 @@
 package explore.map.compass
 
 import core.Player
-import core.events.Event
+import core.events.PlayerEvent
 
-class ViewCompassEvent(val source: Player, val depth: Int = 100) : Event
+class ViewCompassEvent(override val subject: Player, val depth: Int = 100) : PlayerEvent

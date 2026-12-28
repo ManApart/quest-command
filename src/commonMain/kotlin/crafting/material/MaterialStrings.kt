@@ -22,4 +22,6 @@ object MaterialStrings {
     const val SILVER = "Silver"
     const val ADAMANT = "Adamant"
     const val MITHRIL = "Mithril"
+
+    const val EMERALD = "Emerald"
 }

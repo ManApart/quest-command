@@ -7,10 +7,10 @@ import core.utility.asSubject
 class ItemPickedUp : EventListener<ItemPickedUpEvent>() {
     override suspend fun complete(event: ItemPickedUpEvent) {
         if (!event.silent) {
-            event.source.display { listener -> "${event.source.asSubject(listener)} picked up ${event.item.name}." }
+            event.subject.display { listener -> "${event.subject.asSubject(listener)} picked up ${event.item.name}." }
         }
-        if (event.source.canConsume(event)) {
-            event.source.consume(event)
+        if (event.subject.canConsume(event)) {
+            event.subject.consume(event)
         }
     }
 }

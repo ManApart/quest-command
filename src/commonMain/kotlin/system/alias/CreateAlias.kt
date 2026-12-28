@@ -11,9 +11,9 @@ class CreateAlias : EventListener<CreateAliasEvent>() {
         val alias = event.alias.lowercase()
         val existingCommand = CommandParsers.findCommand(alias)
         if (existingCommand != CommandParsers.unknownCommand) {
-            event.source.displayToMe("Cannot create alias for '$alias' because it exists as a built in command or alias for ${existingCommand.name}.")
+            event.subject.displayToMe("Cannot create alias for '$alias' because it exists as a built in command or alias for ${existingCommand.name}.")
         } else {
-            updateAlias(event.source.thing, alias, event)
+            updateAlias(event.subject.thing, alias, event)
         }
     }
 

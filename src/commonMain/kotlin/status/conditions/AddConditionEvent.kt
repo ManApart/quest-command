@@ -1,6 +1,6 @@
 package status.conditions
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-data class AddConditionEvent(val thing: Thing, val condition: Condition, val silent: Boolean = false) : Event
+data class AddConditionEvent(override val subject: Thing, val condition: Condition, val silent: Boolean = false) : ThingEvent

@@ -1,15 +1,11 @@
 package inventory
 
-import core.Player
-import core.body.body
 import core.events.EventListener
 import core.history.displayToMe
 import core.history.displayToOthers
-import core.thing.Thing
 import core.utility.asSubject
 import core.utility.asSubjectPossessive
 import core.utility.ifYouWord
-import core.utility.joinToStringSuspend
 
 class ViewEquipped : EventListener<ViewEquippedEvent>() {
 
@@ -18,16 +14,16 @@ class ViewEquipped : EventListener<ViewEquippedEvent>() {
         with(event) {
             val body = target.body
             val items = body.getEquipped()
-            val subject = target.asSubject(source)
+            val subj = target.asSubject(subject)
             if (items.isEmpty()) {
-                val doesNot = target.ifYouWord(source, "don't", "doesn't")
-                source.displayToMe("$subject $doesNot have anything equipped!")
+                val doesNot = target.ifYouWord(subject, "don't", "doesn't")
+                subject.displayToMe("$subj $doesNot have anything equipped!")
             } else {
                 val itemList = items.joinToString("\n\t") { "${it.name} equipped to ${body.getEquippedTarget(it)?.toEquipTarget() ?: "unknown"}" }
-                val has = target.ifYouWord(source, "have", "has")
-                source.displayToMe("$subject $has the following items equipped:\n\t$itemList")
+                val has = target.ifYouWord(this.subject, "have", "has")
+                subject.displayToMe("$subj $has the following items equipped:\n\t$itemList")
             }
-            source.displayToOthers{"${source.name} looks at ${target.asSubjectPossessive(it)} gear."}
+            subject.displayToOthers{"${subject.name} looks at ${target.asSubjectPossessive(it)} gear."}
         }
     }
 }

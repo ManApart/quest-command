@@ -29,6 +29,10 @@ class MapBuilder {
         values[key] = value.toString()
     }
 
+    fun entry(key: String, value: Boolean) {
+        values[key] = value.toString()
+    }
+
     fun build(bases: List<MapBuilder> = listOf()): Map<String, String> {
         val all = bases + listOf(this)
         val result = all.first().values.toMutableMap()

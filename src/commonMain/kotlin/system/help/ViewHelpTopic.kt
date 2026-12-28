@@ -7,8 +7,8 @@ import core.history.displayToMe
 class ViewHelpTopic : EventListener<ViewHelpTopicEvent>() {
     override suspend fun complete(event: ViewHelpTopicEvent) {
         when {
-            event.topic != null -> viewTopic(event.source, event.topic)
-            else -> viewGroups(event.source)
+            event.topic != null -> viewTopic(event.subject, event.topic)
+            else -> viewGroups(event.subject)
         }
     }
 

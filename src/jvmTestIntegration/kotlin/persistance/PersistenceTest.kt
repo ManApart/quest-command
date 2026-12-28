@@ -2,7 +2,6 @@ package persistance
 
 import core.GameManager
 import core.GameState
-import core.ai.behavior.BehaviorRecipe
 import core.ai.knowledge.Fact
 import core.ai.knowledge.Subject
 import core.body.BodyPartStrings.HEAD
@@ -41,7 +40,6 @@ class PersistenceTest {
     fun reset() {
         runBlocking {
             EventManager.clear()
-            EventManager.reset()
             GameManager.newGame(playerName = "Saved Player", testing = true)
             EventManager.processEvents()
             File("./savesTest/").listFiles()?.forEach { it.deleteRecursively() }
@@ -51,14 +49,6 @@ class PersistenceTest {
     @After
     fun deleteSaves() {
         File("./savesTest/").listFiles()?.forEach { it.deleteRecursively() }
-    }
-
-    @Test
-    fun behaviorRecipe() {
-        val original = BehaviorRecipe("thing", mapOf("this" to "that"))
-        val json = mapper.encodeToString(original)
-        val parsed: BehaviorRecipe = mapper.decodeFromString(json)
-        assertEquals(original, parsed)
     }
 
     @Test

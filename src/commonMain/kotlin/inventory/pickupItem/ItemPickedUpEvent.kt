@@ -1,6 +1,6 @@
 package inventory.pickupItem
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-data class ItemPickedUpEvent(val source: Thing, val item: Thing, val silent: Boolean = false) : Event
+data class ItemPickedUpEvent(override val subject: Thing, val item: Thing, val silent: Boolean = false) : ThingEvent

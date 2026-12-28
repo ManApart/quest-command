@@ -13,11 +13,11 @@ class CreateNewGame : EventListener<CreateNewGameEvent>() {
         val gameNames = getGameNames()
         val gameName = clean(event.saveName)
         if (gameNames.map { it.lowercase() }.contains(gameName.lowercase())) {
-            event.source.displayToMe("$gameName already exists!")
+            event.subject.displayToMe("$gameName already exists!")
         } else {
             GameManager.newGame(event.saveName)
             save(GameState.gameName)
-            println("Saved ${event.source.thing.name} to a new game: ${GameState.gameName}.")
+            println("Saved ${event.subject.thing.name} to a new game: ${GameState.gameName}.")
         }
 
     }

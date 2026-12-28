@@ -1,6 +1,6 @@
 package status
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 
-data class CreatureDiedEvent(val creature: Thing) : Event
+data class CreatureDiedEvent(override val subject: Thing) : ThingEvent

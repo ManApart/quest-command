@@ -41,7 +41,7 @@ object ActivatorManager {
         return things.map {
             it to thing(it.name) {
                 extends(getActivators().get(it.name))
-                param(it.params)
+                props(it.properties)
             }.build()
         }
     }

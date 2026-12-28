@@ -189,9 +189,7 @@ class CommonRecipes : RecipeResource {
                     val dagger = usedIngredients["Dagger"]!!.second
                     val inlayUsed = dagger.body.parts.get("Pommel").material.name
                     thing("Gem") {
-                        body {
-                            mat(inlayUsed)
-                        }
+                        body { mat(inlayUsed) }
                         description("A shining gemstone.")
                         props {
                             tag("Gem", SMALL)

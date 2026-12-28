@@ -3,7 +3,8 @@ package building
 import conversation.dsl.DialogueTree
 import conversation.dsl.DialogueTreeResource
 import core.ai.behavior.Behavior
-import core.ai.behavior.BehaviorResource
+import core.ai.behavior.BehaviorMaterialResource
+import core.ai.behavior.BehaviorThingResource
 import core.ai.packages.AIPackageTemplate
 import core.ai.packages.AIPackageTemplateResource
 import core.body.BodyResource
@@ -22,8 +23,8 @@ import crafting.material.MaterialResource
 import magic.spellCommands.SpellCommand
 import org.reflections.Reflections
 import org.reflections.scanners.SubTypesScanner
-import quests.StoryEvent
-import quests.StoryEventResource
+import quests.QuestBuilder
+import quests.QuestResource
 import status.conditions.ConditionRecipe
 import status.conditions.ConditionResource
 import status.effects.EffectBase
@@ -66,14 +67,15 @@ object ReflectionTools {
         generateResourcesFile(CreatureResource::class, ThingBuilder::class)
         generateResourcesFile(HelpTopicResource::class, HelpTopicBuilder::class)
         generateResourcesFile(ItemResource::class, ThingBuilder::class)
-        generateResourcesFile(BehaviorResource::class, Behavior::class)
+        generateResourcesFile(BehaviorThingResource::class, Behavior::class)
+        generateResourcesFile(BehaviorMaterialResource::class, Behavior::class)
         generateResourcesFile(DialogueTreeResource::class, DialogueTree::class)
         generateResourcesFile(EffectResource::class, EffectBase::class)
         generateResourcesFile(LocationResource::class, LocationRecipeBuilder::class)
         generateResourcesFile(MaterialResource::class, Material::class)
         generateResourcesFile(NetworkResource::class, NetworkBuilder::class)
+        generateResourcesFile(QuestResource::class, QuestBuilder::class)
         generateResourcesFile(RecipeResource::class, RecipeBuilder::class)
-        generateResourcesFile(StoryEventResource::class, StoryEvent::class)
         generateResourcesFile(WeatherResource::class, Weather::class)
     }
 
@@ -138,7 +140,9 @@ object ReflectionTools {
         //TODO - use qualified name instead of package name?
         //resourceInterface.qualifiedName
         val packageName = resourceInterface.java.packageName.replace(".", "/")
-        File("$srcRoot/$packageName/${newClassName}sCollection.kt").printWriter().use {
+        val file = File("$srcRoot/$packageName/${newClassName}sCollection.kt")
+        if (file.exists()) return
+        file.printWriter().use {
             it.print(
                 """
                 package ${resourceInterface.java.packageName}

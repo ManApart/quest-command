@@ -1,17 +1,17 @@
 package system.debug
 
-import core.events.Event
+import core.events.ThingEvent
 import core.thing.Thing
 import status.stat.StatKind
 
-class DebugListEvent(val source: Thing) : Event
+class DebugListEvent(override val subject: Thing) : ThingEvent
 
-class DebugOptionsEvent(val source: Thing) : Event
+class DebugOptionsEvent(override val subject: Thing) : ThingEvent
 
-data class DebugStatEvent(val thing: Thing, val statKind: StatKind, val statName: String, val level: Int) : Event
+data class DebugStatEvent(override val subject: Thing, val statKind: StatKind, val statName: String, val level: Int) : ThingEvent
 
-data class DebugTagEvent(val thing: Thing, val tag: String, val isAddingTag: Boolean) : Event
+data class DebugTagEvent(override val subject: Thing, val tag: String, val isAddingTag: Boolean) : ThingEvent
 
-data class DebugToggleEvent(val source: Thing, val debugTypes: List<DebugType>, val toggledOn: Boolean) : Event
+data class DebugToggleEvent(override val subject: Thing, val debugTypes: List<DebugType>, val toggledOn: Boolean) : ThingEvent
 
-class DebugWeatherEvent(val source: Thing, val weather: String) : Event
+class DebugWeatherEvent(override val subject: Thing, val weather: String) : ThingEvent

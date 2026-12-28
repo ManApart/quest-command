@@ -19,7 +19,7 @@ open class Spell(
         val isHostile: Boolean = true
 ) {
     open fun cast(event: CastSpellEvent) {
-        EventManager.postEvent(StatChangeEvent(event.creature, "Casting", FOCUS, -event.spell.cost))
+        EventManager.postEvent(StatChangeEvent(event.subject, "Casting", FOCUS, -event.spell.cost))
         EventManager.postEvent(AddConditionEvent(event.thing.thing, event.spell.condition))
     }
 }

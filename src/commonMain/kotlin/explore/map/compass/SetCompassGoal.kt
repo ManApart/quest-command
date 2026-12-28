@@ -10,17 +10,17 @@ import traveling.location.network.LocationNode
 
 class SetCompassGoal : EventListener<SetCompassEvent>() {
     override suspend fun complete(event: SetCompassEvent) {
-        val sourceT = event.source.thing
+        val sourceT = event.subject.thing
         val destination = LocationManager.findLocationInAnyNetwork(sourceT, event.locationName)
         if (destination == null) {
             sourceT.displayToMe("Could not find ${event.locationName} on the map.")
         } else if (destination == sourceT.location) {
-            event.source.findRoute(destination, event.depth)
+            event.subject.findRoute(destination, event.depth)
             sourceT.displayToMe("You are at ${destination.name}.")
         } else {
-            event.source.findRoute(destination, event.depth)
-            if (event.source.compassRoute != null) {
-                EventManager.postEvent(ViewCompassEvent(event.source))
+            event.subject.findRoute(destination, event.depth)
+            if (event.subject.compassRoute != null) {
+                EventManager.postEvent(ViewCompassEvent(event.subject))
             }
         }
     }
