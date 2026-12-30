@@ -20,7 +20,7 @@ data class QuestStage(
     }
 
     fun canBeListenedFor(stage: Int, completed: Set<Int>): Boolean {
-        return (!completed.contains(stage) || repeatable) && availableAfter <= stage && stage <= availableBefore
+        return (!completed.contains(id) || repeatable) && availableAfter <= stage && stage <= availableBefore
     }
 
     suspend fun execute(triggeringEvent: Event, quest: QuestInstance) {

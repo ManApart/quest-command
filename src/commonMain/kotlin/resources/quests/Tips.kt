@@ -4,6 +4,7 @@ import quests.QuestResource
 import quests.messageEvent
 import quests.quest
 import status.LevelUpEvent
+import status.stat.AttributeStrings.STAMINA
 import status.statChanged.StatMinnedEvent
 import system.message.MessageEvent
 import traveling.climb.ClimbCompleteEvent
@@ -20,6 +21,7 @@ class Tips : QuestResource {
         stage(2) {
             availableBetween(0, 1000)
             trigger(StatMinnedEvent::class) {
+                condition { e, _ -> e.stat == STAMINA }
                 messageEvent("My stamina is empty. I should rest until it's recovered. I can rest by using the rest command and supplying how many hours to rest.")
             }
             journal("I can rest to restore my stamina. I can rest by using the rest command and supplying how many hours to rest.")

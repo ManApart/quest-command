@@ -17,7 +17,7 @@ class QuestStageBuilder(val id: Int) {
         val after = availableAfter ?: previousStage
         val trigger = triggerBuilder?.build() ?: throw IllegalArgumentException("$questName must have a trigger for stage $id.")
 
-        return QuestStage(questName, id, journal, trigger, repeatable, before, after, completesQuest, anySubject ?: anySubjectDefault)
+        return QuestStage(questName, id, journal, trigger, repeatable, after, before, completesQuest, anySubject ?: anySubjectDefault)
     }
 
     fun <E : Event> trigger(trigger: KClass<E>, initializer: ConditionalEventsBuilder<E, QuestInstance>.() -> Unit) {

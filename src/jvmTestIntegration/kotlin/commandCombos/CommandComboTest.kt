@@ -10,6 +10,7 @@ import quests.QuestManager
 import status.stat.AttributeStrings.HEALTH
 import status.stat.SkillStrings.COOKING
 import system.debug.DebugType
+import traveling.direction.Direction
 import kotlin.test.*
 
 class CommandComboTest {
@@ -199,12 +200,12 @@ class CommandComboTest {
     fun makePie() {
         runBlocking {
             val input =
-                "move to wheat && slash wheat && pickup wheat && t farmer's hut && take bucket && use bucket on well && t windmill && t" +
-                        "&& a && a && put wheat in chute && d && d && take wheat from bin && use flour on bucket" +
-                        "&& use dagger on apple && rs 10" +
-                        "&& t interior && t && t && rest 10 && move to range && take pie tin" +
-                        "&& read recipe && rs" +
-                        "&& take box && use box on range && craft apple pie"
+                """move to wheat && slash wheat && pickup wheat && t farmer's hut && take bucket && use bucket on well && t windmill && t
+                        && a && a && put wheat in chute && d && d && take wheat from bin && use flour on bucket
+                        && use dagger on apple && rs 10
+                        && t interior && t && t && rest 10 && move to range && take pie tin
+                        && read recipe && rs
+                        && take box && use box on range && craft apple pie"""
             CommandParsers.parseCommand(GameState.player, input)
 
             assertNotNull(GameState.player.thing.inventory.getItem("Apple Pie"))

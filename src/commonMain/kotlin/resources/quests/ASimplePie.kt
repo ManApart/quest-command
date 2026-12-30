@@ -78,6 +78,7 @@ class ASimplePie : QuestResource {
             journal("I should take the pie tin, light the range, and then type 'craft apple pie`.")
         }
         stage(100) {
+            availableAfter(10)
             trigger(TakeItemEvent::class) {
                 condition { e, _ -> e.item.name == "Apple Pie" }
                 messageEvent("I've baked an an Apple Pie! That was easier than expected!")
