@@ -24,8 +24,8 @@ suspend fun persist(dataObject: Player, path: String) {
     writeSave(path, saveName, data)
     persist(dataObject.inventory, clean(prefix, "inventory"))
     core.body.persist(dataObject.thing.body, prefix)
-    persist(dataObject.journal, path)
     persist(dataObject.getRawQuests(), prefix)
+    persist(dataObject.journal, prefix)
 }
 
 @kotlinx.serialization.Serializable
@@ -34,7 +34,6 @@ data class PlayerP(
 ) {
     constructor(b: Player) : this(ThingP(b.thing))
 
-    //TODO - load quests
     suspend fun parsed(playerName: String, path: String, parentLocation: Network? = null, inventory: Inventory, journal: Journal): Player {
         return Player(playerName, thing.parsed(path, parentLocation, inventory), journal)
     }

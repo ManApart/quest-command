@@ -183,6 +183,8 @@ class PersistenceTest {
             val bundles = location.getItems("bundle")
             assertTrue(bundles.isNotEmpty(), "Should have found wheat bundles")
             assertEquals(2, bundles.first().properties.getCount())
+            assertTrue(postLoadPlayer.journal.getEntry("Tutorial", 10)?.content?.isNotBlank() ?: false)
+            assertEquals(setOf(10), postLoadPlayer.getQuest("Tutorial")!!.completedStages)
         }
     }
 

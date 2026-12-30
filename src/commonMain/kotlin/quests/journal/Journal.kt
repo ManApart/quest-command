@@ -20,7 +20,7 @@ data class Journal(
     fun getEntry(topic: String) = topics[topic]
 
     fun getEntry(quest: String, stage: Int): QuestEntry? {
-        return questEntries[quest]?.get(stage)
+        return questEntries[quest]?.firstOrNull { it.stage == stage }
     }
 
     fun getEntriesByTag(tag: String): List<JournalEntry>{

@@ -10,17 +10,22 @@ import system.persistance.writeSave
 private typealias Stage = Int
 
 suspend fun persist(dataObject: Journal, path: String) {
-    val prefix = clean(path, "journal")
-    val saveName = cleanPathToFile("json", prefix)
     val jp = JournalP(dataObject)
-    val data = mapper.encodeToString(jp)
+    val topicName = cleanPathToFile("json", clean(path, "journalTopics"))
+    val topics = mapper.encodeToString(jp.topics)
+    writeSave(path, topicName, topics)
 
-    writeSave(path, saveName, data)
+    val questEntriesName = cleanPathToFile("json", clean(path, "journalQuests"))
+    val questEntries = mapper.encodeToString(jp.questEntries)
+    writeSave(path, questEntriesName, questEntries)
 }
 
 suspend fun load(path: String): Journal {
-    val json: JournalP = loadFromPath(path)!!
-    return json.parsed()
+    val topicName = cleanPathToFile("json", clean(path, "journalTopics"))
+    val topics: Map<Topic, JournalEntryP> = loadFromPath(topicName)!!
+    val questEntriesName = cleanPathToFile("json", clean(path, "journalQuests"))
+    val questEntries: Map<QuestName, Map<Stage, JournalEntryP>> = loadFromPath(questEntriesName)!!
+    return JournalP(topics, questEntries).parsed()
 }
 
 @kotlinx.serialization.Serializable
