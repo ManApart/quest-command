@@ -25,7 +25,7 @@ class PutItemCommand : core.commands.Command() {
     override fun getManual(): String {
         return """
 	Put <item> in <thing> - Place an item from your inventory into another container.
-    See also the Relative topic.
+    See also the Relative topic (journal topic relative).
 """
     }
 

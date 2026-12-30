@@ -12,7 +12,7 @@ import traveling.location.network.LocationNode
 
 class JumpCommand : Command() {
     override fun getAliases(): List<String> {
-        return listOf("Jump", "j")
+        return listOf("Jump", "ju")
     }
 
     override fun getDescription(): String {

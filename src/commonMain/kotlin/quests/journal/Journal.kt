@@ -13,6 +13,10 @@ data class Journal(
     fun getTopics() = topics.toMap()
     fun getQuestEntries() = questEntries.toMap()
 
+    fun listEntryIds() : Set<String>{
+        return topics.keys
+    }
+
     fun listTags() : Set<String>{
         return (topics.values.flatMap { it.tags } + questEntries.values.flatMap { stage -> stage.flatMap { it.tags } }).toSet()
     }

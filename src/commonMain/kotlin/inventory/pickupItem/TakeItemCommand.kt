@@ -23,7 +23,7 @@ class TakeItemCommand : core.commands.Command() {
 	Take <item> from <thing> - Take item from thing's inventory, if possible.
 	Take all from <thing> - Take everything you can from thing's inventory, if possible.
     Take <item> into <bag> - Place an item into a specific pouch/bag in your inventory.
-    See also the Relative topic.
+    See also the Relative topic (journal topic relative).
 """
     }
 

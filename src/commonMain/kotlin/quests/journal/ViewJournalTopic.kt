@@ -11,6 +11,7 @@ class ViewJournalTopic : EventListener<ViewJournalTopicEvent>() {
             when {
                 entry != null -> viewEntry(source, entry)
                 tag != null -> viewEntriesForTag(source, tag)
+                allEntries == true -> listEntryIds(source)
                 else -> listTags(source)
             }
             source.thing.addSoundEffect("Reading", "the soft rustle of paper", 1)
@@ -18,8 +19,12 @@ class ViewJournalTopic : EventListener<ViewJournalTopicEvent>() {
     }
 }
 
+private fun listEntryIds(source: Player) {
+    source.displayToMe("Entries:\n\t"+ source.journal.listEntryIds().joinToString("\n\t"))
+}
+
 private fun listTags(source: Player) {
-    source.displayToMe("\t"+ source.journal.listTags().joinToString("\n\t"))
+    source.displayToMe("Tags:\n\t"+ source.journal.listTags().joinToString("\n\t"))
 }
 
 private fun viewEntriesForTag(source: Player, tag: String) {
