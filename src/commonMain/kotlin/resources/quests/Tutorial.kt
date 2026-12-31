@@ -24,7 +24,7 @@ class Tutorial : QuestResource {
         }
         stage(20) {
             trigger(ViewHelpEvent::class) {
-                messageEvent("I have made progress in a quest! To see my progress I should type `journal`.")
+                messageEvent("I have made progress in a quest! To see my progress I should type `quest`.")
             }
             journal("To see my progress I should type `journal`.")
         }
