@@ -6,7 +6,7 @@ import quests.quest
 import system.startup.GameStartEvent
 
 class HelpTopics : QuestResource {
-    override val values = quest("Tutorial") {
+    override val values = quest("Help") {
         stage(10) {
             trigger(GameStartEvent::class) {
                 events { _, q ->
