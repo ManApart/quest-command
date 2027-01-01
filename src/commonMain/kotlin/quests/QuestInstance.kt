@@ -32,7 +32,7 @@ class QuestInstance(val player: Player, override val name: String, val recipe: Q
     }
 
     suspend fun executeEvent(event: QuestStage, triggeringEvent: Event) {
-        player.journal.addQuestEntry(name, event.id, event.journal)
+        player.journal.addQuestEntry(name, event.id, event.journal(this))
         completedStages.add(event.id)
         stage = event.id
 

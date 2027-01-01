@@ -4,7 +4,7 @@ import core.events.Event
 import kotlin.reflect.KClass
 
 class QuestStageBuilder(val id: Int) {
-    private var journal = ""
+    private var journal: (QuestInstance) -> String = { "" }
     private var completesQuest = false
     private var repeatable = false
     private var triggerBuilder: ConditionalEventsBuilder<*, QuestInstance>? = null
@@ -47,6 +47,10 @@ class QuestStageBuilder(val id: Int) {
     }
 
     fun journal(content: String) {
+        journal = { content }
+    }
+
+    fun journal(content: (QuestInstance) -> String) {
         journal = content
     }
 

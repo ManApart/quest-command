@@ -50,7 +50,7 @@ class QuestStageTest {
     }
 
     private fun createEvent(previousStage: Int, availableBefore: Int = previousStage, availableAfter: Int = previousStage, repeatable: Boolean = false): QuestStage {
-        val event = QuestStage("quest", 100, "journal", ConditionalEvents(InteractEvent::class), repeatable, availableAfter, availableBefore)
+        val event = QuestStage("quest", 100, { "journal" }, ConditionalEvents(InteractEvent::class), repeatable, availableAfter, availableBefore)
         return event
     }
 }

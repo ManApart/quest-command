@@ -5,8 +5,7 @@ import core.events.Event
 data class QuestStage(
     val questName: String,
     val id: Int,
-    //TODO - make this a function that takes the quest instance
-    val journal: String,
+    val journal: (QuestInstance) -> String,
     val triggeredEvent: ConditionalEvents<*, QuestInstance>,
     private val repeatable: Boolean = false,
     private val availableAfter: Int = -1,
