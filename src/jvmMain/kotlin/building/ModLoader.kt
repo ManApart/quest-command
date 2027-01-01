@@ -16,7 +16,6 @@ import kotlinx.coroutines.runBlocking
 import quests.QuestResource
 import status.conditions.ConditionResource
 import status.effects.EffectResource
-import system.help.dsl.HelpTopicResource
 import traveling.location.location.LocationResource
 import traveling.location.network.NetworkResource
 import traveling.location.weather.WeatherResource
@@ -85,7 +84,6 @@ private suspend fun loadJar(jarFile: File) {
             c.interfaces.contains(ConditionResource::class.java) -> processCondition(c as Class<ConditionResource>)
             c.interfaces.contains(DialogueTreeResource::class.java) -> processConversation(c as Class<DialogueTreeResource>)
             c.interfaces.contains(EffectResource::class.java) -> processEffect(c as Class<EffectResource>)
-            c.interfaces.contains(HelpTopicResource::class.java) -> processHelpTopics(c as Class<HelpTopicResource>)
             c.interfaces.contains(ItemResource::class.java) -> processItem(c as Class<ItemResource>)
             c.interfaces.contains(LocationResource::class.java) -> processLocation(c as Class<LocationResource>)
             c.interfaces.contains(NetworkResource::class.java) -> processNetwork(c as Class<NetworkResource>)
@@ -113,7 +111,6 @@ private fun processCondition(c: Class<ConditionResource>) = ModManager.condition
 private suspend fun processConversation(c: Class<DialogueTreeResource>) = ModManager.conversations.addAll(c.getDeclaredConstructor().newInstance().values())
 private fun processEffect(c: Class<EffectResource>) = ModManager.effects.addAll(c.getDeclaredConstructor().newInstance().values)
 private suspend fun processItem(c: Class<ItemResource>) = ModManager.items.addAll(c.getDeclaredConstructor().newInstance().values())
-private suspend fun processHelpTopics(c: Class<HelpTopicResource>) = ModManager.helpTopics.addAll(c.getDeclaredConstructor().newInstance().values())
 private fun processLocation(c: Class<LocationResource>) = ModManager.locations.addAll(c.getDeclaredConstructor().newInstance().values)
 private fun processNetwork(c: Class<NetworkResource>) = ModManager.networks.addAll(c.getDeclaredConstructor().newInstance().values)
 private fun processMaterial(c: Class<MaterialResource>) = ModManager.materials.addAll(c.getDeclaredConstructor().newInstance().values)

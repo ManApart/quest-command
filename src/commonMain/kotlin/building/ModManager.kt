@@ -12,7 +12,6 @@ import crafting.material.Material
 import quests.QuestBuilder
 import status.conditions.ConditionRecipe
 import status.effects.EffectBase
-import system.help.HelpTopicBuilder
 import traveling.location.location.LocationRecipeBuilder
 import traveling.location.network.NetworkBuilder
 import traveling.location.weather.Weather
@@ -30,7 +29,6 @@ object ModManager {
     val conversations = mutableListOf<DialogueTree>()
     val effects = mutableListOf<EffectBase>()
     val items = mutableListOf<ThingBuilder>()
-    val helpTopics = mutableListOf<HelpTopicBuilder>()
     val networks = mutableListOf<NetworkBuilder>()
     val locations = mutableListOf<LocationRecipeBuilder>()
     val materials = mutableListOf<Material>()
