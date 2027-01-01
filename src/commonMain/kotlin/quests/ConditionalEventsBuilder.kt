@@ -4,14 +4,14 @@ import core.events.Event
 import kotlin.reflect.KClass
 
 class ConditionalEventsBuilder<E : Event, P: Any>(private val trigger: KClass<E>) {
-    private var condition: (E, P) -> Boolean = { _, _ -> true }
+    private var condition: suspend (E, P) -> Boolean = { _, _ -> true }
     private var createEvents: suspend (E, P) -> List<Event> = { _, _ -> listOf() }
 
     fun build(): ConditionalEvents<E,P> {
         return ConditionalEvents(trigger, condition, createEvents)
     }
 
-    fun condition(cond: (E, P) -> Boolean) {
+    fun condition(cond: suspend (E, P) -> Boolean) {
         this.condition = cond
     }
 

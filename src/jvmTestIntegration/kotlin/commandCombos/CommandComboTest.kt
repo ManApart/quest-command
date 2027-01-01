@@ -215,7 +215,7 @@ class CommandComboTest {
 
     @Test
     fun tutorial() {
-        val input = "help commands && journal && m && w && s && ls && mv 0,10,0 && read recipe "
+        val input = "help commands && quest && m && w && s && ls && mv 0,10,0 && read recipe "
         runBlocking { CommandParsers.parseCommand(GameState.player, input) }
 
         assertEquals(true, GameState.player.getQuest("Tutorial")!!.complete)
