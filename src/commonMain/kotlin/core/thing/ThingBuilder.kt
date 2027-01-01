@@ -25,6 +25,7 @@ import core.properties.TagStrings.SOUND_DESCRIPTION
 import core.properties.TagStrings.SOUND_LEVEL
 import core.properties.ValueStrings.WEIGHT
 import core.utility.MapBuilder
+import core.utility.Named
 import core.utility.apply
 import core.utility.applySuspending
 import explore.listen.SOUND_LEVEL_DEFAULT
@@ -35,7 +36,7 @@ import traveling.location.network.NOWHERE_NODE
 import traveling.position.NO_VECTOR
 import traveling.position.Vector
 
-class ThingBuilder(internal val name: String) {
+class ThingBuilder(override val name: String): Named {
     private var propsBuilder = PropsBuilder()
     private var description: String? = null
     private val paramsBuilder = MapBuilder()

@@ -191,9 +191,11 @@ class CommonLocations : LocationResource {
             description("A small set of windows gives a view of the outside. The stone was long ago plastered over and is now yellow brown.")
             extends("Inside Building")
             activator("Grain Chute") {
-                props {
-                    value("millDestNetwork", "Kanbara Countryside")
-                    value("millDestLocation", "Windmill")
+                with {
+                    props {
+                        value("millDestNetwork", "Kanbara Countryside")
+                        value("millDestLocation", "Windmill")
+                    }
                 }
             }
         }

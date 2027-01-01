@@ -4,6 +4,7 @@ import core.ai.knowledge.Subject
 import core.properties.Properties
 import core.properties.PropsBuilder
 import core.thing.Thing
+import core.thing.ThingBuilder
 import core.utility.ParamBuilder
 import core.utility.ParamBuilderI
 import traveling.position.*
@@ -11,21 +12,28 @@ import traveling.position.*
 class LocationThingBuilder(
     private val name: String
 ) : VectorParent by VectorParentI() {
+    //TODO Which of these properties stay?
     private var location: String? = null
     var relativeReference: String? = null
     var relative: Relative? = null
     var relativePosition: Vector? = null
     private var transformations = mutableListOf<(Thing) -> Unit>()
     private var propsBuilder = PropsBuilder()
+    private var custom: ThingBuilder.() -> Unit = {}
 
     fun build(): LocationThing {
-        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector, propsBuilder.build()) { thing -> transformations.forEach { it(thing) } }
+        return LocationThing(name, location, relativeReference, relative, relativePosition ?: vector, propsBuilder.build(), custom) { thing -> transformations.forEach { it(thing) } }
     }
 
     fun location(location: String) {
         this.location = location
     }
 
+    fun with(custom: ThingBuilder.() -> Unit) {
+        this.custom = custom
+    }
+
+    //TODO - delte these
     fun props(initializer: PropsBuilder.() -> Unit) {
         propsBuilder.apply(initializer)
     }
