@@ -137,9 +137,10 @@ actual suspend fun loadCharacter(gameName: String, saveName: String, playerName:
     val path = cleanPathToFile(".json", getSaveFolder(), gameName, saveName)
     val json: PlayerP = loadFromPath(path)!!
     val inventory = inventory.load(clean(path.removeSuffix(".json"), "inventory"))
-    return json.parsed(playerName, path, null, inventory).also {
-        val existingQuests = load(clean(path.removeSuffix(".json")), it)
-        it.initQuests(existingQuests)
+    val journal = quests.journal.load(clean(path.removeSuffix(".json")))
+    return json.parsed(playerName, path, null, inventory, journal).also {
+        val quests = load(cleanPathToFile("json", path.removeSuffix(".json"), "quests"), it)
+        it.initQuests(quests)
     }
 }
 
