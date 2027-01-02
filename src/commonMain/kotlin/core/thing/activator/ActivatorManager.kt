@@ -33,6 +33,17 @@ object ActivatorManager {
         return getActivators().get(name).apply { custom() }.let { build(it) }
     }
 
+    suspend fun getBuilders(recipes: Map<String, ThingBuilder.() -> Unit>): List<ThingBuilder> {
+        return recipes.map { (name, custom) -> getBuilder(name, custom) }
+    }
+
+    suspend fun getBuilder(name: String, custom: ThingBuilder.() -> Unit): ThingBuilder {
+        return thing(name) {
+            extends(getActivators().get(name))
+            custom()
+        }
+    }
+
     suspend fun getActivatorsFromLocationThings(things: List<LocationThing>): List<Pair<LocationThing, Thing>> {
         return things.map {
             it to getActivators().get(it.name).apply { it.custom(this) }.let { build(it) }

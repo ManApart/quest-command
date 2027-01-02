@@ -2,6 +2,7 @@ package traveling.location.location
 
 import core.conditional.ConditionalString
 import core.properties.Properties
+import core.thing.ThingBuilder
 import core.utility.Named
 import crafting.material.Material
 
@@ -14,7 +15,7 @@ const val HEAT = "Heat"
 data class LocationRecipe(
     override val name: String,
     val description: ConditionalString = ConditionalString(""),
-    val activators: List<LocationThing> = listOf(),
+    val activators: Map<String, ThingBuilder.() -> Unit> = mapOf(),
     val creatures: List<LocationThing> = listOf(),
     val items: List<LocationThing> = listOf(),
     val weatherChangeFrequency: Int = 5,

@@ -31,12 +31,13 @@ import core.utility.applySuspending
 import explore.listen.SOUND_LEVEL_DEFAULT
 import inventory.Inventory
 import status.Soul
+import traveling.location.location.Location
 import traveling.location.network.LocationNode
 import traveling.location.network.NOWHERE_NODE
 import traveling.position.NO_VECTOR
 import traveling.position.Vector
 
-class ThingBuilder(override val name: String): Named {
+class ThingBuilder(override val name: String) : Named {
     private var propsBuilder = PropsBuilder()
     private var description: String? = null
     private val paramsBuilder = MapBuilder()
@@ -59,6 +60,7 @@ class ThingBuilder(override val name: String): Named {
     private var parent: Thing? = null
     private var position: Vector = NO_VECTOR
     private var inventory = Inventory()
+    private val postBuildTransforms: MutableList<(Thing, Location) -> Unit> = mutableListOf()
 
     suspend fun build(additionalBases: List<ThingBuilder> = listOf(), tagsToApply: List<String> = listOf()): Thing {
         val bases = bases + additionalBases
@@ -254,6 +256,12 @@ class ThingBuilder(override val name: String): Named {
     fun sound(level: Int, description: String) {
         propsBuilder.value(SOUND_DESCRIPTION, description)
         propsBuilder.value(SOUND_LEVEL, level)
+    }
+
+    fun addPostBuildTransform(custom: (Thing, Location) -> Unit) = postBuildTransforms.add(custom)
+
+    fun getPostBuildTransform(): (Thing, Location) -> Unit {
+        return { t, l -> postBuildTransforms.forEach { it(t, l) } }
     }
 
     private suspend fun unBuild(t: Thing): ThingBuilder {

@@ -39,7 +39,7 @@ expect class NameSearchableList<N : Named>() : MutableList<N> {
     fun count(name: String): Int
     fun countExact(name: String): Int
     fun countByWholeWord(name: String): Int
-    fun get(name: String): N
+    operator fun get(name: String): N
     fun getAll(name: String): NameSearchableList<N>
     fun getExact(name: String): N?
     fun getOrNull(name: String): N?

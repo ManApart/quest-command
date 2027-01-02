@@ -153,7 +153,7 @@ actual class NameSearchableList<N : Named> actual constructor() : MutableList<N>
     }
 
 
-    actual fun get(name: String): N {
+    actual operator fun get(name: String): N {
         return getOrNull(name) ?: throw RuntimeException("Could not find $name in list ${toStringExtended()}")
     }
 
