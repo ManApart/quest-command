@@ -27,7 +27,7 @@ data class LocationRecipe(
     constructor(base: LocationRecipe) : this(
             base.name,
             base.description,
-            base.activators.toList(),
+            base.activators.toMap(),
             base.creatures.toList(),
             base.items.toList(),
             base.weatherChangeFrequency,

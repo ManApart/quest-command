@@ -8,6 +8,7 @@ import crafting.material.MaterialStrings.PLANT
 import crafting.material.MaterialStrings.STONE
 import crafting.material.MaterialStrings.WOOD
 import traveling.location.location.LocationResource
+import traveling.location.location.locationDesc
 import traveling.location.location.locations
 
 class CommonLocations : LocationResource {
@@ -74,12 +75,12 @@ class CommonLocations : LocationResource {
             extends("Inside Building")
             description("The thatched roof hangs close to the ground; the single room is empty but for a small cooking range.")
             activator("Range") {
-                location("by the door")
-                vector(y = 10)
+                locationDesc("by the door")
+                position(y = 10)
             }
             activator("Simple Bed") {
-                location("on the wall furthest from the door")
-                vector(y = -10)
+                locationDesc("on the wall furthest from the door")
+                position(y = -10)
             }
             item("Tinder Box") {
                 on("Range", 1)
@@ -131,14 +132,14 @@ class CommonLocations : LocationResource {
             sound(1, "the soft rustle of many leaves")
             activator("Apple Tree")
             item("Apple") {
-                location("high in the branches")
+//                locationDesc("high in the branches")
                 within("Apple Tree", z = 3)
             }
             item("Apple") {
                 againstNorth("Apple Tree")
             }
             item("Dulled Hatchet") {
-                location("leaning against the bark")
+//                locationDesc("leaning against the bark")
                 againstNorth("Apple Tree")
             }
         }
@@ -191,11 +192,9 @@ class CommonLocations : LocationResource {
             description("A small set of windows gives a view of the outside. The stone was long ago plastered over and is now yellow brown.")
             extends("Inside Building")
             activator("Grain Chute") {
-                with {
-                    props {
-                        value("millDestNetwork", "Kanbara Countryside")
-                        value("millDestLocation", "Windmill")
-                    }
+                props {
+                    value("millDestNetwork", "Kanbara Countryside")
+                    value("millDestLocation", "Windmill")
                 }
             }
         }

@@ -5,7 +5,7 @@ import traveling.position.NO_VECTOR
 import traveling.position.Relative
 import traveling.position.Vector
 
-fun ThingBuilder.location(location: String) {
+fun ThingBuilder.locationDesc(location: String) {
     props { value("locationDescription", location) }
 }
 

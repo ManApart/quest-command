@@ -39,7 +39,8 @@ object ActivatorManager {
 
     suspend fun getBuilder(name: String, custom: ThingBuilder.() -> Unit): ThingBuilder {
         return thing(name) {
-            extends(getActivators().get(name))
+            extends(getActivators()[name])
+            props { tag(ACTIVATOR_TAG) }
             custom()
         }
     }

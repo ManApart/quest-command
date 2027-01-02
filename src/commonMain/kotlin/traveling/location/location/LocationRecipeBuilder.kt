@@ -1,5 +1,6 @@
 package traveling.location.location
 
+import build.raft.mermaid.layout.simple.BlockGridLayout.position
 import core.conditional.ConditionalString
 import core.conditional.ConditionalStringBuilder
 import core.conditional.unBuild
@@ -7,6 +8,7 @@ import core.properties.Properties
 import core.properties.PropsBuilder
 import core.properties.TagStrings.SOUND_DESCRIPTION
 import core.properties.TagStrings.SOUND_LEVEL
+import core.thing.ThingBuilderCustom
 import explore.listen.SOUND_LEVEL_DEFAULT
 import traveling.scope.LIGHT
 
@@ -16,6 +18,7 @@ class LocationRecipeBuilder(val name: String) {
     private var weatherBuilder = ConditionalStringBuilder("Still")
     private var material = "Void"
     private val slots = mutableListOf<String>()
+    private val activators = mutableMapOf<String, ThingBuilderCustom>()
     private val activatorBuilders = mutableListOf<LocationThingBuilder>()
     private val creatureBuilders = mutableListOf<LocationThingBuilder>()
     private val itemBuilders = mutableListOf<LocationThingBuilder>()
@@ -32,7 +35,6 @@ class LocationRecipeBuilder(val name: String) {
         val props = propsBuilder.build()
         val desc = descriptionBuilder.build()
         val weatherChoice = weatherBuilder.build()
-        val activators = activatorBuilders.build()
         val creatures = creatureBuilders.build()
         val items = itemBuilders.build()
 
@@ -54,7 +56,9 @@ class LocationRecipeBuilder(val name: String) {
         val desc = descriptionBuilder.build(bases.map { it.descriptionBuilder })
         val weatherChoice = weatherBuilder.build(bases.map { it.weatherBuilder })
         val materialChoice = (listOf(material) + bases.map { it.material }.reversed()).firstOrNull { it != "Void" } ?: "Void"
-        val allActivators = activatorBuilders.build() + bases.flatMap { it.activatorBuilders.build() }
+        val allActivators = mutableMapOf<String, ThingBuilderCustom>()
+        (bases.flatMap { it.activators.entries } + activators.entries).forEach { allActivators[it.key] = it.value }
+
         val allCreatures = creatureBuilders.build() + bases.flatMap { it.creatureBuilders.build() }
         val allItems = itemBuilders.build() + bases.flatMap { it.itemBuilders.build() }
 
@@ -102,16 +106,9 @@ class LocationRecipeBuilder(val name: String) {
         descriptionBuilder = description.unBuild()
     }
 
-    fun activator(name: String, x: Int = 0, y: Int = 0, z: Int = 0) {
-        activatorBuilders.add(LocationThingBuilder(name).apply { vector(x, y, z) })
-    }
-
-    fun activator(name: String, initializer: LocationThingBuilder.() -> Unit = {}) {
-        activatorBuilders.add(LocationThingBuilder(name).apply(initializer))
-    }
-
-    fun activator(builder: LocationThingBuilder) {
-        activatorBuilders.add(builder)
+    fun activator(name: String, x: Int = 0, y: Int = 0, z: Int = 0) = activator(name) { position(x, y, z) }
+    fun activator(name: String, custom: ThingBuilderCustom = {}) {
+        activators[name] = custom
     }
 
     fun creature(name: String, x: Int = 0, y: Int = 0, z: Int = 0) {
@@ -176,7 +173,7 @@ fun locationRecipe(name: String, initializer: LocationRecipeBuilder.() -> Unit):
 fun LocationRecipe.unBuild(): LocationRecipeBuilder {
     return locationRecipe(name) {
         description(description.options.first().option)
-        activators.forEach { activator(it.unBuild()) }
+        activators.forEach { (name, custom) -> activator(name, custom) }
         creatures.forEach { creature(it.unBuild()) }
         items.forEach { item(it.unBuild()) }
         weather(weather.options.first().option)

@@ -81,10 +81,9 @@ data class Location(
         val allThingPairs = activators + creatures + items
         val allThings = allThingPairs.map { it.second }.associateBy { it.name }
 
-
+        //TODO - use all things
         activators.sortedByDescending { it.second.getSize() }.forEach { (b, t) -> b.getPostBuildTransform().invoke(t,this) }
 
-        allThingPairs.sortedByDescending { it.second.getSize() }.forEach { (l, t) -> t.adjust(l, allThings) }
         changeWeatherIfEnoughTimeHasPassed()
     }
 

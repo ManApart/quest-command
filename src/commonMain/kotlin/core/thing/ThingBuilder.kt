@@ -37,6 +37,8 @@ import traveling.location.network.NOWHERE_NODE
 import traveling.position.NO_VECTOR
 import traveling.position.Vector
 
+typealias ThingBuilderCustom = ThingBuilder.() -> Unit
+
 class ThingBuilder(override val name: String) : Named {
     private var propsBuilder = PropsBuilder()
     private var description: String? = null
@@ -224,6 +226,7 @@ class ThingBuilder(override val name: String) : Named {
         this.parent = parent
     }
 
+    fun position(x: Int = 0, y: Int = 0, z: Int = 0) = position(Vector(x, y, z))
     fun position(pos: Vector) {
         this.position = pos
     }
