@@ -5,7 +5,8 @@ import core.DependencyInjector
 import core.properties.TagStrings
 import core.startupLog
 import core.thing.Thing
-import core.thing.build
+import core.thing.ThingBuilder
+import core.thing.ThingBuilderCustomizer
 import core.thing.thing
 import core.utility.Backer
 import core.utility.NameSearchableList
@@ -15,7 +16,6 @@ import status.stat.AttributeStrings.HEALTH
 import status.stat.AttributeStrings.PERCEPTION
 import status.stat.AttributeStrings.STAMINA
 import status.stat.AttributeStrings.STRENGTH
-import traveling.location.location.LocationThing
 
 object CreatureManager {
     private val creatures = Backer(::loadCreatures)
@@ -25,45 +25,34 @@ object CreatureManager {
         creatures.reset()
     }
 
-    private suspend fun loadCreatures(): NameSearchableList<Thing> {
+    private suspend fun loadCreatures(): NameSearchableList<ThingBuilder> {
         startupLog("Loading Creatures.")
         val collection = DependencyInjector.getImplementation(CreaturesCollection::class)
-        return (collection.values() + ModManager.creatures).build(TagStrings.CREATURE).toNameSearchableList()
-    }
-
-    private suspend fun getCreature(name: String): Thing {
-        return thing(name) {
-            extends(creatures.get().get(name))
-        }.build().startingStats()
+        return (collection.values() + ModManager.creatures).toNameSearchableList()
     }
 
     suspend fun getCreatures(names: List<String>): List<Thing> {
-        return names.map { getCreature(it) }
+        return names.map { getThing(it) }
     }
 
-    suspend fun getAllCreatures(): List<Thing> {
-        return getCreatures().toList()
-    }
-
-    suspend fun getCreaturesFromLocationThings(things: List<LocationThing>): List<Pair<LocationThing, Thing>> {
-        return things.map {
-            it to thing(it.name) {
-                extends(getCreatures().get(it.name))
-                props(it.properties)
-            }.build().startingStats()
-                .also { thing -> it.transform(thing) }
-        }
-    }
-
-    private fun Thing.startingStats(): Thing {
-        return this.apply {
-            with(soul) {
-                if (!hasStat(HEALTH)) addStat(HEALTH, 1, 10, 1)
-                if (!hasStat(PERCEPTION)) addStat(PERCEPTION, 1, 1, 1)
-                if (!hasStat(STAMINA)) addStat(STAMINA, 1, 100, 1)
-                if (!hasStat(FOCUS)) addStat(FOCUS, 1, 100, 1)
-                if (!hasStat(STRENGTH)) addStat(STRENGTH, 1, 1, 1)
+    suspend fun getThing(name: String, custom: ThingBuilderCustomizer = {}) = getBuilder(name, custom).build()
+    suspend fun getBuilders(recipes: Map<String, ThingBuilderCustomizer>) = recipes.map { (name, custom) -> getBuilder(name, custom) }
+    suspend fun getBuilder(name: String, custom: ThingBuilderCustomizer): ThingBuilder {
+        return thing(name) {
+            extends(getCreatures()[name])
+            props {
+                tag(TagStrings.CREATURE)
             }
+            addPostBuildTransform { thing, _ ->
+                with(thing.soul){
+                    if (!hasStat(HEALTH)) addStat(HEALTH, 1, 10, 1)
+                    if (!hasStat(PERCEPTION)) addStat(PERCEPTION, 1, 1, 1)
+                    if (!hasStat(STAMINA)) addStat(STAMINA, 1, 100, 1)
+                    if (!hasStat(FOCUS)) addStat(FOCUS, 1, 100, 1)
+                    if (!hasStat(STRENGTH)) addStat(STRENGTH, 1, 1, 1)
+                }
+            }
+            custom()
         }
     }
 

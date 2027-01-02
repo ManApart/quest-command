@@ -37,7 +37,7 @@ import traveling.location.network.NOWHERE_NODE
 import traveling.position.NO_VECTOR
 import traveling.position.Vector
 
-typealias ThingBuilderCustom = ThingBuilder.() -> Unit
+typealias ThingBuilderCustomizer = ThingBuilder.() -> Unit
 
 class ThingBuilder(override val name: String) : Named {
     private var propsBuilder = PropsBuilder()

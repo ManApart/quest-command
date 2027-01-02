@@ -71,18 +71,14 @@ data class Location(
         properties.replaceWith(locationNode.recipe.properties)
 
         val activators = ActivatorManager.getBuilders(recipe.activators).map { it to it.build() }
-        val creatures = CreatureManager.getCreaturesFromLocationThings(recipe.creatures)
-        val items = ItemManager.getItemsFromLocationThings(recipe.items)
+        val creatures = CreatureManager.getBuilders(recipe.creatures).map { it to it.build() }
+        val items = ItemManager.getBuilders(recipe.items).map { it to it.build() }
 
         addThings(activators.map { it.second })
         addThings(creatures.map { it.second })
         addThings(items.map { it.second })
 
-        val allThingPairs = activators + creatures + items
-        val allThings = allThingPairs.map { it.second }.associateBy { it.name }
-
-        //TODO - use all things
-        activators.sortedByDescending { it.second.getSize() }.forEach { (b, t) -> b.getPostBuildTransform().invoke(t,this) }
+        (activators + creatures + items).sortedByDescending { it.second.getSize() }.forEach { (b, t) -> b.getPostBuildTransform().invoke(t,this) }
 
         changeWeatherIfEnoughTimeHasPassed()
     }

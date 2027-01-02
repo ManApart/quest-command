@@ -57,7 +57,7 @@ class RecipeResultBuilder {
 
         val baseItemGetter: suspend (Map<String, Pair<RecipeIngredient, Thing>>) -> Thing = when {
             (ingredientReference != null) -> { usedIngredients -> (usedIngredients[ingredientReference!!])!!.second }
-            (itemName != null) -> { _ -> ItemManager.getItem(itemName!!) }
+            (itemName != null) -> { _ -> ItemManager.getThing(itemName!!) }
             else -> throw IllegalStateException("Recipe must have an item name or item reference")
         }
 

@@ -1,8 +1,6 @@
 package core
 
 import core.GameStateStrings.AUTO_LOAD
-import core.GameStateStrings.CLI_MERMAID_ENGINE
-import core.GameStateStrings.CLI_MERMAID_ENGINE_DEFAULT
 import core.GameStateStrings.LAST_SAVE_GAME_NAME
 import core.GameStateStrings.PRINT_WITHOUT_FLUSH
 import core.GameStateStrings.SKIP_SAVE_STATS
@@ -134,7 +132,7 @@ object GameManager {
         val inventory = player.inventory
         val body = player.body
         listOf("Brown Pants", "Old Shirt", "Rusty Dagger", "Small Pouch").forEach {
-            val item = ItemManager.getItem(it)
+            val item = ItemManager.getThing(it)
             player.add(item)
             if (!body.isEquipped(item)) {
                 body.equip(item)
@@ -142,7 +140,7 @@ object GameManager {
         }
         val pouch = inventory.getItem("Small Pouch")!!
         listOf("Apple").forEach {
-            val item = ItemManager.getItem(it)
+            val item = ItemManager.getThing(it)
             pouch.add(item)
         }
     }

@@ -109,7 +109,7 @@ class CommonThingBehaviors : BehaviorThingResource {
                 val destLocation = LocationManager.getLocation(t.propString("connectionDestinationNetwork"), t.propString("connectionDestinationLocation"))
 
                 val restricted = t.properties.values.getBoolean("connectionRestricted")
-                val replacement = t.properties.values.getStringOrNull("connectionReplacementActivator")?.let { ActivatorManager.getActivator(it) }
+                val replacement = t.properties.values.getStringOrNull("connectionReplacementActivator")?.let { ActivatorManager.getThing(it) }
                 val message = t.properties.values.getStringOrNull("connectionMessage")
                 listOfNotNull(
                     message?.let { MessageEvent(t, it) },

@@ -11,7 +11,7 @@ import traveling.scope.spawn.SpawnItemEvent
 class ItemSpawner : EventListener<SpawnItemEvent>() {
     override suspend fun complete(event: SpawnItemEvent) {
         if (ItemManager.itemExists(event.itemName)) {
-            val item = ItemManager.getItem(event.itemName)
+            val item = ItemManager.getThing(event.itemName)
             item.properties.values.put(COUNT, event.count)
             if (event.position != NO_VECTOR) {
                 item.position = event.position

@@ -5,13 +5,12 @@ import core.DependencyInjector
 import core.startupLog
 import core.thing.Thing
 import core.thing.ThingBuilder
+import core.thing.ThingBuilderCustomizer
 import core.thing.activator.dsl.ActivatorsCollection
-import core.thing.build
 import core.thing.thing
 import core.utility.Backer
 import core.utility.NameSearchableList
 import core.utility.toNameSearchableList
-import traveling.location.location.LocationThing
 
 const val ACTIVATOR_TAG = "Activator"
 
@@ -25,19 +24,11 @@ object ActivatorManager {
         return (activatorsCollection.values() + ModManager.activators).toNameSearchableList()
     }
 
-    suspend fun reset() {
-        activators.reset()
-    }
+    suspend fun reset() = activators.reset()
 
-    suspend fun getActivator(name: String, custom: ThingBuilder.() -> Unit = {}): Thing {
-        return getActivators().get(name).apply { custom() }.let { build(it) }
-    }
-
-    suspend fun getBuilders(recipes: Map<String, ThingBuilder.() -> Unit>): List<ThingBuilder> {
-        return recipes.map { (name, custom) -> getBuilder(name, custom) }
-    }
-
-    suspend fun getBuilder(name: String, custom: ThingBuilder.() -> Unit): ThingBuilder {
+    suspend fun getThing(name: String, custom: ThingBuilderCustomizer = {}) = getBuilder(name, custom).build()
+    suspend fun getBuilders(recipes: Map<String, ThingBuilderCustomizer>) = recipes.map { (name, custom) -> getBuilder(name, custom) }
+    suspend fun getBuilder(name: String, custom: ThingBuilderCustomizer): ThingBuilder {
         return thing(name) {
             extends(getActivators()[name])
             props { tag(ACTIVATOR_TAG) }
@@ -45,15 +36,7 @@ object ActivatorManager {
         }
     }
 
-    suspend fun getActivatorsFromLocationThings(things: List<LocationThing>): List<Pair<LocationThing, Thing>> {
-        return things.map {
-            it to getActivators().get(it.name).apply { it.custom(this) }.let { build(it) }
-        }
-    }
-
     suspend fun getAll(): NameSearchableList<Thing> {
-        return NameSearchableList(getActivators().map { build(it) })
+        return NameSearchableList(getActivators().map { it.build(tagsToApply = listOf(ACTIVATOR_TAG)) })
     }
-
-    private suspend fun build(builder: ThingBuilder) = builder.build(tagsToApply = listOf(ACTIVATOR_TAG))
 }

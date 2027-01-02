@@ -1,5 +1,7 @@
 package resources.traveling.location.location
 
+import traveling.location.location.learnBedLocation
+import traveling.location.location.learnWorkLocation
 import traveling.location.network.NetworkStrings.KANBARA
 import traveling.location.network.NetworkStrings.KANBARA_COUNTRYSIDE
 import traveling.location.network.NetworkResource

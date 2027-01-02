@@ -10,7 +10,6 @@ import core.thing.Thing
 import core.thing.item.ItemManager
 import core.utility.filterList
 import crafting.RecipeManager
-import traveling.direction.Direction
 
 class CookCommand : Command() {
 
@@ -66,7 +65,7 @@ class CookCommand : Command() {
         val ingredients = mutableListOf<Thing>()
         args.getBaseAndStrings(",").forEach {
             if (ItemManager.itemExists(it)) {
-                ingredients.add(ItemManager.getItem(it))
+                ingredients.add(ItemManager.getThing(it))
             }
         }
         return ingredients

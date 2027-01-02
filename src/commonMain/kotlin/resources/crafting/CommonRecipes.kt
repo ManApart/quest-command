@@ -169,7 +169,7 @@ class CommonRecipes : RecipeResource {
                 produces { _, _, usedIngredients ->
                     val dagger = usedIngredients["Dagger"]!!.second
                     val metalUsed = dagger.body.parts.get("Blade").material.name
-                    ItemManager.getItem("$metalUsed Ingot")
+                    ItemManager.getThing("$metalUsed Ingot")
                 }
             }
             result {

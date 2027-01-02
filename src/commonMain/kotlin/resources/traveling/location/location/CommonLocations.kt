@@ -8,8 +8,11 @@ import crafting.material.MaterialStrings.PLANT
 import crafting.material.MaterialStrings.STONE
 import crafting.material.MaterialStrings.WOOD
 import traveling.location.location.LocationResource
+import traveling.location.location.againstNorth
 import traveling.location.location.locationDesc
 import traveling.location.location.locations
+import traveling.location.location.on
+import traveling.location.location.within
 
 class CommonLocations : LocationResource {
     override val values = locations {

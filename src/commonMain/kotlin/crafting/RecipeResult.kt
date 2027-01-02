@@ -9,7 +9,7 @@ class RecipeResult(
     val getResult: suspend ((Crafter, Tool?, Map<String, Pair<RecipeIngredient, Ingredient>>) -> Thing),
     val shouldProduce: suspend (Crafter, Tool?, Map<String, Pair<RecipeIngredient, Ingredient>>) -> Boolean = { _, _, _ -> true}
 ) {
-    constructor(name: String) : this(name, { _, _, _ -> ItemManager.getItem(name) })
+    constructor(name: String) : this(name, { _, _, _ -> ItemManager.getThing(name) })
     constructor(reference: String, tagsAdded: List<String>, tagsRemoved: List<String>) : this("Something", { _, _, ingredients ->
         val result = ingredients[reference]!!.second
         result.properties.tags.addAll(tagsAdded)
