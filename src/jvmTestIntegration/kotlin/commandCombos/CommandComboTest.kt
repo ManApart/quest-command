@@ -6,11 +6,9 @@ import core.commands.CommandParsers
 import core.events.EventManager
 import core.history.GameLogger
 import kotlinx.coroutines.runBlocking
-import quests.QuestManager
 import status.stat.AttributeStrings.HEALTH
 import status.stat.SkillStrings.COOKING
 import system.debug.DebugType
-import traveling.direction.Direction
 import kotlin.test.*
 
 class CommandComboTest {
@@ -292,6 +290,8 @@ class CommandComboTest {
     @Test
     fun farmerTendsWheat() {
         runBlocking {
+//            GameState.putDebug(DebugType.VERBOSE_AI, true)
+//            GameState.properties.values.put(DEBUG_PACKAGE, "Peasant")
             CommandParsers.parseCommand(
                 GameState.player,
                 "db clarity && rs 8 && w && rs 1 && e && rs 1 && rs 10 && mv wheat"

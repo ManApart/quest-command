@@ -55,7 +55,7 @@ class ThingBuilder(override val name: String) : Named {
     private var ai: AI? = null
     private var mind: Mind? = null
     private var mindP: MindP? = null
-    private var mindInitializer: Mind.() -> Unit = {}
+    private var mindInitializers: MutableList<Mind.() -> Unit> = mutableListOf()
     private var body: Body? = null
     private var bodyName: String? = null
     private var bodyBuilder: (BodyBuilder.() -> Unit)? = null
@@ -83,7 +83,7 @@ class ThingBuilder(override val name: String) : Named {
         val ai = ai ?: basesR.firstNotNullOfOrNull { it.ai } ?: discernAI(props)
         val mindParsed = mindP?.let { Mind(ai, CreatureMemory(mindP!!.facts.map { it.parsed() }, mindP!!.listFacts.map { it.parsed() })) }
         val mind = this.mind ?: mindParsed ?: basesR.firstNotNullOfOrNull { it.mind } ?: Mind(ai)
-        mind.mindInitializer()
+        (basesR.flatMap { it.mindInitializers } + mindInitializers).forEach { mind.it() }
         calcItemTargets(props)
         val equipTargets = (equipTargets + bases.flatMap { it.equipTargets }).toSet().toList()
         val loc = location ?: basesR.firstNotNullOfOrNull { it.location } ?: NOWHERE_NODE
@@ -186,18 +186,17 @@ class ThingBuilder(override val name: String) : Named {
         this.ai = ai
     }
 
+    fun mind(initializer: Mind.() -> Unit = {}) = mindInitializers.add(initializer)
+
     fun mind(mind: Mind, initializer: Mind.() -> Unit = {}) {
         this.mind = mind
-        this.mindInitializer = initializer
+        this.mindInitializers.add(initializer)
     }
 
     fun mind(mind: MindP) {
         this.mindP = mind
     }
 
-    fun mind(initializer: Mind.() -> Unit = {}) {
-        this.mindInitializer = initializer
-    }
 
     fun body(body: Body) {
         this.body = body
