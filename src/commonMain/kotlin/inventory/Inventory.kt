@@ -52,7 +52,7 @@ class Inventory(items: List<Thing> = emptyList()) {
 
     suspend fun addAllByName(owner: Thing, items: List<String>) {
         if (items.isNotEmpty()) {
-            addAll(owner, ItemManager.getItems(items))
+            addAll(owner, ItemManager.getThings(items))
         }
     }
 

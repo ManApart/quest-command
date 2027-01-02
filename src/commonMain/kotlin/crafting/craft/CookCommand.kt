@@ -64,7 +64,7 @@ class CookCommand : Command() {
     private suspend fun getIngredients(args: Args): List<Thing> {
         val ingredients = mutableListOf<Thing>()
         args.getBaseAndStrings(",").forEach {
-            if (ItemManager.itemExists(it)) {
+            if (ItemManager.exists(it)) {
                 ingredients.add(ItemManager.getThing(it))
             }
         }

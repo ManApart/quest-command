@@ -38,6 +38,7 @@ import traveling.position.NO_VECTOR
 import traveling.position.Vector
 
 typealias ThingBuilderCustomizer = ThingBuilder.() -> Unit
+typealias ThingBuilderRecipe = Pair<String, ThingBuilderCustomizer>
 
 class ThingBuilder(override val name: String) : Named {
     private var propsBuilder = PropsBuilder()

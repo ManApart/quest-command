@@ -36,9 +36,9 @@ fun ThingBuilder.againstWest(reference: String, offset: Vector = NO_VECTOR) {
 }
 
 fun ThingBuilder.relativeTo(r: Relative, reference: String, offset: Vector = NO_VECTOR) {
-    addPostBuildTransform {  t, l ->
-        l.getThings().getOrNull(reference)?.let { target ->
-            t.position += offset + r.getPosition(target)
-        }
+    addPostBuildTransform { t, l ->
+        val target = l.getThings().getOrNull(reference) ?: throw IllegalStateException("$name references (${r.name}) missing thing $reference")
+        if (target.getSize() < t.getSize()) throw IllegalStateException("$name must be smaller than ${target.name} that it references")
+        t.position += offset + r.getPosition(target)
     }
 }

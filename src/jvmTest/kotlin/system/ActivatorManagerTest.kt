@@ -1,5 +1,6 @@
 package system
 
+
 import core.DependencyInjector
 import core.body.*
 import core.properties.Properties
@@ -7,12 +8,9 @@ import core.thing.activator.ActivatorManager
 import core.thing.activator.dsl.ActivatorsCollection
 import core.thing.activator.dsl.ActivatorsMock
 import core.thing.thing
+import crafting.result
 import kotlinx.coroutines.runBlocking
-import kotlin.test.Test
-
-
 import traveling.location.location.LocationManager
-import traveling.location.location.LocationThing
 import traveling.location.location.LocationsCollection
 import traveling.location.location.LocationsMock
 import traveling.location.network.DEFAULT_NETWORK
@@ -23,6 +21,7 @@ import traveling.location.network.NetworksMock
 import traveling.location.network.networks
 import traveling.position.NO_VECTOR
 import kotlin.test.BeforeTest
+import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class ActivatorManagerTest {
@@ -56,8 +55,9 @@ class ActivatorManagerTest {
             DependencyInjector.setImplementation(ActivatorsCollection::class, mock)
             ActivatorManager.reset()
 
-            val thing = LocationThing("Thing", null, null, null, NO_VECTOR, Properties("test" to "good value"))
-            val result = ActivatorManager.getActivatorsFromLocationThings(listOf(thing)).first().second
+            val result = ActivatorManager.getThing("Thing") {
+                props { value("test", "good value") }
+            }
 
             assertEquals("good value", result.propString("test"))
         }

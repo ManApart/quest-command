@@ -135,14 +135,14 @@ class CommonLocations : LocationResource {
             sound(1, "the soft rustle of many leaves")
             activator("Apple Tree")
             item("Apple") {
-//                locationDesc("high in the branches")
+                locationDesc("high in the branches")
                 within("Apple Tree", z = 3)
             }
             item("Apple") {
                 againstNorth("Apple Tree")
             }
             item("Dulled Hatchet") {
-//                locationDesc("leaning against the bark")
+                locationDesc("leaning against the bark")
                 againstNorth("Apple Tree")
             }
         }
