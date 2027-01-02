@@ -15,7 +15,3 @@ class BodyPartBuilder(private val name: String) {
         return BodyPart(name, mat)
     }
 }
-
-fun unBuild(part: BodyPart): BodyPartBuilder {
-    return BodyPartBuilder(part.name).apply { material(part.material.name) }
-}

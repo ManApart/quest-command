@@ -133,7 +133,6 @@ class ThingBuilder(override val name: String) : Named {
      */
     fun extends(other: String) = baseNames.add(other)
     fun extends(other: ThingBuilder) = bases.add(other)
-    suspend fun extends(other: Thing) = bases.add(unBuild(other))
 
     fun props(initializer: PropsBuilder.() -> Unit) {
         propsBuilder.apply(initializer)
@@ -265,24 +264,6 @@ class ThingBuilder(override val name: String) : Named {
 
     fun getPostBuildTransform(): (Thing, Location) -> Unit {
         return { t, l -> postBuildTransforms.forEach { it(t, l) } }
-    }
-
-    private suspend fun unBuild(t: Thing): ThingBuilder {
-        return thing(t.name) {
-            description(t.description)
-            location(t.location)
-            t.parent?.let { parent(t.parent) }
-            mind(Mind(t.mind.ai.copy(), CreatureMemory(t.mind.memory.getAllFacts(), t.mind.memory.getAllListFacts())))
-            body(t.body.name, unBuild(t.body))
-            t.equipTargets.forEach { equipTo(it) }
-            item(t.inventory.getAllItems().map { it.name })
-            props(t.properties)
-            //This isn't including conditions etc
-            soul(t.soul.getStats().map { it.name to it.level })
-            //Does not include custom behaviors
-            behavior(t.behaviors.map { it.name })
-            param(t.params)
-        }
     }
 
     private fun discernBody(possibleBody: Body?, possibleBodyName: String?, builders: List<BodyBuilder.() -> Unit>): Body {
