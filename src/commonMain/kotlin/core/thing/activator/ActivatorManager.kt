@@ -2,18 +2,13 @@ package core.thing.activator
 
 import building.ModManager
 import core.DependencyInjector
+import core.properties.TagStrings
 import core.startupLog
-import core.thing.ThingBuilderRecipe
-import core.thing.Thing
-import core.thing.ThingBuilder
-import core.thing.ThingBuilderCustomizer
+import core.thing.*
 import core.thing.activator.dsl.ActivatorsCollection
-import core.thing.thing
 import core.utility.Backer
 import core.utility.NameSearchableList
 import core.utility.toNameSearchableList
-
-const val ACTIVATOR_TAG = "Activator"
 
 object ActivatorManager {
     private val builders = Backer(::load)
@@ -32,12 +27,12 @@ object ActivatorManager {
     suspend fun getBuilder(name: String, custom: ThingBuilderCustomizer): ThingBuilder {
         return thing(name) {
             extends(getBuilders()[name])
-            props { tag(ACTIVATOR_TAG) }
+            props { tag(TagStrings.ACTIVATOR) }
             custom()
         }
     }
 
     suspend fun getAll(): NameSearchableList<Thing> {
-        return NameSearchableList(getBuilders().map { it.build(tagsToApply = listOf(ACTIVATOR_TAG)) })
+        return NameSearchableList(getBuilders().map { it.build(tagsToApply = listOf(TagStrings.ACTIVATOR)) })
     }
 }

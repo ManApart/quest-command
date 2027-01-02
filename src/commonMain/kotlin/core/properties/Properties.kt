@@ -1,5 +1,6 @@
 package core.properties
 
+import core.properties.TagStrings.ACTIVATOR
 import core.properties.TagStrings.CONTAINER
 import core.properties.TagStrings.ITEM
 import core.properties.TagStrings.LARGE
@@ -11,7 +12,6 @@ import core.properties.TagStrings.SHORT
 import core.properties.TagStrings.SMALL
 import core.properties.ValueStrings.CAN_HOLD
 import core.properties.ValueStrings.COUNT
-import core.thing.activator.ACTIVATOR_TAG
 import core.utility.wrapNonEmpty
 import traveling.position.Distances.BOW_RANGE
 import traveling.position.Distances.DAGGER_RANGE
@@ -89,7 +89,7 @@ data class Properties(val values: Values = Values(), val tags: Tags = Tags()) {
     }
 
     fun isActivator(): Boolean {
-        return tags.has(ACTIVATOR_TAG)
+        return tags.has(ACTIVATOR)
     }
 
     fun isCreature(): Boolean {

@@ -19,6 +19,7 @@ import core.events.EventManager
 import core.history.GameLogger
 import core.properties.Properties
 import core.properties.TagStrings
+import core.properties.TagStrings.ACTIVATOR
 import core.properties.TagStrings.CONTAINER
 import core.properties.TagStrings.ITEM
 import core.properties.TagStrings.OPEN
@@ -28,7 +29,6 @@ import core.properties.ValueStrings.WEIGHT
 import core.properties.Values
 import core.thing.Thing
 import core.thing.ThingBuilder
-import core.thing.activator.ACTIVATOR_TAG
 import core.thing.activator.ActivatorManager
 import core.thing.activator.dsl.ActivatorsCollection
 import core.thing.activator.dsl.ActivatorsMock
@@ -100,7 +100,7 @@ fun createChest(size: Int = 10): Thing {
         "Chest",
         properties = Properties(
             Values(CAPACITY to size.toString()),
-            Tags(CONTAINER, OPEN, ACTIVATOR_TAG)
+            Tags(CONTAINER, OPEN, ACTIVATOR)
         )
     )
 }
@@ -110,7 +110,7 @@ fun createClosedChest(size: Int = 10): Thing {
         "Closed Chest",
         properties = Properties(
             Values(CAPACITY to size.toString()),
-            Tags(CONTAINER, ACTIVATOR_TAG)
+            Tags(CONTAINER, ACTIVATOR)
         )
     )
 }

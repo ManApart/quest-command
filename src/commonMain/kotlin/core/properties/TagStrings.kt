@@ -1,6 +1,7 @@
 package core.properties
 
 object TagStrings {
+    const val ACTIVATOR = "Activator"
     const val CREATURE = "Creature"
     const val COMMONER = "Commoner"
     const val FOOD = "Food"
